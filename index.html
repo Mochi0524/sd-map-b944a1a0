@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>結構設計學習地圖</title>
+<meta name="claude:search" content="土木技師考試「結構設計（鋼筋混凝土設計與鋼結構設計）」的互動學習地圖：14 個單元、86 個觀念節點，每個節點附 112 年版混凝土規範與鋼結構規範條號、公式與檢核清單，另有 12 張設計流程圖、常用係數速查表、105–114 年考古題統計與舊規範差異標註。可標記熟練度、寫筆記、雲端同步。磚紅色代表鋼筋混凝土，鋼藍色代表鋼結構。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday study tool, calm and exact like a design-office checklist
+   IDEA a structural calculation sheet: code clause in the margin, check boxes down the page, RC and steel as two lanes
+   PICTURE the 14-unit dependency map, each card carrying exam weight and personal progress; flowcharts you can walk in the exam
+   COLOUR white paper / night slate; brick red for 鋼筋混凝土, steel blue for 鋼結構; green-amber-red for progress
+   TYPE Noto Sans TC 900 titles + Noto Sans TC text, Space Grotesk for codes and figures
+   LAYOUT laptop: map 4 columns (RC rows 1-3, steel rows 4-5) + summary panel; phone: panel, then cards in 2 columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d131d);--ink:light-dark(#111827,#e7ebf2);--mute:light-dark(#5b6474,#9aa4b5);--line:light-dark(#d9dee7,#2a3343);--card:light-dark(#ffffff,#141b27);--soft:light-dark(#f3f5f9,#18202e);--grid:light-dark(#eef1f6,#151c28);--M:light-dark(#2251cc,#7ea2ff);--S:light-dark(#d9480f,#ff8f5a);--ok:light-dark(#2f9e44,#5cd07a);--meh:light-dark(#e09000,#ffc23d);--no:light-dark(#e03131,#ff6b6b);--heat:light-dark(#111827,#e7ebf2);--Gr:light-dark(#b23a2e,#ff8a7a);--Gt:light-dark(#1f5f99,#7fb6ea)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.num,.code{font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{border-bottom:1px solid var(--line);background:var(--bg);padding:12px max(5vw,16px)}
+@media(min-width:900px){header.top{position:sticky;top:0;z-index:5}}
+.topin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand b{font-weight:900;font-size:19px;letter-spacing:-.01em}
+.brand span{color:var(--mute);font-size:14px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs a{text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.tabs a:hover{background:var(--soft)}
+nav.tabs a.on{background:var(--ink);color:var(--bg)}
+nav.tabs a[hidden]{display:none}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:900;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:0 0 14px;font-weight:700}
+h3{font-size:17px;margin:0 0 8px;font-weight:700}
+.lede{color:var(--mute);margin:0;max-width:62ch}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+.crumb a{text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--M);outline-offset:2px}
+/* map */
+.mapwrap{background-color:var(--grid);background-image:linear-gradient(var(--bg) 1px,transparent 1px),linear-gradient(90deg,var(--bg) 1px,transparent 1px);background-size:24px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.map{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 48px}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.uc{grid-column:var(--c);grid-row:var(--r);position:relative;z-index:1;display:block;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px 14px;transition:transform .15s,border-color .15s}
+.uc:hover{border-color:var(--g);transform:translateY(-2px)}
+.uc .hd{display:flex;align-items:baseline;gap:8px}
+.uc .code{font-weight:700;color:var(--g);font-size:20px}
+.uc .nm{font-weight:700;font-size:16px;line-height:1.35}
+.uc .ex{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mute)}
+.uc .ex i{display:block;height:8px;border-radius:4px;background:var(--g)}
+.uc .exbar{flex:1;background:var(--soft);border-radius:4px;height:8px;overflow:hidden}
+.uc .pre{font-size:13px;color:var(--mute);margin-top:6px}
+.uc.hot{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+.uc .flag{position:absolute;top:-11px;right:12px;background:var(--g);color:var(--bg);font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px}
+.pbar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--soft);margin-top:8px}
+.pbar i{display:block;height:100%}
+.panel{grid-column:4;grid-row:1/4;position:relative;z-index:1;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:18px}
+.panel .big{font-size:40px;font-weight:700;line-height:1}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:4px 0 16px}
+.kv div span{display:block;font-size:13px;color:var(--mute)}
+.kv b{font-family:"Space Grotesk",sans-serif;font-size:26px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.lane{font-size:13px;font-weight:700}
+@media(max-width:760px){.map{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.uc{grid-column:auto;grid-row:auto}.panel{grid-column:1/-1;grid-row:auto;order:-1}.map>svg{display:none}}
+@media(max-width:420px){.map{grid-template-columns:minmax(0,1fr)}}
+/* unit flow */
+.uhead{border-top:6px solid var(--g)}
+.stats3{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px}
+.stats3 div{font-size:13px;color:var(--mute)}
+.stats3 b{display:block;font-family:"Space Grotesk",sans-serif;font-size:24px;color:var(--ink)}
+.tip{margin-top:16px;padding:12px 16px;border-left:4px solid var(--g);background:var(--soft);border-radius:0 8px 8px 0;max-width:80ch}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;position:relative}
+.col h3{font-size:14px;color:var(--mute);font-weight:500;margin:0 0 10px}
+.col{position:relative}
+.col+.col::before{content:"";position:absolute;left:-34px;top:50%;width:24px;height:24px;border-top:3px solid var(--g);border-right:3px solid var(--g);transform:translateY(-50%) rotate(45deg);opacity:.6}
+.nd{display:flex;align-items:center;gap:10px;width:100%;text-align:left;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--st,var(--line));border-radius:10px;padding:11px 12px;margin-bottom:10px;min-height:52px}
+.nd:hover{border-color:var(--g);border-left-color:var(--st,var(--g))}
+.nd .t{flex:1;font-weight:500;line-height:1.35}
+.nd .c{font-size:12px;color:var(--mute)}
+.badge{font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;color:var(--S);border:1px solid currentColor;border-radius:10px;padding:0 7px;white-space:nowrap}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr)}.col+.col::before{left:50%;top:-22px;transform:translateX(-50%) rotate(135deg)}.col+.col{margin-top:34px}}
+/* node */
+.ngrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start}
+@media(max-width:900px){.ngrid{grid-template-columns:minmax(0,1fr)}}
+.side{border:1.5px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+@media(min-width:901px){.side{position:sticky;top:90px}}
+.sec{margin-bottom:30px}
+.sec p{max-width:70ch;margin:0 0 10px}
+.fl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.fl li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;background:var(--card)}
+.fl .eq{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.fl .why{font-size:14px;color:var(--mute)}
+.katex-display{margin:.2em 0}
+ul.ty{margin:0;padding-left:1.2em}
+ul.ty li{margin-bottom:6px}
+.stbtn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stbtn button{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer;font-weight:500}
+.stbtn button[aria-pressed=true]{background:var(--sc);border-color:var(--sc);color:#fff}
+.clear{margin-top:6px;background:none;border:0;color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline;min-height:32px}
+.ql{list-style:none;padding:0;margin:0}
+.ql li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.ql .qid{font-family:"Space Grotesk",sans-serif;font-weight:700;margin-right:6px}
+.ql .m{color:var(--mute);font-size:13px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.pn a{text-decoration:none;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;max-width:48%}
+.pn a:hover{border-color:var(--g)}
+.pn small{display:block;color:var(--mute);font-size:12px}
+.note{font-size:14px;color:var(--mute)}
+.rel a{display:inline-block;margin:0 8px 6px 0;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:3px 10px;font-size:14px}
+/* stats */
+.bars{display:grid;gap:6px;max-width:900px}
+.br{display:grid;grid-template-columns:13em minmax(0,1fr) 7em;gap:12px;align-items:center;font-size:14px;text-decoration:none}
+.br .tr{background:var(--soft);height:18px;border-radius:3px;overflow:hidden}
+.br .tr i{display:block;height:100%;background:var(--g)}
+.br .v{text-align:right;white-space:nowrap}
+@media(max-width:600px){.br{grid-template-columns:8.5em minmax(0,1fr) 5.5em;font-size:13px}.br .nm2{display:none}}
+.scroll{overflow-x:auto}
+table.heat{border-collapse:collapse;font-size:13px;min-width:820px;width:100%}
+.heat th,.heat td{border:1px solid var(--line);padding:6px 6px;text-align:center;white-space:nowrap}
+.heat th:first-child,.heat td:first-child{text-align:left}
+.heat td.c{font-family:"Space Grotesk",sans-serif}
+.heat td.r{text-align:right;font-family:"Space Grotesk",sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chips button{min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:20px;padding:4px 12px;cursor:pointer;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search]{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;width:min(100%,360px);background:var(--bg);color:var(--ink)}
+.obs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.obs div{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)}
+.obs b{font-family:"Space Grotesk",sans-serif;font-size:26px;display:block}
+details{margin-top:14px;font-size:14px}
+details summary{cursor:pointer;color:var(--mute);min-height:32px}
+textarea{width:100%;min-height:80px;font:13px/1.4 monospace;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.sypill{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;min-height:36px;cursor:pointer;font-size:14px;color:var(--mute);white-space:nowrap}.sypill.ok{color:var(--ok);border-color:var(--ok)}.sypill.meh{color:var(--meh);border-color:var(--meh)}.sypill.no{color:var(--no);border-color:var(--no)}.sydt input{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;margin-top:6px}.syol{padding-left:20px;margin:8px 0}.syol li{margin:4px 0}.syqr svg{width:210px;height:210px;display:block;margin:10px 0;border-radius:8px;background:#fff}
+.sbtn{min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 12px;cursor:pointer;margin:6px 6px 0 0}
+/* worked examples */
+.exs{display:grid;gap:16px}
+.ex{border:1.5px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.ex>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;min-height:52px;color:var(--ink);font-size:16px}
+.ex>summary::-webkit-details-marker{display:none}
+.ex>summary::before{content:"▸";color:var(--g);font-weight:700;transition:transform .15s}
+.ex[open]>summary::before{transform:rotate(90deg)}
+.ex>summary .qid{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--g)}
+.ex>summary b{font-weight:700}
+.ex>summary .m{color:var(--mute);font-size:13px}
+.exb{padding:0 18px 18px;border-top:1px solid var(--line)}
+.exb h3{margin:18px 0 8px;font-size:15px;color:var(--mute);font-weight:700}
+.exb p{max-width:72ch;margin:0 0 8px}
+.prob{background:var(--soft);border-radius:8px;padding:12px 16px;margin-top:14px}
+.prob p{margin:0}
+.fig{margin:14px 0 4px;max-width:520px}
+.fig svg{width:100%;height:auto;display:block;font-family:"Noto Sans TC",system-ui,sans-serif}
+.fig .m{stroke:var(--ink);stroke-width:4;fill:none}.fig .m2{stroke:var(--ink);stroke-width:2.5;fill:none}
+.fig .ld{stroke:var(--S);stroke-width:2;fill:none}.fig .thin{stroke-width:1.4}.fig .ah{fill:var(--S)}
+.fig .lb{font-size:14px;fill:var(--ink)}.fig .ldt{fill:var(--S)}.fig .nm{font-weight:700}.fig .sm{font-size:12px;fill:var(--mute)}
+.fig .dm{stroke:var(--mute);stroke-width:1}.fig .dmt{fill:var(--mute);font-size:13px}
+.fig .sp{fill:none;stroke:var(--ink);stroke-width:1.8}.fig .gd{stroke:var(--ink);stroke-width:1.8}.fig .ht{stroke:var(--mute);stroke-width:1}
+.fig .hg{fill:var(--bg);stroke:var(--ink);stroke-width:2}.fig .ax{stroke:var(--mute);stroke-width:1;stroke-dasharray:5 4}
+.fig .sec{fill:color-mix(in srgb,var(--M) 22%,transparent);stroke:var(--M);stroke-width:1.5}
+.fig .md{fill:color-mix(in srgb,var(--S) 18%,transparent);stroke:var(--S);stroke-width:1.5}
+.fig .mv{fill:var(--S);font-size:13px;font-weight:600}.fig .dotk{fill:var(--ink)}.fig .dotS{fill:var(--S)}
+.fig .iln{fill:color-mix(in srgb,var(--M) 18%,transparent);stroke:var(--M);stroke-width:1.5}.fig .mvn{fill:var(--M);font-size:13px;font-weight:600}
+.fig .plate{fill:var(--ink);opacity:.75}.fig .secw{fill:var(--bg);stroke:var(--M);stroke-width:1.5}.fig .hl{stroke:var(--S);stroke-width:5}.fig .lbg{fill:var(--bg);stroke:none;opacity:.9}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:st}
+ol.steps>li{counter-increment:st;position:relative;padding:0 0 14px 40px;border-left:2px solid var(--line);margin-left:13px;padding-left:28px}
+ol.steps>li:last-child{border-left-color:transparent}
+ol.steps>li::before{content:counter(st);position:absolute;left:-14px;top:0;width:26px;height:26px;border-radius:50%;background:var(--g);color:var(--bg);font:700 14px/26px "Space Grotesk",sans-serif;text-align:center}
+ol.steps h4{margin:0 0 6px;font-size:16px;line-height:26px}
+.steps .katex-display,.ansb .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.ansb{border:2px solid var(--g);border-radius:10px;padding:10px 16px;margin-top:6px}
+.ansb ul{margin:0;padding-left:1.1em}
+.vf{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:12px;max-width:72ch}
+.vf .ok{flex:none;background:var(--ok);color:#fff;font-weight:700;font-size:12px;border-radius:10px;padding:1px 8px;margin-top:2px}
+.vf .pend{flex:none;background:var(--meh);color:#fff;font-weight:700;font-size:12px;border-radius:10px;padding:1px 8px;margin-top:2px}
+.ref{font-size:13px;color:var(--mute);margin-top:8px}
+.ql .exl{margin-left:8px;font-size:13px;font-weight:700;color:var(--S);text-decoration:none;white-space:nowrap}
+.ql .exl:hover{text-decoration:underline}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+/* batch 6: notes, quiz, combos, decision */
+.nbox{margin-top:18px}
+.nlab{display:block;font-weight:700;font-size:17px;margin-bottom:8px}
+.nbox textarea,.side textarea#nall{font:15px/1.6 "Noto Sans TC",system-ui,sans-serif;min-height:150px;resize:vertical;background:var(--bg);color:var(--ink);padding:10px 12px;border:1.5px solid var(--line);border-radius:8px}
+.nbox textarea:focus{border-color:var(--M);outline:none}
+.nd .nt{font-size:12px;color:var(--mute);margin-left:4px}
+.ntl{display:grid;gap:12px;margin-top:14px}
+.nitem{border:1.5px solid var(--line);border-left:5px solid var(--g);border-radius:10px;padding:12px 16px;background:var(--card)}
+.nih{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.nih a{text-decoration:none;font-weight:500}.nih a:hover{text-decoration:underline}
+.nih .code{color:var(--g)}
+.nit{white-space:pre-wrap;margin-top:6px;overflow-wrap:anywhere}
+.qz{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+.qh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin-bottom:6px}
+.qq{font-size:17px;font-weight:500;margin:8px 0 12px;max-width:70ch}
+.qo{display:grid;gap:8px}
+.qo button{display:flex;gap:12px;align-items:baseline;text-align:left;min-height:44px;padding:9px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+.qo button:hover{border-color:var(--M)}
+.qo button b{font-family:"Space Grotesk",sans-serif;color:var(--mute);flex:none}
+.qz.done .qo button{cursor:default}.qz.done .qo button:hover{border-color:var(--line)}
+.qo button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.qo button.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--bg))}
+.qz.done .qo button.right:hover{border-color:var(--ok)}.qz.done .qo button.wrong:hover{border-color:var(--no)}
+.qe{margin-top:12px;max-width:72ch}.qe:empty{display:none}
+.qe b{margin-right:6px}.okc{color:var(--ok)}.noc{color:var(--no)}
+.qsrc{text-decoration:none;font-size:14px}.qsrc .code{color:var(--g)}.qsrc:hover{text-decoration:underline}
+.qnav{display:flex;justify-content:flex-end;margin-top:12px}
+.sbtn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);padding:4px 22px;font-weight:700}
+.zbar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:18px;max-width:900px}
+.zbar b{font-size:26px;margin-left:6px}
+.zbox{max-width:860px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.clist{display:grid;gap:10px}
+.cmb{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 14px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card);cursor:pointer}
+.cmb:hover{border-color:var(--ink)}
+.cpc{grid-row:1/3;font-size:24px;font-weight:700}
+.cnm{font-size:15px}.plus{color:var(--mute);margin:0 4px}
+.cmeta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.yd{display:inline-flex;gap:3px;flex:none}
+.yd i{display:block;width:12px;height:12px;border-radius:3px;background:var(--soft);border:1px solid var(--line)}
+.yd i.on{background:var(--ink);border-color:var(--ink)}
+.calc{border:1.5px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+@media(min-width:901px){.calc{position:sticky;top:90px}}
+.calc .chips button{border-color:color-mix(in srgb,var(--g) 50%,var(--line))}
+.cbig{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 8px}
+.cbig b{font-size:40px;line-height:1}
+.cfacts{margin:10px 0 0;padding-left:1.1em;font-size:14px}
+.csgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 24px;font-size:14px}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) auto 3em;gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.sg .num{text-align:right}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.dq{border:0;padding:0;margin:0 0 6px}
+.dq legend{font-weight:700;padding:0}
+.dq legend .note{font-weight:400;margin-left:6px}
+.dq[disabled]{opacity:.5}
+.dq .chips{margin:8px 0 12px}
+.nk{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:8px}
+.nk label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.nk input{font:inherit;font-size:16px;width:8em;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.drec{border:2px solid var(--S);border-radius:14px;padding:18px 22px;background:var(--card)}
+@media(min-width:901px){.drec{position:sticky;top:90px}}
+.drec h2.dm{font-size:clamp(26px,3vw,34px);font-weight:900;color:var(--S);margin:2px 0 6px}
+.drec h3{font-size:15px;color:var(--mute);margin:16px 0 6px}
+.drec ul,.drec ol{margin:0;padding-left:1.2em}.drec li{margin-bottom:4px}
+.dlinks{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.tag{display:inline-block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:3px 12px;font-size:13px;white-space:nowrap}
+a.tag:hover{border-color:var(--S)}
+.tag.off{color:var(--mute)}
+.tag.hot{border-color:var(--S);color:var(--S);font-weight:700}
+.kt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:900px;margin-top:18px}
+.kt div{border:1.5px solid var(--line);border-top:5px solid var(--g);border-radius:10px;padding:12px 14px;background:var(--card)}
+.kt b{font-family:"Space Grotesk",sans-serif;font-size:26px;display:block}
+.kt .kb{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0 6px;background:var(--soft)}
+.kt .kb i{display:block;height:100%}
+@media(max-width:700px){.kt{grid-template-columns:minmax(0,1fr)}}
+.tgs{display:flex;flex-wrap:wrap;gap:6px}
+.dflow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:df}
+.dflow li{counter-increment:df;position:relative;border:1.5px solid var(--line);border-top:5px solid var(--S);border-radius:10px;padding:12px 14px;background:var(--card);font-size:14px}
+.dflow li::before{content:counter(df);font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--S);font-size:20px;display:block}
+.dflow li b{display:block;font-size:15px;margin-bottom:4px}
+.dflow li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:34px;width:10px;height:10px;border-top:2px solid var(--mute);border-right:2px solid var(--mute);transform:rotate(45deg)}
+@media(max-width:900px){.dflow{grid-template-columns:minmax(0,1fr)}.dflow li:not(:last-child)::after{right:auto;left:22px;top:auto;bottom:-11px;transform:rotate(135deg)}}
+table.cmp{border-collapse:collapse;font-size:14px;width:100%;min-width:860px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp th{background:var(--soft)}
+.cmp ul{margin:0;padding-left:1.1em}
+.cmp a{text-decoration:none}.cmp a:hover{text-decoration:underline}
+@media(max-width:600px){nav.tabs{gap:2px}nav.tabs a{padding:9px 9px;font-size:14px}}
+.dst li,.qo button span,.qq,.qe,.cmp td{overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
+.katex{position:relative}
+@media(prefers-reduced-motion:reduce){.uc{transition:none}.uc:hover{transform:none}}
+.fig .soil{fill:color-mix(in srgb,var(--Gs) 18%,transparent);stroke:var(--Gs);stroke-width:1.2}
+.fig .soil2{fill:color-mix(in srgb,var(--Gs) 36%,transparent);stroke:var(--Gs);stroke-width:1.2}
+.fig .soil3{fill:color-mix(in srgb,var(--Gs) 8%,transparent);stroke:var(--Gs);stroke-width:1.2}
+.fig .pwl{fill:color-mix(in srgb,var(--M) 16%,transparent);stroke:none}
+.fig .wls{fill:var(--M)}
+.fig .wlt{stroke:var(--M);stroke-width:1.2}
+.fig .ps{fill:color-mix(in srgb,var(--Gs) 30%,transparent);stroke:var(--ink);stroke-width:1.2}
+.fig .pw{fill:color-mix(in srgb,var(--M) 22%,transparent);stroke:var(--ink);stroke-width:1.2}
+.fig .pa{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+.fig .pile{fill:var(--ink)}
+.fig .eqp{stroke:var(--S);stroke-width:1.4;stroke-dasharray:6 4;fill:none}
+.fig .fln{stroke:var(--M);stroke-width:1.6;fill:none}
+.fig .bdS{stroke:var(--S);stroke-width:3;fill:none}
+.fig .bdM{stroke:var(--M);stroke-width:3;fill:none}
+.fig .hline{stroke:var(--S);stroke-width:2.5;fill:none}
+.fig .tube{stroke:color-mix(in srgb,var(--M) 45%,transparent);stroke-width:6;fill:none}
+.vf .dif{flex:none;background:var(--M);color:#fff;font-weight:700;font-size:12px;border-radius:10px;padding:1px 8px;margin-top:2px}
+.fig.wide{max-width:100%}
+.fig .mc{stroke:var(--S);stroke-width:1.8;fill:color-mix(in srgb,var(--S) 7%,transparent)}
+.fig .mce{stroke:var(--M);stroke-width:1.8;fill:color-mix(in srgb,var(--M) 7%,transparent)}
+.fig .envS{stroke:var(--S);stroke-width:1.6;stroke-dasharray:8 5;fill:none}
+.fig .envM{stroke:var(--M);stroke-width:2;fill:none}
+.fig .gr{stroke:var(--line);stroke-width:1}
+.fig .crvS{stroke:var(--S);stroke-width:2.4;fill:none}
+.fig .crvM{stroke:var(--M);stroke-width:2.4;fill:none}
+.fig .dotM{fill:var(--M)}
+.fig .mvM{fill:var(--M);font-size:13px;font-weight:600}
+.fig .rock{fill:color-mix(in srgb,var(--mute) 30%,transparent);stroke:var(--ink);stroke-width:1.2}
+.fig .spread{stroke:var(--S);stroke-width:1.4;stroke-dasharray:6 4;fill:color-mix(in srgb,var(--S) 6%,transparent)}
+.fig .conc{fill:color-mix(in srgb,var(--mute) 24%,transparent);stroke:var(--ink);stroke-width:1.5}
+.exb p.li{position:relative;padding-left:1.1em}
+.exb p.li::before{content:"";position:absolute;left:.25em;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--g)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.kw>span{border:1px solid color-mix(in srgb,var(--g) 55%,var(--line));background:color-mix(in srgb,var(--g) 8%,transparent);border-radius:14px;padding:2px 10px;font-size:14px;line-height:1.5}
+.drw{margin:0 0 4px;padding-left:1.2em;max-width:72ch}
+.drw li{margin:2px 0}
+.ex>summary .ess{font-size:12px;font-weight:700;color:var(--g);border:1px solid var(--g);border-radius:10px;padding:0 7px}
+
+/* structural design additions */
+.lanelab{grid-column:1/4;font-size:13px;font-weight:700;letter-spacing:.04em;margin:-22px 0 -26px;color:var(--g)}
+.uc.xc{border-style:dashed;background:var(--soft)}
+.uc.xc .nm{font-size:15px}
+.uc.xc p{margin:4px 0 12px;font-size:13px;color:var(--mute);line-height:1.5}
+.uc.xc .xl{display:block;font-weight:700;text-decoration:none;min-height:32px}
+.uc.xc .xl:hover{text-decoration:underline}
+.map .panel{grid-row:1/6}
+.uc.xc:hover{transform:none}
+.codes{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.codes li{display:grid;grid-template-columns:minmax(92px,max-content) minmax(0,1fr);gap:12px;align-items:baseline;border-left:3px solid var(--g);padding:4px 0 4px 10px;background:var(--soft);border-radius:0 8px 8px 0}
+.codes .cl{font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-weight:700;font-size:14px;white-space:nowrap}
+.vtag{display:inline-block;font-size:11px;font-weight:700;color:var(--meh);border:1px solid currentColor;border-radius:8px;padding:0 6px;margin-left:6px;vertical-align:1px}
+ol.ck{margin:0;padding:0;list-style:none;counter-reset:ck;display:grid;gap:6px}
+ol.ck li{counter-increment:ck;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+ol.ck li::before{content:counter(ck);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:13px;width:24px;height:24px;border:1.5px solid var(--g);border-radius:6px;display:grid;place-items:center;color:var(--g)}
+.fcard{display:block;text-decoration:none;border:1.5px solid var(--line);border-left:6px solid var(--g);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:var(--card)}
+.fcard:hover{border-color:var(--g)}
+.fcard b{display:block}.fcard span{font-size:13px;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;max-width:1000px}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.fch{max-width:760px;margin-top:8px}
+.fst{position:relative;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card);margin-bottom:26px}
+.fst:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-24px;height:20px;border-left:2px solid var(--g);opacity:.7}
+.fst:not(:last-child)::before{content:"";position:absolute;left:calc(50% - 5px);bottom:-25px;border:5px solid transparent;border-top:7px solid var(--g);opacity:.7;transform:translateY(7px)}
+.fst.d{border-color:var(--g);border-width:2px;background:var(--soft)}
+.fst.e{border-radius:24px;text-align:center;font-weight:700;border-color:var(--g)}
+.fst .fq{font-weight:700;display:flex;gap:8px;align-items:baseline}
+.fst .fq i{font-style:normal;font-size:12px;color:var(--bg);background:var(--g);border-radius:4px;padding:0 6px;flex:none}
+.fst .br{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.fst .br div{font-size:14px;border-radius:8px;padding:6px 10px;background:var(--card);border:1px solid var(--line)}
+.fst .br b{font-size:12px;margin-right:6px;color:var(--g)}
+.fst .cl{float:right;margin-left:10px;font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-size:12px;color:var(--mute)}
+@media(max-width:560px){.fst .br{grid-template-columns:minmax(0,1fr)}}
+.rtab{border-collapse:collapse;font-size:14px;min-width:100%}
+.rtab th,.rtab td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.rtab th{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap}
+.rtab td:first-child{font-weight:500}
+.rsec{margin-bottom:30px;max-width:1000px}
+.rsec h3{border-left:5px solid var(--g);padding-left:10px}
+.ver{display:block;margin-top:4px;font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--meh) 14%,transparent);border-left:3px solid var(--meh);padding:4px 8px;border-radius:0 6px 6px 0}
+.dm{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-left:4px}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="#overview"><b>結構設計學習地圖</b><span>土木技師・鋼筋混凝土＋鋼結構設計</span></a>
+<nav class="tabs" aria-label="主要頁面"><a href="#overview" id="nav-ov">總覽</a><a href="#stats" id="nav-st">考古題統計</a><a href="#flow" id="nav-fl">設計流程</a><a href="#ref" id="nav-rf">速查表</a><a href="#quiz" id="nav-qz" hidden>小題目</a><a href="#notes" id="nav-nt">筆記</a></nav>
+<button type="button" class="sypill" id="sypill">☁ 雲端同步</button>
+</div></header>
+<main id="app"><div class="band wrap"><p>載入中…</p></div></main>
+<footer class="band"><div class="wrap">資料：105–114 年土木技師「結構設計（包括鋼筋混凝土設計與鋼結構設計）」考古題 10 份、40 題（鋼筋混凝土、鋼結構各 20 題），依小題配分拆到 14 個單元。規範：鋼筋混凝土依「建築物混凝土結構設計規範」112 年版（章節依 ACI 318-19 編排），舊版考題標出與 112 年版的差異；鋼結構依 99 年版「鋼構造建築物鋼結構設計技術規範」（極限設計法、容許應力設計法）。標「待核」的條號或係數會在詳解批次對照規範原文確認。進度與筆記存在這個瀏覽器，開啟雲端同步後電腦和手機會自動同步。目前完成批次 1：地圖骨架、各節點的觀念、規範條號、公式與檢核清單、12 張設計流程圖、速查表、考古題統計；考古題詳解（參考高點詳解，以自己的文字重寫，計算題另以程式驗算）、問答題答題架構與小題目將分批加入。</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+// Copyright (c) 2009 Kazuhiko Arase
+// Licensed under the MIT license:
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<script>
+{
+const R=String.raw;
+const ST=['基礎觀念','核心工具','方法與題型'];
+const Q=[
+["105-1",25,"R7",null,["R3","R6"],"計算","托架（牛腿）設計","剪力摩擦 Vn＝μAvf fy、主筋 Asc、閉合箍筋 Ah","50×50 柱上的托架受 PD＝20、PL＝15、NL＝3 tf，載重距柱面 30 cm，設計托架主筋與閉合箍筋（#8 主筋、#4 箍筋）","強度設計","托架在 112 年版是 16.5 節（剪力摩擦 22.9 節），Asc、Ah 與 μ＝1.4λ 的規定與舊版相同，條號不同。",false],
+["105-2",25,"R7",[["R7",15],["R3",10]],["R2"],"計算","懸臂式擋土牆牆身配筋","無剪力筋的最小牆厚、撓曲主筋、溫度鋼筋","懸臂式擋土牆受主動土壓力與地震土壓力增量（未係數化），設計不需剪力筋的最小牆厚 Tw、主筋與溫度鋼筋並繪配筋草圖","強度設計","112 年版的 Vc 在構材未配最少剪力筋時要乘尺寸效應 λs（表 22.5.5.1(c)），牆版厚度大時 Vc 會變小，需重新核算。",true],
+["105-3",25,"S6",[["S2",10],["S6",15]],[],"計算","雙角鋼拉力斜撐的螺栓接合","全斷面降伏、有效淨斷面、塊狀剪力、螺栓剪力與承壓","2L100×100×13 張力斜撐以 4-D25 A325-N 螺栓接 T 型鋼，(一) 檢核接合是否合規，(二) Pu＝102 tf 時 T 型鋼與柱翼板所需螺栓數","LRFD","（非規範差異）題目的 Pu 是 102 tf，高點詳解用 120 tf 計算，詳解批次要用 102 tf 重算。",false],
+["105-4",25,"S5",null,["S3","S4","S1"],"計算","有側撐構架中的梁柱，反求水平力","結實斷面、λc 與 Fcr、Lp、互制式 8.2-1a","H400×400×13×21 柱高 9 m、Pu＝200 tf，中點有弱軸支撐，B1＝B2＝1.0，求柱中點可承受的最大係數化水平力 Hu","LRFD","",false],
+["106-1",25,"R4",null,["R1"],"計算","已知應變分布的柱斷面 P、M","應變諧合、對塑心取矩、P–M 互制觀念","50 cm 方柱 12-D25，給定應變分布：說明應變狀態名稱、求各列鋼筋應變與應力、求 Pa、Ma；軸力加倍時破壞中性軸與彎矩的比較","強度設計","",false],
+["106-2",25,"R2",[["R2",15],["R3",10]],["R1"],"計算","簡支梁的標稱彎矩與剪力評估","雙筋梁 Mn 反求 P、Vc＋Vs 檢核","跨度 5 m 的簡支梁，底筋 5-D25、頂筋 2-D25，求 C 點斷面達 Mn 時的荷載 P，並評估此時是否剪力破壞（兩側 D13@10、中央 D13@20）","強度設計","Vc 用簡式 0.53√fc′ bw d 時，112 年版要求配置至少 Av,min（本題有箍筋，成立）；若用含 ρw 的式子答案會略不同。",false],
+["106-3",25,"S3",null,[],"計算＋問答","含靠桿（倚靠柱）的構架總臨界載重","有效長度係數 K、靠桿效應、ΣPcr 比較","五個鋼構架（靠桿 0、2、3、4、9 根），求柱 AB 的 K 與總臨界載重 ΣPcr，比較並說明增加靠桿的意義","不限","",false],
+["106-4",25,"S5",null,["S4","S3"],"計算","偏心軸力＋橫向力的梁柱（ASD）","Fa、Fb（Lb、rT）、Cm、穩定性與降伏性準則","W14×30 承受偏心 d 的軸力 P 與中點橫力 H，A、B、C 有側撐，以容許應力法檢核","ASD","",false],
+["107-1",25,"R2",null,["R1"],"計算","單筋矩形梁設計彎矩強度","拉力控制檢核、φMn、反求 Pu 與 D","簡支梁 b＝26、d＝60 cm、3-D25，求 φMn（kgf-m）、最大 Pu，以及用 1.4(D＋F) 時的最大靜載重 D","強度設計","107 年題目指定 106 年修正版規範（條號 3.3.6 等）。112 年版 1.4D 組合與 φ 不變，答案相同，只是條號改為 22.2.2.4、21.2.2。",false],
+["107-2",25,"R4",null,[],"計算","螺箍筋圓柱最大設計軸力","Po、Pn,max＝0.85Po、螺箍筋 φ","直徑 38 cm 圓柱 7-D25 螺箍筋，fc′＝210、fy＝4200，求 φPn,max（kgf）","強度設計","螺箍筋柱的 φ：舊版 0.70（高點答 0.595Po＝205,323 kgf）；112 年版表 21.2.2 為 0.75，φPn,max＝0.85×0.75Po＝0.6375Po，答案約 220,000 kgf。",true],
+["107-3",25,"S4",null,["S1"],"計算","結實斷面簡支鋼梁的設計撓曲強度","無 LTB → Mn＝Mp＝Fy Zx","跨度 2 m 的 W 型簡支梁（結實、無側向扭轉挫屈），求 φbMn 與可承受的最大 wu","LRFD","",false],
+["107-4",25,"S5",null,["S3"],"計算","單曲率彎曲的雙軸梁柱（LRFD）","B1（台灣式）、Mux、Muy、互制式 8.2-1a/b","W 型梁柱 Lb＝430 cm、Pu＝449 tf，兩端等值反向一階彎矩（單曲率），求 Mux、Muy 與互制式左側值","LRFD","",false],
+["108-1",25,"R7",[["R7",10],["R6",15]],[],"計算","柱與基腳接合鋼筋（插筋）","承壓強度、最少 0.005A1、受壓伸展長度","50×50 柱立於 200×200 基腳（柱筋未伸入），PL＝80、PD＝50 tf，設計接合鋼筋與其伸展長度","強度設計","112 年版：承壓 22.8.3.2、插筋 16.3.4.1、受壓伸展 25.4.9.2，內容與舊版相同。",false],
+["108-2",25,"R2",[["R2",15],["R5",10]],["R6"],"計算","單筋梁最大與最小設計彎矩強度","εt＝0.004 上限、1.33 dagg 排筋、As,min、裂縫控制間距","單筋單排矩形梁（主筋 D25、箍筋 D13），依規範求可能的最大與最小 φMn","強度設計","112 年版條號：εt≥0.004 為 9.3.3.1、As,min 為 9.6.1.2、排筋淨距 25.2.1、裂縫間距表 24.3.2，數值規定相同。",false],
+["108-3",20,"S1",null,["S4"],"計算＋問答","形狀因子的定義與計算","f＝Mp/My＝Z/S","說明形狀因子的定義與物理意義，計算 H600×300×12×22 的形狀因子","不限","",false],
+["108-4",30,"S6",null,["S2"],"計算＋問答","填角銲縱向搭接","最小銲腳尺寸、最小銲道長度、最大尺寸、U＝1","20 cm 寬 16 mm 鋼板以縱向填角銲搭接於 20 mm 板：最小銲腳與最小長度、不計剪力遲滯時的 L 與最大銲腳尺寸（未說明原因不計分）","LRFD","",false],
+["109-1",25,"R5",null,[],"計算","簡支梁撓度檢核","Icr、Mcr、Ie、活載重即時撓度 ≤ ℓ/360","跨度 10 m 簡支梁 30×55、5-D25，wD＝1.2 tf/m、中點 PL＝4.8 tf，一般樓層、無隔間牆，檢核撓度","強度設計","有效慣性矩：當年用 Branson 式 Ie＝(Mcr/Ma)³Ig＋[1−(Mcr/Ma)³]Icr；112 年版改用表 24.2.3.5 的 Ie＝Icr/[1−((2/3)Mcr/Ma)²(1−Icr/Ig)]，Ie 較小、撓度較大，需重算。",true],
+["109-2",25,"R8",null,["R4"],"問答","耐震柱圍束區與非圍束區箍筋","Ash 兩式、s≤min(b/4,6db,s0)、ℓo、Vc＝0 條件","說明耐震細部中柱頭圍束區與柱中央非圍束區的箍筋、繫筋規定，並比較兩區間距計算的相同與不同（免計算）","強度設計","條號由舊版 15.5.4 改為 18.7.5；112 年版另加 Pu＞0.3Agfc′ 時的第三式 Ash（0.2kf kn Pu/(fyt Ach)）與 hx≤20 cm 的要求。",false],
+["109-3",30,"S3",null,["S1"],"計算","雙角鋼組合受壓構材","修正長細比 (KL/r)m、撓曲扭轉挫屈 Fe、Fcr＝0.658^(Fy/Fe)Fy","2438.4 mm 的雙角鋼組合柱（間距 19 mm、2 處銲接），已知 Fe＝185 MPa、Ae＝2361 mm²，求 KL/r 與 LRFD 受壓強度","LRFD","",false],
+["109-4",20,"S1",null,[],"問答","A992 與 A572 Gr.50 鋼材比較","降伏比、碳當量、P 與 S 含量、耐震用途","分析比較 A992 與 A572 Grade 50 鋼材的特性差異","不限","",false],
+["110-1",25,"R2",null,["R1"],"計算","梯形斷面單筋梁設計彎矩強度","非矩形應力塊、εt 與過渡區 φ","梯形斷面（頂寬 30 cm、斜邊 1:4）d＝53 cm、5-D25，求 φMn","強度設計","",false],
+["110-2",25,"R8",null,["R4"],"問答","耐震柱縱筋與箍筋規定的理由","0.01～0.06Ag、6db 防主筋挫屈","說明耐震柱縱筋不小於 0.01Ag、不大於 0.06Ag 的原因，以及箍筋間距「6 倍主筋直徑」的原因","強度設計","條號改為 18.7.4.1、18.7.5.3，內容相同。",false],
+["110-3",25,"S4",null,["S1"],"計算","H 型鋼加焊蓋板補強","等降伏彎矩 My、等塑性彎矩 Mp，反求鋼板寬","H692×300×13×20 上下翼板焊 10 mm 鋼板，使其 My 或 Mp 與 H700×300×13×24 相同，求鋼板寬 x","不限","",false],
+["110-4",25,"S5",null,["S4"],"計算","懸臂梁加斜撐（梁受壓彎）","拆節點得軸力、互制式","懸臂 H600×200×11×17 與 L150×150×19 斜撐組成靜不定結構，Pu＝50 tf、斜撐拉力 93.56 tf，以 LRFD 檢核鋼梁","LRFD","",false],
+["111-1",25,"S4",null,["S1"],"計算","為承載需增加的側向支撐數","Lp、Lr、Mn 與 Lb 的關係反求 Lb","簡支 H600×200×11×17 跨 8.8 m、Wu＝8 tf/m、Fy＝3.5，Cb 取 1.0，求最少的等間距側撐數與間距","LRFD","",false],
+["111-2",25,"R6",null,["R4"],"計算","柱縱筋 D29 與 D25 搭接長度","受壓搭接 0.0071fy db、不同號數取大","柱的縱向受壓鋼筋 D29 與 D25 搭接，fy＝4200、fc′＝280，不考慮修正因數，求搭接長度","強度設計","112 年版拉力簡算式多一個 ψg（4200 級為 1.0，數值不變）。高點以柱筋可能受拉改用拉力乙級搭接得 157 cm；若照題意純受壓，依 25.5.5 取 max(D29 的 ℓdc, D25 的 ℓsc)，詳解批次兩種都寫。",false],
+["111-3",25,"S6",null,[],"問答","高強度螺栓鎖緊方法與摩阻型接合","轉角法、扭矩扳手、直接張力指示器、扭剪型螺栓；μ、預拉力、填板","列舉四項高強度螺栓鎖緊方法；影響摩阻型接合抗滑強度的因素","不限","",false],
+["111-4",25,"R2",null,["R1"],"計算","T 形梁容許最大拉力鋼筋與 φMn","εt＝0.004、翼板與腹板受壓、d 與 dt 的差別","有效版寬 75 cm 的 T 梁雙層拉力筋（d＝50.2、dt＝53.1 cm），求規範容許的最大 As 與對應 φMn","強度設計","",false],
+["112-1",25,"R2",[["R7",5],["R2",20]],[],"計算","版的單雙向判斷、T 梁有效翼寬與支承負彎矩","L/S≤2、有效翼寬、指定 φ＝0.9 時的 Mn,0.005","樓層平面：判斷三區樓版單向或雙向、求小梁第 II 跨有效版寬、證明支承處不配下緣鋼筋亦可滿足撓曲強度","強度設計","有效翼寬：110 年版 2.12.2（L/4、bw＋16hf、梁心距）；112 年版表 6.3.2.1 改為每側懸出 ≤ min(8h, sw/2, ℓn/8)，用淨跨 ℓn，答案可能不同。",true],
+["112-2",25,"R4",[["R4",25]],["R1"],"計算","矩形柱給定極限應變求 φPn、φMn","應變諧合、β1＝0.825、P–M 內插判斷安全","40×60 柱 10-D29，給定極限應變分布，求設計軸力與彎矩；並判斷能否承受 e/h＝0.1 的 400 tf 軸壓","強度設計","",false],
+["112-3",25,"S4",null,["S1"],"計算＋問答","圓鋼棒簡支梁撓度與使用性","I＝πd⁴/64 推導、ASD 撓度 ≤ L/360、使用性課題","直徑 2.5 cm A36 鋼棒跨 76.2 cm，中點 D 445 N、L 1112 N：推導 I、以 ASD 檢核撓度、論述使用性要求與對策","ASD","",false],
+["112-4",25,"S2",null,["S6"],"計算＋問答","T 形斷面拉力構材","降伏、斷裂（U）、L/r≤300 的最大長度","T 形拉力構材端部翼板邊緣填角銲 38 cm，D＝18、L＝54 tf：以 LRFD 檢核受拉強度；分析最大長度與限制目的","LRFD","",false],
+["113-1",25,"R2",null,["R1"],"計算","雙筋矩形梁極限狀態","深斷面、壓力筋不降伏、二次方程求 c","b＝32、d＝53 cm，As＝25.3、As′＝10.1 cm²，已知拉力筋降伏，求 c、Mn、εs′ 與 φ","強度設計","",false],
+["113-2",25,"R4",null,["R1"],"計算","已知 Pu 求柱可承受的最大彎矩","由 Pnb 判斷 φ、應變諧合求 c、對塑心取矩","45×50 柱 4+4 D25，Pnb＝230 tf，Pu＝195 tf，已知 εs′＝0.0023，求最大設計彎矩 Mu","強度設計","",false],
+["113-3",25,"S6",null,["S4"],"計算＋問答","剪力接合板（ASD）與使用性設計考量","剪力降伏、剪力斷裂、塊狀剪力撕裂；預拱、膨脹、腐蝕","10 mm A572 Gr.50 剪力板（銲於柱、以 20 mm 螺栓接梁），以 ASD 決定設計剪力強度；列舉撓度與振動以外的設計考慮","ASD","",false],
+["113-4",25,"S5",null,["S3","S1"],"計算","矩形鋼管梁柱（細長肢材）","箱形翼板寬厚比 b＝B−3t、λc、互制式","300×200×9 鋼管柱長 3 m（上鉸下固），D 38.5、L 115 tf，檢核是否細長肢材與抗壓強度，並求強軸可承受的最大彎矩","LRFD","",false],
+["114-1",25,"R4",null,["R1"],"計算","已知 Pn 求柱最大 Mn 與 φ","平衡點、壓降拉降區、過渡區 φ","b＝50、h＝60 cm，As＝As′＝38.8 cm²，已知 Pcy＝203 tf，求 Pn＝265 tf 時的 Mn 與 φ","強度設計","",false],
+["114-2",25,"R5",null,[],"計算","簡支梁即時撓度與活載重撓度","nAs 轉換斷面、Icr、Ie（2/3 Mcr 式）","L＝8 m、Ig＝630000 cm⁴、Mcr＝7 tf-m、As＝30.4 cm²，求 Δi(D＋L) 與活載重撓度（題目附的 Icr 公式漏 n）","強度設計","本題已用 112 年版的 Ie 式（表 24.2.3.5），與現行規範一致。",false],
+["114-3",25,"S3",null,["S1"],"計算","等邊角鋼受壓容許軸力（ASD）","主軸 Imin、b/t 與 Qs、Cc′、Fa","兩端鉸接 L130×130×9、長 325 cm、Fy＝2.55，求容許軸壓強度（要先由 Ix、Iy、Ixy 求主軸迴轉半徑）","ASD","",false],
+["114-4",25,"S4",null,["S1"],"計算","簡支鋼梁強軸與弱軸標稱撓曲強度","翼板非結實 FLB、LTB 非彈性區、Cb＝1.2","RH-434×299×10×15 跨 600 cm、Fy＝3.5、Lp＝304、Lr＝792 cm，求強軸與弱軸 Mn","LRFD","",false]
+].map(a=>({id:a[0],y:+a[0].slice(0,3),no:+a[0].slice(4),pts:a[1],u:a[2],parts:a[3]||[[a[2],a[1]]],also:a[4],kind:a[5],type:a[6],meth:a[7],sum:a[8],dm:a[9],ver:a[10],vc:a[11]}));
+const U=[{"id":"R1","n":"設計基本：載重組合、φ 與斷面分析假設","c":1,"r":1,"pre":[],"intro":"強度設計法的共同語言：把載重放大（載重組合），把強度打折（φ），要求設計強度不小於需求強度。斷面分析的三個假設（平面保持平面、εcu＝0.003、0.85fc′ 等值應力塊）是梁和柱的共同起點。","tip":"10 年沒有單獨出題，但每一題 RC 計算都從這裡出發：φ 怎麼取（看 εt）、β1 怎麼算、單位用 kgf 還是 tf。先把這單元的數字背熟，後面每題都快。","nodes":[{"id":"R1-1","s":0,"t":"強度設計法與規範版本","c":"設計強度 φSn 必須不小於係數化載重造成的需求強度 U。Sn 是用規定強度與實際尺寸算出的標稱強度，φ 反映材料、尺寸與破壞模式的不確定性。現行規範是 112 年版「建築物混凝土結構設計規範」，章節依 ACI 318-19 重新編排（第 5 章載重、第 9 章梁、第 10 章柱、第 18 章耐震、第 21 章 φ、第 22 章斷面強度、第 24 章使用性、第 25 章鋼筋細節）。105–112 年考題用的是 100／106／110 年版，條號是 2.x、3.x、4.x 那一套；看到舊條號要會對應。","code":[["1.1","規範依建築技術規則建築構造編訂定，是最低要求"],["21.1","設計強度＝φ×標稱強度"],["表 21.2.1","各種作用的 φ"]],"f":[["\\phi S_n\\ \\ge\\ U","強度設計的基本要求"]],"ck":["確認題目指定的規範版本（考卷卷首常註明，未依規定作答不計分）","確認單位：kgf、cm 或 tf、m；答案寫在指定位置"],"k":["題目指定規範版本與單位（107、108 年卷首註明）"],"q":[],"l":["R1-2","R1-4"]},{"id":"R1-2","s":0,"t":"載重組合","c":"把不同載重乘上載重因數後組合，取最不利者。只有靜載重時 1.4D；一般樓層 1.2D＋1.6L；地震 1.2D＋1.0E＋1.0L 與 0.9D＋1.0E。題目只給服務載重時，第一步就是算 Pu、Mu。土壓、流體壓力 H、F 依規範併入。","code":[["5.3.1","設計載重組合（1.4D、1.2D＋1.6L＋0.5(Lr 或 S 或 R) 等）"],["5.3.3","特定情形活載重因數可降為 0.5"]],"f":[["U=1.4D\\qquad U=1.2D+1.6L+0.5(L_r\\ \\text{或}\\ S\\ \\text{或}\\ R)","重力載重"],["U=1.2D+1.0E+1.0L\\qquad U=0.9D+1.0E","含地震"]],"ck":["列出所有載重類別（D、L、E、W、H）","逐一代入組合，取最大（也檢查 0.9D 的上浮或傾倒情形）"],"k":["由 φMn 反推可承受的 Pu，再用 1.4(D＋F) 求最大靜載重（107）","服務載重 PD、PL 先組合成 Pu（105、108）"],"q":["107-1","108-1"],"l":["R1-1"]},{"id":"R1-3","s":0,"t":"材料性質：Ec、fr、Es、εy","c":"混凝土彈性模數 Ec 與開裂模數 fr 都和 √fc′ 成正比（常重混凝土）。鋼筋 Es＝2.04×10⁶ kgf/cm²，降伏應變 εy＝fy/Es（4200 級約 0.00206，規範允許取 0.002）。常用鋼筋：D10、D13（fy 2800）、D16 以上（fy 4200）。","code":[["19.2.2.1","Ec＝15000√fc′（常重混凝土）","?"],["19.2.3.1","fr＝2.0λ√fc′"],["20.2.2.2","Es＝2.04×10⁶ kgf/cm²"],["21.2.2.1","εty＝fy/Es；4200 級可取 0.002"]],"f":[["E_c=15000\\sqrt{f_c'},\\qquad f_r=2.0\\lambda\\sqrt{f_c'}\\quad(\\text{kgf/cm}^2)","撓度題必用"],["\\varepsilon_y=\\frac{f_y}{E_s}=\\frac{4200}{2.04\\times10^6}=0.00206\\approx0.002","拉力筋是否降伏的分界"]],"ck":[],"k":["由 Ec、Es 求模數比 n（109、114）"],"q":["109-1","114-2"],"l":["R5-1"]},{"id":"R1-4","s":1,"t":"φ 與淨拉應變分類","c":"φ 由最外層拉力鋼筋的淨拉應變 εt 決定：εt ≤ εty 為壓力控制（橫箍 0.65、螺箍 0.75），εt ≥ εty＋0.003（4200 級即 0.005）為拉力控制（0.90），中間是過渡區線性內插。剪力與扭力 0.75、承壓 0.65。注意舊版螺箍筋柱是 0.70，112 年版改為 0.75。","code":[["表 21.2.1","剪力、扭力 0.75；承壓 0.65；壓拉桿 0.75"],["表 21.2.2","依 εt 分類：壓力控制、過渡、拉力控制"]],"f":[["\\varepsilon_t=0.003\\,\\frac{d_t-c}{c}","dt 是最外層拉力筋深度（不是 d）"],["\\phi_{\\text{橫箍}}=0.65+0.25\\,\\frac{\\varepsilon_t-\\varepsilon_{ty}}{0.003}=0.483+83.3\\,\\varepsilon_t","過渡區，εty 取 0.002"],["\\phi_{\\text{螺箍}}=0.75+0.15\\,\\frac{\\varepsilon_t-\\varepsilon_{ty}}{0.003}","過渡區"],["c_{0.005}=\\tfrac{3}{8}d_t,\\qquad c_{0.004}=\\tfrac{3}{7}d_t,\\qquad c_b=\\tfrac{3}{5}d_t","三個常用的中性軸位置（εty＝0.002）"]],"ck":["求出 c 後算 εt（用 dt）","εt≥0.005 → φ＝0.9；εt≤0.002 → 0.65／0.75；中間內插"],"k":["梯形梁 εt＝0.00478 落在過渡區（110）","T 梁 εt＝0.004 時 φ＝0.817（111）","柱過渡區 φ（114）"],"q":["110-1","111-4","114-1","113-1"],"l":["R2-2","R4-3"]},{"id":"R1-5","s":1,"t":"斷面分析假設與等值矩形應力塊","c":"撓曲與軸力的標稱強度都用同一組假設：應變沿深度線性、混凝土極限壓應變 0.003、不計混凝土拉力、鋼筋應力＝Esεs ≤ fy。混凝土壓力用 0.85fc′、深度 a＝β1c 的矩形應力塊代替。β1 隨 fc′ 變化：280 以下 0.85，每增加 70 減 0.05，下限 0.65（例如 fc′＝315 時 0.825）。","code":[["22.2.1","應變諧合與平衡"],["22.2.2.1","εcu＝0.003"],["22.2.2.4.1","0.85fc′ 均布於 a＝β1c"],["表 22.2.2.4.3","β1"]],"f":[["\\beta_1=0.85-0.05\\,\\frac{f_c'-280}{70},\\qquad 0.65\\le\\beta_1\\le0.85","fc′ 以 kgf/cm² 計"],["C_c=0.85f_c'\\,a\\,b,\\qquad f_s=E_s\\varepsilon_s\\le f_y","壓力與鋼筋應力"]],"ck":[],"k":["fc′＝315 用 β1＝0.825（112）"],"q":["112-2"],"l":["R2-1","R4-2"]},{"id":"R1-6","s":2,"t":"考卷作答規格","c":"結構設計是「照規範一步一步檢核」的科目，考卷常規定：依指定版本規範、列出計算過程、以 # 標示答案、單位用 kgf。卷首也常附參考公式，有些公式故意有錯（114-2 的 Icr 漏 n、111 題「請自行檢查正確性」），要先檢查再用。","code":[],"f":[],"ck":["讀卷首：規範版本、單位、答案標示","檢查題目附的公式是否正確（單位、係數）","每個檢核寫出「規範要求 → 本題值 → OK/NG」"],"k":["卷首規定未依規範作答不予計分（108）","題目附公式要求自行檢查正確性（111、114）"],"q":["108-1","111-1","114-2"],"l":["R1-1"]}]},{"id":"R2","n":"梁的撓曲（單筋、雙筋、T 梁）","c":1,"r":2,"pre":["R1"],"intro":"梁的撓曲是 RC 的核心：已知斷面求 φMn（分析），或已知 Mu 求 As（設計）。不論單筋、雙筋、T 形或梯形，都是「假設 → 平衡求 c → 檢查假設 → 求 Mn → 由 εt 定 φ」五步。","tip":"10 年中 7 年出題、占全卷 15%，是最穩的送分單元。常見陷阱：εt 要用 dt、T 梁先判斷 a 有沒有超過翼板、雙筋梁的壓力筋不一定降伏、題目指定 φ＝0.9 時中性軸上限是 3/8 dt。","nodes":[{"id":"R2-1","s":0,"t":"單筋矩形梁分析","c":"先假設拉力筋降伏，由 T＝C 解出 a，再算 c＝a/β1 與 εt 檢查假設與 φ。若 εt 小於 εty，表示拉力筋沒有降伏，要用應變諧合重解（二次方程）。","code":[["22.3","撓曲強度計算"],["22.2","斷面分析假設"]],"f":[["a=\\frac{A_sf_y}{0.85f_c'b},\\qquad c=\\frac{a}{\\beta_1}","拉力筋降伏時"],["M_n=A_sf_y\\left(d-\\frac a2\\right)","標稱彎矩"]],"ck":["假設 fs＝fy，由 T＝C 求 a","c＝a/β1，εt＝0.003(dt−c)/c","εt ≥ εty？否 → 用應變諧合重解","由 εt 決定 φ，φMn ≥ Mu？","非預力梁 εt ≥ 0.004？"],"k":["單筋梁求 φMn，反推集中載重（107）","最大與最小設計彎矩強度（108）"],"q":["107-1","108-2"],"l":["R1-4","R2-2"]},{"id":"R2-2","s":1,"t":"拉力控制與鋼筋量上下限","c":"鋼筋太少：開裂瞬間就斷（脆性），所以有 As,min。鋼筋太多：混凝土先壓碎、沒有預警，所以非預力梁 εt 至少 0.004；想要 φ＝0.9 則 εt ≥ 0.005。考題常問「規範容許的最大鋼筋量」就是 εt＝0.004 時的 As。","code":[["9.6.1.2","As,min＝max(0.8√fc′/fy, 14/fy)·bw·d"],["9.3.3.1","非預力梁（Pu＜0.10fc′Ag）εt ≥ 0.004"],["表 21.2.2","εt ≥ 0.005 為拉力控制"]],"f":[["A_{s,min}=\\max\\!\\left(\\frac{0.8\\sqrt{f_c'}}{f_y},\\ \\frac{14}{f_y}\\right)b_wd","fc′ ≤ 306 時 14/fy 控制"],["A_{s,max}:\\ c=\\tfrac37d_t,\\ a=\\beta_1c,\\ A_sf_y=0.85f_c'ab","εt＝0.004 的最大鋼筋量"]],"ck":["As ≥ As,min","εt ≥ 0.004（否則不合規範）","εt ≥ 0.005 才能用 φ＝0.9"],"k":["最大鋼筋量（εt＝0.004）與最小鋼筋量（108）","T 梁容許最大 As（111）","指定 φ＝0.9 證明不需下緣筋（112）"],"q":["108-2","111-4","112-1"],"l":["R2-1","R1-4"]},{"id":"R2-3","s":1,"t":"單筋梁設計（求 As）","c":"設計題已知 Mu 求 As：先假設 φ＝0.9，由 Rn＝Mu/(φbd²) 求 ρ，再檢查 As,min、εt 與排筋。若 εt 不足，改加大斷面或改成雙筋梁。","code":[["9.5.1.1","φMn ≥ Mu"],["9.6.1.2","As,min"]],"f":[["R_n=\\frac{M_u}{\\phi bd^2},\\qquad \\rho=\\frac{0.85f_c'}{f_y}\\left(1-\\sqrt{1-\\frac{2R_n}{0.85f_c'}}\\right)","由 Mu 直接求 ρ"]],"ck":["估 d（h − 保護層 − 箍筋 − db/2）","假設 φ＝0.9 求 Rn、ρ、As","選鋼筋、檢查能否排成一排（淨距）","回頭算 a、c、εt，確認 φ 與 As,min"],"k":["擋土牆牆身配筋（105）"],"q":["105-2"],"l":["R2-7","R7-5"]},{"id":"R2-4","s":1,"t":"雙筋梁","c":"壓力筋 As′ 不一定降伏。d/d′ 大（深斷面，約 >5）時，拉力筋降伏而壓力筋常不降伏；判斷方法是先假設兩者都降伏求 c，再檢查 εs′＝0.003(c−d′)/c。壓力筋不降伏時，fs′＝Esεs′ 代回平衡得 c 的二次方程。壓力筋位置的混凝土要扣 0.85fc′。","code":[["22.2","應變諧合"],["9.7.6.4","壓力筋需以箍筋圍束"]],"f":[["0.85f_c'\\beta_1cb+A_s'\\left(f_s'-0.85f_c'\\right)=A_sf_y","平衡"],["f_s'=E_s\\cdot0.003\\,\\frac{c-d'}{c}\\le f_y","壓力筋應力"],["M_n=C_c\\left(d-\\frac a2\\right)+C_s\\,(d-d')","對拉力筋取矩"]],"ck":["假設 As、As′ 都降伏求 c","檢查 εs′ ≥ εy？否 → fs′＝Esεs′ 解二次方程","檢查 εt 與 φ","Mn 對拉力筋取矩"],"k":["深斷面雙筋梁求 c、Mn、εs′、φ（113）","雙筋梁反求荷載（106）"],"q":["113-1","106-2"],"l":["R2-1"]},{"id":"R2-5","s":1,"t":"T 形梁與有效翼寬","c":"翼板受壓時先求有效翼寬 be。若 a ≤ hf，當作寬 be 的矩形梁；若 a > hf，把壓力分成翼板懸出部分與腹板部分。翼板受拉（負彎矩）時只能用腹板寬 bw。112 年版的有效翼寬每側懸出取 8h、淨距一半、淨跨 1/8 的最小值（舊版是 L/4、bw＋16hf、梁心距）。題目直接給「有效版寬」時不要再折減。","code":[["表 6.3.2.1","T 梁有效翼寬（每側懸出 ≤ 8h、sw/2、ℓn/8）"],["6.3.2.2","單側翼板 ≤ 6h、sw/2、ℓn/12"]],"f":[["b_e=b_w+2\\min\\!\\left(8h_f,\\ \\frac{s_w}{2},\\ \\frac{\\ell_n}{8}\\right)","內梁（112 年版）"],["C_f=0.85f_c'(b_e-b_w)h_f,\\qquad C_w=0.85f_c'\\,b_w\\,a","a > hf 時"]],"ck":["判斷正彎矩（翼板受壓）或負彎矩（翼板受拉 → 用 bw）","求 be（或用題目給的有效版寬）","先假設 a ≤ hf；不成立再分翼板、腹板","εt 用 dt，雙層鋼筋時 d 與 dt 不同"],"k":["有效版寬 75 cm 的 T 梁最大 As（111）","小梁第 II 跨有效版寬（112）"],"q":["111-4","112-1"],"l":["R2-2","R7-1"]},{"id":"R2-6","s":2,"t":"非矩形斷面（梯形、三角形）","c":"等值應力塊仍是 0.85fc′、深度 a，但受壓面積要依形狀積分。梯形斷面把受壓區分成中間矩形加兩側三角形，各自的合力作用在各自形心。","code":[["22.2.2.4","應力塊適用於任何形狀的受壓區"]],"f":[["C_c=0.85f_c'A_c(a),\\qquad M_n=\\sum C_i\\,(d-y_i)","分塊取矩"]],"ck":["寫出受壓面積 Ac 與 a 的關係","T＝C 解 a（可能是二次式）","各分塊合力 × 力臂求 Mn","εt 與 φ"],"k":["梯形斷面單筋梁 φMn（110）"],"q":["110-1"],"l":["R2-1"]},{"id":"R2-7","s":2,"t":"鋼筋排列、保護層與施工性","c":"同一排鋼筋淨距不得小於 2.5 cm、db、4/3 粗骨材最大粒徑。保護層（梁一般 4 cm 量到箍筋外緣）決定 d。考題「最大鋼筋量」除了 εt＝0.004，還要看一排最多放得下幾支，取兩者小值。","code":[["25.2.1","平行鋼筋淨距 ≥ max(2.5 cm, db, 4/3 dagg)"],["20.5.1.3","保護層"]],"f":[["b\\ge 2(\\text{保護層}+d_{\\text{箍}})+n\\,d_b+(n-1)\\,s_{clear}","一排可放 n 支"]],"ck":["算 dagg×4/3、db、2.5 cm 取大為淨距","求一排最多支數 n","與強度要求的 As 比較"],"k":["1.33 dagg 控制一排最多 5 支（108）"],"q":["108-2"],"l":["R2-2","R5-6"]},{"id":"R2-8","s":2,"t":"連續梁支承處負彎矩","c":"連續梁支承處受負彎矩，受壓區在梁底、寬度只有 bw。若題目要求全梁以單一臨界負彎矩設計並以拉力控制，可用 c＝3/8 dt 求斷面在不配壓力筋時的 φMn,0.005，與 Mu,max 比較。","code":[["6.5","連續梁近似彎矩係數"],["9.7.3","鋼筋截斷與延伸"]],"f":[["\\phi M_{n,0.005}=0.9\\cdot0.85f_c'\\beta_1\\!\\left(\\tfrac38d_t\\right)b_w\\left(d-\\tfrac{a}{2}\\right)","拉力控制下不靠壓力筋能提供的最大彎矩"]],"ck":["負彎矩：受壓區寬度用 bw","算 c＝3/8 dt 的 φMn","φMn,0.005 ≥ Mu,max → 不需壓力筋"],"k":["證明支承處不配下緣筋亦可（112）"],"q":["112-1"],"l":["R2-5","R6-6"]}]},{"id":"R3","n":"剪力、扭力與剪力摩擦","c":2,"r":2,"pre":["R2"],"intro":"剪力由混凝土 Vc 與箍筋 Vs 共同承擔；扭力超過門檻才需要設計，且要同時配閉合箍筋與縱向筋。剪力摩擦用在托架、施工縫等沿指定面滑動的情況。","tip":"10 年只有 2 題用到剪力（20 分），扭力 10 年沒考。但剪力是梁、牆、基腳、托架的必要檢核，常藏在大題的一小題裡。記住 Vs 上限與兩級間距規定。","nodes":[{"id":"R3-1","s":0,"t":"混凝土剪力強度 Vc","c":"Vc 是混凝土（壓力區、骨材咬合、榫釘作用）承擔的剪力。112 年版有三個式子：配足最少剪力筋時可用簡式 0.53√fc′ bw d 或含 ρw 的式子；沒有配最少剪力筋時要用含尺寸效應 λs 的式子（深梁、厚版 Vc 變小）。有軸壓力時加 Nu/(6Ag)。","code":[["表 22.5.5.1","Vc 三式（a）簡式（b）含 ρw（c）含 λs","?"],["22.5.5.1.3","λs＝√(2/(1＋0.004d))，d 以 mm 計","?"]],"f":[["V_c=0.53\\lambda\\sqrt{f_c'}\\,b_wd\\quad(A_v\\ge A_{v,min})","最常用的簡式（kgf、cm）"],["V_c=\\left[2.1\\lambda_s\\lambda\\,(\\rho_w)^{1/3}\\sqrt{f_c'}+\\frac{N_u}{6A_g}\\right]b_wd\\quad(A_v<A_{v,min})","未配最少剪力筋（係數待核）"]],"ck":["確認是否配了 Av,min，決定可用哪一式","有軸壓（柱）時加 Nu/6Ag 項","Vc 用 √fc′ ≤ √700（約 26.5）"],"k":["評估梁在荷載 P 時會不會剪力破壞（106）"],"q":["106-2"],"l":["R3-2"]},{"id":"R3-2","s":1,"t":"箍筋設計：Vs、間距與 Av,min","c":"Vu > φVc 時需箍筋提供 Vs＝Av fyt d/s。Vs 有上限（斷面太小要放大斷面），間距分兩級：Vs ≤ 1.06√fc′ bw d 時 s ≤ min(d/2, 60 cm)，超過則減半。Vu > φVc/2 左右就要配最少剪力筋。臨界斷面在支承面外 d 處。","code":[["22.5.8.5.3","Vs＝Av fyt d/s"],["22.5.1.2","Vu ≤ φ(Vc＋2.1√fc′ bw d)（斷面尺寸上限）"],["9.7.6.2.2","最大間距 d/2、60 cm；Vs 大時 d/4、30 cm"],["9.6.3.4","Av,min＝max(0.2√fc′, 3.5)·bw s/fyt"]],"f":[["V_s=\\frac{V_u}{\\phi}-V_c,\\qquad s=\\frac{A_vf_{yt}d}{V_s}","φ＝0.75"],["V_s\\le2.1\\sqrt{f_c'}\\,b_wd","否則加大斷面"],["A_{v,min}=\\max\\!\\left(0.2\\sqrt{f_c'},\\ 3.5\\right)\\frac{b_ws}{f_{yt}}","最少剪力筋"]],"ck":["臨界斷面（支承面外 d）的 Vu","φVc ≥ Vu？是 → 只需 Av,min（或免配）","Vs＝Vu/φ − Vc，檢查 Vs 上限","由 Vs 求 s，與最大間距、Av,min 比較"],"k":["兩側 D13@10、中央 D13@20，判斷 C 點剪力是否足夠（106）"],"q":["106-2"],"l":["R3-1","R8-5"]},{"id":"R3-3","s":1,"t":"無剪力筋構材（版、牆、基腳）","c":"版、牆、基腳通常不配剪力筋，所以厚度要讓 φVc ≥ Vu。擋土牆牆身取 1 m 寬當成懸臂版，由底部（或距底 d 處）的 Vu 反求最小厚度。注意 112 年版未配最少剪力筋時 Vc 要乘 λs。","code":[["7.6.3.1","單向版可免配最少剪力筋"],["表 22.5.5.1(c)","未配 Av,min 時的 Vc（含 λs）","?"]],"f":[["\\phi V_c=0.75\\cdot0.53\\sqrt{f_c'}\\,(100)\\,d\\ \\ge V_u","每公尺寬（舊版簡式；112 年版需乘 λs）"]],"ck":["取 1 m 寬，算臨界斷面 Vu（係數化）","由 φVc ≥ Vu 求 d，再加保護層得厚度","厚度取整（題目常要求 5 cm 倍數）"],"k":["懸臂擋土牆不需剪力筋的最小牆厚（105）"],"q":["105-2"],"l":["R7-5"]},{"id":"R3-4","s":0,"t":"扭力：門檻扭矩與平衡、諧合扭力","c":"Tu 小於門檻扭矩的 φ 倍時可忽略扭力。平衡扭力（靜定，扭矩不能重分配）必須照 Tu 設計；諧合扭力（靜不定，開裂後扭矩會重分配，如邊梁受版的扭）可以折減到開裂扭矩。","code":[["22.7.4.1","門檻扭矩 Tth＝0.27λ√fc′(Acp²/pcp)","?"],["22.7.3","平衡扭力與諧合扭力"]],"f":[["T_{th}=0.27\\lambda\\sqrt{f_c'}\\,\\frac{A_{cp}^2}{p_{cp}}","Acp、pcp：外框面積與周長"],["T_{cr}=4T_{th}","諧合扭力可折減到 φTcr"]],"ck":["算 Acp、pcp、Tth","Tu < φTth → 忽略扭力","判斷平衡或諧合扭力"],"k":["10 年未考；扭力設計流程可能以問答或小題出現"],"q":[],"l":["R3-5"]},{"id":"R3-5","s":1,"t":"扭力鋼筋設計","c":"扭力由閉合箍筋 At 與縱向筋 Al 組成的空間桁架承擔，θ 取 45°。剪力與扭力的箍筋要相加，斷面尺寸要同時滿足剪應力加扭應力的上限。","code":[["22.7.6.1","Tn＝2Ao At fyt cotθ/s"],["22.7.7.1","斷面尺寸上限（剪＋扭）"],["9.6.4","最少扭力筋","?"],["9.7.6.3.3","扭力箍筋間距 ≤ min(ph/8, 30 cm)"]],"f":[["\\frac{A_t}{s}=\\frac{T_u}{2\\phi A_o f_{yt}\\cot\\theta},\\qquad A_o=0.85A_{oh}","每一肢"],["A_\\ell=\\frac{A_t}{s}\\,p_h\\,\\frac{f_{yt}}{f_y}\\cot^2\\theta","縱向扭力筋"],["\\sqrt{\\left(\\frac{V_u}{b_wd}\\right)^2+\\left(\\frac{T_up_h}{1.7A_{oh}^2}\\right)^2}\\le\\phi\\left(\\frac{V_c}{b_wd}+2.1\\sqrt{f_c'}\\right)","實心斷面"]],"ck":["Tu ≥ φTth？","檢查斷面尺寸上限","At/s 與 Av/s 相加 → 箍筋","Al 分配到斷面四周，檢查最少量與間距"],"k":["10 年未考"],"q":[],"l":["R3-4","R3-2"]},{"id":"R3-6","s":2,"t":"剪力摩擦","c":"混凝土沿一個預定面（施工縫、托架與柱的介面）滑動時，用跨越該面的鋼筋提供夾緊力，Vn＝μAvf fy。整體澆置 μ＝1.4λ，粗糙施工縫 1.0λ，平滑 0.6λ。Vn 另有上限。","code":[["22.9.4.2","Vn＝μ Avf fy"],["表 22.9.4.2","μ：整體澆置 1.4λ"],["22.9.4.4","Vn 上限","?"]],"f":[["A_{vf}=\\frac{V_u}{\\phi\\,\\mu\\,f_y},\\qquad \\phi=0.75","剪力摩擦鋼筋"]],"ck":["確認介面種類決定 μ","Avf＝Vu/(φμfy)","檢查 Vn 上限"],"k":["托架剪力摩擦鋼筋（105）"],"q":["105-1"],"l":["R7-6"]}]},{"id":"R4","n":"柱：軸力與彎矩（P–M）","c":2,"r":1,"pre":["R1","R2"],"intro":"柱同時受軸力與彎矩。給定一個中性軸位置 c，就能用應變諧合算出一組 (Pn, Mn)；c 從大到小掃過，就是 P–M 互制圖。考題多半是「給應變分布求 P、M」或「給 Pn 求 Mn」。","tip":"10 年中 5 年出題，近三年（112、113、114）每年都考。關鍵：對「塑性形心」取矩、壓力筋位置扣 0.85fc′、由 εt 決定 φ、會判斷落在 P–M 圖哪一區。","nodes":[{"id":"R4-1","s":0,"t":"軸力強度 Po 與 Pn,max","c":"純軸壓強度 Po＝0.85fc′(Ag−Ast)＋fyAst。因為實際上一定有偏心，規範把最大軸力限制為橫箍柱 0.80Po、螺箍柱 0.85Po。螺箍筋柱 φ＝0.75（舊版 0.70）。","code":[["22.4.2.2","Po＝0.85fc′(Ag−Ast)＋fy Ast"],["表 22.4.2.1","Pn,max：橫箍 0.80Po、螺箍 0.85Po"],["表 21.2.2","壓力控制 φ：橫箍 0.65、螺箍 0.75"]],"f":[["P_o=0.85f_c'(A_g-A_{st})+f_yA_{st}","純軸壓"],["\\phi P_{n,max}=0.80\\,(0.65)P_o=0.52P_o\\ \\ (\\text{橫箍}),\\qquad 0.85\\,(0.75)P_o=0.6375P_o\\ \\ (\\text{螺箍})","112 年版"]],"ck":["算 Ag、Ast","Po","乘 α（0.80／0.85）與 φ（0.65／0.75）"],"k":["螺箍筋圓柱 φPn,max（107，舊版 φ＝0.70）"],"q":["107-2","112-2"],"l":["R4-5"]},{"id":"R4-2","s":1,"t":"應變諧合求一組 (Pn, Mn)","c":"給定 c（或給定某層鋼筋應變），由 εcu＝0.003 畫應變圖，求每層鋼筋應變與應力（壓力筋要扣 0.85fc′），混凝土 Cc＝0.85fc′β1cb。Pn＝ΣC−ΣT，Mn 對塑性形心（對稱配筋時就是斷面中心）取矩。","code":[["22.4.2","軸力與彎矩組合的標稱強度"],["22.2","應變諧合"]],"f":[["\\varepsilon_{si}=0.003\\,\\frac{c-d_i}{c},\\qquad f_{si}=E_s\\varepsilon_{si}\\ (|f_{si}|\\le f_y)","第 i 層鋼筋"],["P_n=C_c+\\sum C_{si}-\\sum T_i,\\qquad M_n=C_c\\!\\left(\\bar y-\\frac a2\\right)+\\sum F_i\\,(\\bar y-d_i)","ȳ：塑性形心距受壓緣"]],"ck":["由應變圖求 c","各層 εsi、fsi（壓力筋扣 0.85fc′）","Cc＝0.85fc′·β1c·b","Pn＝ΣF；Mn 對塑心取矩","εt 決定 φ"],"k":["給定應變分布求 Pa、Ma（106）","給定極限應變求 φPn、φMn（112）"],"q":["106-1","112-2","113-2"],"l":["R1-5","R4-3"]},{"id":"R4-3","s":1,"t":"P–M 互制圖與平衡點","c":"互制圖上的關鍵點：純壓 Po（與 Pn,max 平台）、壓力控制界限（εt＝εty，即平衡點 Pb、Mb）、拉力控制界限（εt＝0.005）、純彎。Pn > Pb 屬壓力控制，P 增加 M 反而下降；Pn < Pb 屬拉力側。d/d′ 大的深斷面，平衡點與「壓力筋剛降伏點」的上下順序不同。","code":[["表 21.2.2","φ 隨 εt 變化"],["22.4.2.1","Pn,max 平台"]],"f":[["c_b=\\frac{0.003}{0.003+\\varepsilon_y}\\,d_t=0.6\\,d_t","平衡破壞中性軸（εy＝0.002）"],["e=\\frac{M_n}{P_n},\\qquad e<e_b\\Rightarrow\\text{壓力控制}","偏心距判斷"]],"ck":["求平衡點 Pb（或題目給的 Pnb、Pcy）","比較 Pn 與 Pb 判斷區域","壓力控制區 φ＝0.65；過渡區內插"],"k":["軸力加倍後中性軸與 Mb 的變化（106）","以 Pnb 判斷 φ（113）","已知 Pcy、c < cb 判斷區域（114）","P–M 圖內插判斷能否承載（112）"],"q":["106-1","112-2","113-2","114-1"],"l":["R4-2","R4-4"]},{"id":"R4-4","s":2,"t":"已知 Pn（或 e）求 Mn","c":"已知軸力 Pn 時，c 是未知數：寫 Pn＝Cc(c)＋ΣCs(c)−ΣT(c)，若能判斷壓、拉筋都降伏，就是一次方程；否則是二次或三次方程（可試誤）。已知偏心 e 時，對拉力筋取矩更方便。","code":[["22.4.2","軸力與彎矩組合"]],"f":[["P_n=0.85f_c'\\beta_1c\\,b+A_s'(f_s'-0.85f_c')-A_sf_s(c)","解 c"]],"ck":["由題給條件判斷各層鋼筋是否降伏","列 Pn(c) 方程解 c","代回求 Mn、εt、φ","φMn 與 Mu 比較"],"k":["Pu＝195 tf 求最大 Mu（113）","Pn＝265 tf 求 Mn 與 φ（114）"],"q":["113-2","114-1"],"l":["R4-3"]},{"id":"R4-5","s":1,"t":"柱的縱筋與橫向鋼筋細節","c":"縱筋比 1%～8%（耐震構架 1%～6%）。橫箍間距 ≤ min(16db, 48 dt箍, 最小邊長)；每支縱筋要被箍筋角落或繫筋拉住。螺箍筋要有最小體積比，才能在保護層剝落後提供圍束。","code":[["10.6.1.1","0.01Ag ≤ Ast ≤ 0.08Ag"],["10.7.3.1","最少根數：矩形 4、螺箍 6"],["25.7.2.1","橫箍間距 ≤ 16db、48 dt、最小尺寸"],["25.7.3.3","螺箍筋體積比 ρs ≥ 0.45(Ag/Ach−1)fc′/fyt"]],"f":[["\\rho_s\\ge0.45\\left(\\frac{A_g}{A_{ch}}-1\\right)\\frac{f_c'}{f_{yt}}","螺箍筋"]],"ck":["Ast/Ag 介於 1%～8%","箍筋間距三個上限","螺箍體積比"],"k":["最小與最大縱筋量的原因（110）"],"q":["110-2"],"l":["R8-3"]},{"id":"R4-6","s":2,"t":"細長柱與彎矩放大","c":"柱細長時，軸力乘上側向變形會增加彎矩（二階效應）。無側移構架用 δns 放大，kℓu/r 小於 34＋12(M1/M2)（且 ≤ 40）時可忽略；有側移構架 kℓu/r ≤ 22 可忽略。","code":[["6.2.5","可忽略長細效應的條件"],["6.6.4.5","無側移構架彎矩放大 δns"]],"f":[["\\delta_{ns}=\\frac{C_m}{1-\\dfrac{P_u}{0.75P_c}}\\ge1,\\qquad P_c=\\frac{\\pi^2(EI)_{eff}}{(k\\ell_u)^2}","無側移"],["C_m=0.6+0.4\\,\\frac{M_1}{M_2}","無橫向載重，單曲率 M1/M2 為正"]],"ck":["判斷有無側移、算 kℓu/r","可忽略？否 → 算 Pc、Cm、δns","Mc＝δns M2 再做 P–M 檢核"],"k":["10 年未考"],"q":[],"l":["R4-3","S5-1"]},{"id":"R4-7","s":2,"t":"雙軸彎曲","c":"角柱同時受兩個方向的彎矩。考試常用 Bresler 倒數法估計：1/Pn ≈ 1/Pnx＋1/Pny−1/Po，適用於 Pn ≥ 0.1fc′Ag。","code":[["22.4","斷面強度（解說提及雙軸彎曲方法）","?"]],"f":[["\\frac1{P_n}=\\frac1{P_{nx}}+\\frac1{P_{ny}}-\\frac1{P_o}","Bresler 倒數法"]],"ck":[],"k":["10 年未考"],"q":[],"l":["R4-3"]}]},{"id":"R5","n":"使用性：撓度與裂縫","c":1,"r":3,"pre":["R2"],"intro":"強度夠不代表能用：梁可能下垂太多、裂縫太寬。撓度用彈性方法加上有效慣性矩 Ie 計算；裂縫靠限制靠近受拉面的鋼筋間距控制。","tip":"撓度題 10 年考 2 次（109、114），計算量大但步驟固定：n → x → Icr → Mcr → Ie → Δ。112 年版的 Ie 公式和舊版不同，這是改版最影響答案的地方。","nodes":[{"id":"R5-1","s":0,"t":"開裂轉換斷面與 Icr","c":"開裂後受拉混凝土不計，鋼筋換算成 nAs 的混凝土。由「受壓區對中性軸的一次矩＝nAs 的一次矩」解出 x，再算 Icr。有壓力筋時換算成 (n−1)As′。","code":[["24.2.3.5","撓度計算用的 Icr、Ie"]],"f":[["n=\\frac{E_s}{E_c},\\qquad \\frac{bx^2}{2}=nA_s(d-x)","求中性軸 x"],["I_{cr}=\\frac{bx^3}{3}+nA_s(d-x)^2","單筋矩形"]],"ck":["n＝Es/Ec","解 x","Icr（注意題目公式是否漏 n）"],"k":["Icr 計算（109、114，114 題目附的公式漏 n）"],"q":["109-1","114-2"],"l":["R1-3","R5-2"]},{"id":"R5-2","s":1,"t":"有效慣性矩 Ie（112 年版與舊版）","c":"梁只有部分開裂，剛度介於 Ig 與 Icr 之間。112 年版改用 Bischoff 式：Ma ≤ (2/3)Mcr 時 Ie＝Ig，否則用下式。舊版（109 年考題）用 Branson 式。112 年版的 Ie 比較小（撓度比較大），尤其鋼筋比低的梁。","code":[["表 24.2.3.5","Ie＝Icr/[1−((2/3)Mcr/Ma)²(1−Icr/Ig)]"],["24.2.3.5（舊版 2.11.2.3）","Branson 式（109 年考題用）"]],"f":[["I_e=\\frac{I_{cr}}{1-\\left(\\dfrac{(2/3)M_{cr}}{M_a}\\right)^2\\left(1-\\dfrac{I_{cr}}{I_g}\\right)}\\quad\\left(M_a>\\tfrac23M_{cr}\\right)","112 年版"],["I_e=\\left(\\frac{M_{cr}}{M_a}\\right)^3I_g+\\left[1-\\left(\\frac{M_{cr}}{M_a}\\right)^3\\right]I_{cr}\\le I_g","舊版 Branson 式"],["M_{cr}=\\frac{f_rI_g}{y_t}","開裂彎矩"]],"ck":["Mcr＝frIg/yt","Ma 用服務載重彎矩（D 或 D＋L 分開算）","Ma ≤ 2/3 Mcr → Ie＝Ig；否則用公式"],"k":["Branson 式檢核撓度（109，舊版）","2/3 Mcr 式求 Ie（114）"],"q":["109-1","114-2"],"l":["R5-1","R5-3"]},{"id":"R5-3","s":1,"t":"即時撓度與活載重撓度","c":"即時撓度用彈性公式代 Ec Ie。活載重造成的撓度不能直接用活載重算，要用「D＋L 的撓度（用 Ie,D+L）減 D 的撓度（用 Ie,D）」，因為加了活載重後斷面開裂更多、剛度變小。","code":[["24.2.3","即時撓度計算"]],"f":[["\\Delta=\\frac{5wL^4}{384E_cI_e}\\ \\ (\\text{均布}),\\qquad \\Delta=\\frac{PL^3}{48E_cI_e}\\ \\ (\\text{中點集中})","簡支梁"],["\\Delta_{L}=\\Delta_{D+L}-\\Delta_D","活載重撓度"]],"ck":["分別算 Ma,D、Ma,D+L 與對應 Ie","ΔD、ΔD+L","ΔL＝ΔD+L−ΔD，與表 24.2.2 限制比較"],"k":["活載重即時撓度 ≤ ℓ/360（109）","Δi(D＋L) 與 ΔiL（114）"],"q":["109-1","114-2"],"l":["R5-2","R5-4"]},{"id":"R5-4","s":1,"t":"長期撓度與容許撓度表","c":"持續載重下潛變與乾縮使撓度隨時間增加，用 λΔ 放大。容許撓度看構材上下有沒有「易因大撓度受損的非結構物」：平屋頂 ℓ/180、樓版 ℓ/360（只看活載重即時撓度）；有支承易損隔間 ℓ/480、不易損 ℓ/240（看連接後增加的撓度）。","code":[["表 24.2.2","容許計算撓度（ℓ/180、ℓ/360、ℓ/480、ℓ/240）"],["24.2.4.1","長期撓度 λΔ＝ξ/(1＋50ρ′)"]],"f":[["\\lambda_\\Delta=\\frac{\\xi}{1+50\\rho'},\\qquad \\xi=2.0\\ (5\\ \\text{年以上}),\\ 1.4\\ (12\\ \\text{月}),\\ 1.2\\ (6\\ \\text{月}),\\ 1.0\\ (3\\ \\text{月})","ρ′ 取跨中（懸臂取支承）"]],"ck":["判斷構材形式 → 查表 24.2.2 選撓度限制","需要長期撓度時：持續載重的即時撓度 × λΔ","比較"],"k":["一般樓層、上下無隔間 → ℓ/360（109）"],"q":["109-1"],"l":["R5-3"]},{"id":"R5-5","s":1,"t":"免算撓度的最小厚度","c":"梁或單向版的厚度不小於表列值時可不計算撓度。fy＝4200 時：簡支 ℓ/16（版 ℓ/20）、一端連續 ℓ/18.5（ℓ/24）、兩端連續 ℓ/21（ℓ/28）、懸臂 ℓ/8（ℓ/10）。fy 不是 4200 時乘 (0.4＋fy/7000)。","code":[["表 9.3.1.1","非預力梁最小深度"],["表 7.3.1.1","單向版最小厚度"]],"f":[["h_{min}=\\frac{\\ell}{16}\\times\\left(0.4+\\frac{f_y}{7000}\\right)","簡支梁"]],"ck":[],"k":["10 年未直接考"],"q":[],"l":["R5-4","R7-2"]},{"id":"R5-6","s":1,"t":"裂縫控制：鋼筋間距","c":"規範不直接算裂縫寬，而是限制最靠近受拉面的鋼筋中心距。fs 可取 2/3 fy，cc 是鋼筋表面到受拉面的淨保護層。此規定決定「最少要幾支鋼筋」。","code":[["表 24.3.2","s ≤ min(38(2800/fs)−2.5cc, 30(2800/fs)) cm"],["24.3.2.1","fs 可取 (2/3)fy"]],"f":[["s\\le\\min\\!\\left[38\\left(\\frac{2800}{f_s}\\right)-2.5c_c,\\ \\ 30\\left(\\frac{2800}{f_s}\\right)\\right]","cm、kgf/cm²"]],"ck":["fs＝2/3 fy","cc＝保護層＋箍筋（量到主筋表面）","s 上限 → 一排至少幾支"],"k":["裂縫控制決定最少 3 支主筋（108）"],"q":["108-2"],"l":["R2-7"]}]},{"id":"R6","n":"鋼筋伸展、彎鉤與搭接","c":2,"r":3,"pre":["R2"],"intro":"鋼筋要「錨得住」才能發揮 fy。伸展長度 ℓd 是鋼筋從應力最大處到端部所需的埋置長度；拉力、壓力、彎鉤、搭接各有公式。","tip":"10 年考 2 題（108 柱基腳插筋、111 搭接），都是很久沒考、多數人沒準備的題目。背熟兩個受壓式和拉力簡算式，再記搭接的甲乙級與受壓搭接 0.0071fy db。","nodes":[{"id":"R6-1","s":0,"t":"伸展長度觀念與修正因數","c":"伸展長度取決於握裹：鋼筋越粗、fy 越高越長；混凝土越強越短。修正因數：ψt 頂層筋（下方新澆混凝土超過 30 cm）1.3；ψe 環氧樹脂塗布 1.2～1.5；ψs D19 以下 0.8；ψg 鋼筋等級（4200 級 1.0，112 年版新增）；λ 輕質混凝土 0.75。ψtψe ≤ 1.7。","code":[["表 25.4.2.5","修正因數 ψt、ψe、ψs、ψg、λ","?"]],"f":[],"ck":[],"k":["判斷柱筋有無浮水效應（ψt＝1.0）（111）"],"q":["111-2"],"l":["R6-2"]},{"id":"R6-2","s":1,"t":"受拉伸展長度","c":"簡算式依鋼筋號數與間距、保護層條件分四種；一般式用 (cb＋Ktr)/db 考慮圍束。考試給「簡算式」時直接代。ℓd 不得小於 30 cm。","code":[["表 25.4.2.3","簡算式（D22 以上、淨距與保護層 ≥ db 時 0.19 fy ψ/(λ√fc′)·db）","?"],["25.4.2.4","一般式","?"],["25.4.2.1","ℓd ≥ 30 cm"]],"f":[["\\ell_d=\\frac{0.19\\,f_y\\psi_t\\psi_e\\psi_g}{\\lambda\\sqrt{f_c'}}\\,d_b\\quad(\\ge D22)","簡算式（kgf/cm²）"],["\\ell_d=\\frac{f_y}{3.5\\lambda\\sqrt{f_c'}}\\cdot\\frac{\\psi_t\\psi_e\\psi_s\\psi_g}{\\left(\\dfrac{c_b+K_{tr}}{d_b}\\right)}\\,d_b,\\quad \\frac{c_b+K_{tr}}{d_b}\\le2.5","一般式（係數待核）"]],"ck":["判斷鋼筋號數與間距條件","代修正因數","ℓd ≥ 30 cm"],"k":["D29 受拉伸展長度（111，高點解法）"],"q":["111-2"],"l":["R6-1","R6-5"]},{"id":"R6-3","s":1,"t":"受壓伸展長度","c":"受壓鋼筋有端承作用，伸展長度較短，取兩式大值且 ≥ 20 cm。可乘 (As,req/As,prov) 折減。柱與基腳的插筋同時要檢查基腳內與柱內的埋置長度。","code":[["25.4.9.2","ℓdc＝max(0.075fy ψr/(λ√fc′), 0.0043fy ψr)·db ≥ 20 cm"],["25.4.10","鋼筋量超過需要時可折減"]],"f":[["\\ell_{dc}=\\max\\!\\left(\\frac{0.075f_y}{\\lambda\\sqrt{f_c'}},\\ 0.0043f_y\\right)d_b\\ge20\\ \\text{cm}","kgf/cm²"]],"ck":["兩式取大","可乘 As,req/As,prov","≥ 20 cm","基腳內可用長度＝厚度−保護層−底筋"],"k":["基腳內、柱內插筋的受壓伸展長度（108）"],"q":["108-1"],"l":["R7-4"]},{"id":"R6-4","s":1,"t":"標準彎鉤與 ℓdh","c":"直線長度不夠時用 90° 或 180° 標準彎鉤。彎鉤的伸展長度 ℓdh 量到彎鉤外緣，112 年版的 ℓdh 公式改為依 ACI 318-19（考慮 ψp、ψo、ψc），≥ max(8db, 15 cm)。","code":[["25.3","標準彎鉤幾何"],["25.4.3","彎鉤伸展長度 ℓdh","?"]],"f":[],"ck":[],"k":["托架與擋土牆主筋端部錨定（105）"],"q":[],"l":["R6-2","R7-6"]},{"id":"R6-5","s":2,"t":"搭接：拉力甲乙級與受壓搭接","c":"拉力搭接：配筋量為需要量 2 倍以上且搭接比例 ≤ 50% 為甲級 1.0ℓd，其餘乙級 1.3ℓd，≥ 30 cm。受壓搭接：fy ≤ 4200 時 0.0071fy db、≥ 30 cm。不同號數受壓搭接取「大號的 ℓdc」與「小號的 ℓsc」的大值；不同號數拉力搭接取「大號 ℓd」與「小號乙級搭接」大值。柱筋在地震載重組合下可能受拉，實務上常以拉力搭接設計。","code":[["表 25.5.2.1","拉力搭接甲級 1.0ℓd、乙級 1.3ℓd，≥ 30 cm"],["25.5.5.1","受壓搭接 0.0071fy db（fy ≤ 4200），≥ 30 cm"],["25.5.5","不同號數受壓搭接","?"],["10.7.5","柱縱筋搭接","?"]],"f":[["\\ell_{sc}=0.0071f_yd_b\\ge30\\ \\text{cm}","受壓搭接"],["\\ell_{st}=1.3\\,\\ell_d\\ (\\text{乙級})","拉力搭接"]],"ck":["判斷受拉或受壓（看所有載重組合）","受壓：max(大號 ℓdc, 小號 ℓsc)","受拉：甲級或乙級","≥ 30 cm"],"k":["柱 D29 與 D25 搭接長度（111）"],"q":["111-2"],"l":["R6-2","R6-3"]},{"id":"R6-6","s":2,"t":"鋼筋截斷與延伸","c":"鋼筋在彎矩圖上不再需要的點之後，還要延伸 d 或 12db 的大值；從最大應力點起要有 ℓd。正彎矩筋至少 1/3（簡支）伸入支承。","code":[["9.7.3.3","延伸 max(d, 12db)"],["9.7.3.8","正彎矩筋伸入支承"]],"f":[],"ck":[],"k":["10 年未直接考"],"q":[],"l":["R2-8"]}]},{"id":"R7","n":"版、基腳、擋土牆與托架","c":3,"r":3,"pre":["R3","R6"],"intro":"把梁、剪力、伸展的觀念用在其他構件：單向與雙向版、擴展基腳、柱基腳接合、懸臂式擋土牆、托架（牛腿）。這些題目冷門，但流程和梁差不多。","tip":"10 年考了 4 題（托架、擋土牆、柱基腳插筋、版的單雙向判斷），每題都是「好幾年才考一次」的類型。重點是會把構件拆成梁或版，再補上該構件特有的規定。","nodes":[{"id":"R7-1","s":0,"t":"單向版與雙向版","c":"版的長邊 L 與短邊 S 的比 L/S > 2 時，載重主要沿短向傳遞，以單向版設計；L/S ≤ 2 為雙向版。小梁、大梁的配置決定每塊版的邊界。","code":[["第 7 章","單向版"],["第 8 章","雙向版"]],"f":[["\\frac{L}{S}>2\\Rightarrow\\text{單向版},\\qquad \\frac{L}{S}\\le2\\Rightarrow\\text{雙向版}","邊長用梁心距"]],"ck":[],"k":["平面圖三區樓版判斷單雙向（112）"],"q":["112-1"],"l":["R2-5","R7-2"]},{"id":"R7-2","s":1,"t":"單向版設計與溫度鋼筋","c":"單向版取 1 m 寬當梁設計。垂直主筋方向要配收縮溫度鋼筋，fy＝4200 時鋼筋比 0.0018，間距不得超過 5h 與 45 cm。版通常不配剪力筋，厚度由剪力與撓度控制。","code":[["24.4.3.2","收縮溫度鋼筋比 0.0018"],["24.4.3.3","間距 ≤ min(5h, 45 cm)"],["7.6.1.1","單向版最少撓曲鋼筋"]],"f":[["A_{s,T}=0.0018\\,b\\,h","每公尺寬，b＝100 cm"]],"ck":["1 m 寬當梁設計主筋","溫度鋼筋 0.0018bh、間距","剪力 φVc ≥ Vu"],"k":["擋土牆溫度鋼筋（105）"],"q":["105-2"],"l":["R7-1","R3-3"]},{"id":"R7-3","s":1,"t":"擴展基腳：單向剪、雙向剪與撓曲","c":"基腳以淨土壓 qu 設計。單向剪的臨界斷面在柱面外 d；雙向剪（穿孔剪）在柱面外 d/2 的周長 bo，vc 取三式最小值。撓曲的臨界斷面在柱面。112 年版雙向剪也加入尺寸效應 λs。","code":[["13.2.7","基腳臨界斷面","?"],["表 22.6.5.2","雙向剪 vc 三式","?"]],"f":[["v_c=\\min\\!\\left(1.06,\\ 0.53+\\frac{1.06}{\\beta},\\ 0.53+\\frac{0.27\\alpha_sd}{b_o}\\right)\\lambda_s\\lambda\\sqrt{f_c'}","kgf/cm²（係數待核）"]],"ck":["qu＝Pu/A","單向剪：柱面外 d","雙向剪：柱面外 d/2，bo","撓曲：柱面，求 As"],"k":["10 年未直接考（108 只考柱基腳接合）"],"q":[],"l":["R7-4","R3-3"]},{"id":"R7-4","s":1,"t":"柱與基腳接合：承壓與插筋","c":"柱底與基腳頂的承壓強度 φ0.85fc′A1，基腳面積大時可乘 √(A2/A1) ≤ 2。承壓足夠也至少要配 0.005A1 的接合鋼筋（插筋），插筋在柱內與基腳內都要有受壓伸展長度。","code":[["22.8.3.2","承壓 Bn＝0.85fc′A1·min(√(A2/A1), 2)"],["表 21.2.1","承壓 φ＝0.65"],["16.3.4.1","柱基腳接合鋼筋 ≥ 0.005Ag"]],"f":[["\\phi B_n=0.65\\cdot0.85f_c'A_1\\sqrt{\\frac{A_2}{A_1}},\\qquad \\sqrt{\\frac{A_2}{A_1}}\\le2","基腳承壓"],["A_{s,dowel}\\ge0.005A_g","最少插筋"]],"ck":["Pu","柱底承壓與基腳承壓取小 ≥ Pu？","插筋 ≥ 0.005Ag，選根數","ℓdc 在基腳內與柱內都要夠"],"k":["柱基腳接合鋼筋與伸展長度（108）"],"q":["108-1"],"l":["R6-3"]},{"id":"R7-5","s":2,"t":"懸臂式擋土牆牆身","c":"牆身是嵌在基礎版上的懸臂版。側土壓（三角形）與地震增量（矩形）先乘載重因數，求牆底 Vu、Mu。厚度由不配剪力筋的 φVc ≥ Vu 決定，主筋在受拉側（背土側），另配溫度鋼筋。","code":[["第 11 章","牆"],["5.3.1","土壓 H、地震 E 的載重組合"]],"f":[["M_u=\\gamma_H\\frac{p_aH^2}{6}+\\gamma_E\\frac{p_eH^2}{2}","三角形＋矩形分布（每公尺寬）"]],"ck":["係數化土壓與地震力","牆底 Vu → 最小厚度","Mu → 主筋（背土側）","溫度鋼筋、配筋草圖"],"k":["懸臂擋土牆最小厚度與配筋（105）"],"q":["105-2"],"l":["R3-3","R7-2"]},{"id":"R7-6","s":2,"t":"托架（牛腿）","c":"剪跨比 av/d ≤ 1 的托架以剪力摩擦與撓曲共同設計。水平力 Nuc 至少取 0.2Vu。主筋 Asc 取 (Af＋An) 與 (2/3Avf＋An) 的大值；Ah＝0.5(Asc−An) 的閉合箍筋均布在主筋下 2/3 d 範圍內。","code":[["16.5.1","av/d ≤ 1、Nuc ≤ Vu"],["16.5.3.5","Nuc ≥ 0.2Vu"],["16.5.5.1","Asc ≥ max(Af＋An, 2Avf/3＋An)"],["16.5.5.2","Ah ≥ 0.5(Asc−An)"]],"f":[["A_f=\\frac{M_u}{\\phi f_y\\,jd},\\ \\ M_u=V_ua_v+N_{uc}(h-d),\\qquad A_n=\\frac{N_{uc}}{\\phi f_y}","撓曲筋與拉力筋"],["A_{sc}\\ge\\max\\!\\left(A_f+A_n,\\ \\tfrac23A_{vf}+A_n\\right),\\qquad A_h\\ge0.5(A_{sc}-A_n)","主筋與閉合箍筋"]],"ck":["Vu、Nuc（≥ 0.2Vu）","剪力摩擦 Avf 與 Vn 上限","Af、An","Asc、Ah 與根數"],"k":["托架主筋與閉合箍筋設計（105）"],"q":["105-1"],"l":["R3-6"]}]},{"id":"R8","n":"耐震設計特別規定","c":3,"r":1,"pre":["R3","R4","R6"],"intro":"地震時要讓結構以「梁先降伏、柱不壞」的方式消耗能量（強柱弱梁），並靠密箍圍束讓塑鉸區有韌性。這一章的規定多半是「死規定」：數值與理由都要背。","tip":"10 年考 2 題問答（109 圍束區、110 縱筋與 6db），都是規定加理由。答題時每一條寫「規定＋為什麼」，例如 6db 是防主筋挫屈、b/4 是保持圍束效果。","nodes":[{"id":"R8-1","s":0,"t":"韌性設計與強柱弱梁","c":"特殊抗彎矩構架要讓塑鉸發生在梁端，柱的撓曲強度和至少是梁的 1.2 倍。剪力以「容量設計」決定：用構材可能的最大彎矩 Mpr（1.25fy、φ＝1）反推剪力，確保剪力不先破壞。","code":[["18.7.3.2","ΣMnc ≥ (6/5)ΣMnb"],["18.6.5.1","梁的設計剪力 Ve 由 Mpr 求"]],"f":[["\\sum M_{nc}\\ge\\tfrac65\\sum M_{nb}","強柱弱梁"],["V_e=\\frac{M_{pr1}+M_{pr2}}{\\ell_n}\\pm\\frac{w_u\\ell_n}{2}","梁的容量設計剪力"]],"ck":[],"k":["說明耐震細部設計的目的（109、110）"],"q":["109-2"],"l":["R8-4","R8-5"]},{"id":"R8-2","s":1,"t":"特殊抗彎矩構架梁","c":"梁的拉力筋比不超過 0.025，上下至少各 2 支連續；柱面處正彎矩強度 ≥ 負彎矩強度的 1/2。梁端 2h 範圍內配閉合箍筋，間距 ≤ min(d/4, 6db, 15 cm)。","code":[["18.6.3.1","ρ ≤ 0.025，上下各至少 2 支"],["18.6.3.2","M⁺ ≥ M⁻/2"],["18.6.4.4","2h 範圍內箍筋間距"]],"f":[],"ck":[],"k":["10 年未考"],"q":[],"l":["R8-1"]},{"id":"R8-3","s":1,"t":"耐震柱縱筋","c":"縱筋比 1%～6%。下限是避免潛變使混凝土應力轉給鋼筋時鋼筋提早降伏，並提供最小撓曲強度；上限是避免鋼筋過密難以澆置，以及 Mpr 太大使柱端剪力需求超過容量。","code":[["18.7.4.1","0.01Ag ≤ Ast ≤ 0.06Ag"]],"f":[],"ck":[],"k":["說明最少與最大縱筋量的原因（110）"],"q":["110-2"],"l":["R4-5"]},{"id":"R8-4","s":1,"t":"柱圍束區橫向鋼筋","c":"柱兩端 ℓo＝max(h, ℓn/6, 45 cm) 範圍內要密配閉合箍筋與繫筋。間距 ≤ min(最小尺寸/4, 6db, so)，so＝10＋(35−hx)/3、10～15 cm。箍筋量取兩式（或三式）大值。hx ≤ 35 cm。","code":[["18.7.5.1","ℓo ≥ max(h, ℓn/6, 45 cm)"],["18.7.5.2","繫筋或箍筋肢距 hx ≤ 35 cm"],["18.7.5.3","s ≤ min(b/4, 6db, so)"],["表 18.7.5.4","Ash/(s bc) ≥ max(0.3(Ag/Ach−1)fc′/fyt, 0.09fc′/fyt)"]],"f":[["A_{sh}\\ge\\max\\!\\left[0.3\\,s\\,b_c\\frac{f_c'}{f_{yt}}\\left(\\frac{A_g}{A_{ch}}-1\\right),\\ 0.09\\,s\\,b_c\\frac{f_c'}{f_{yt}}\\right]","矩形閉合箍"],["s_o=10+\\frac{35-h_x}{3},\\qquad 10\\le s_o\\le15\\ \\text{cm}","cm"]],"ck":["ℓo","s 三個上限（b/4、6db、so）","Ash 兩式（Pu > 0.3Agfc′ 時三式）","hx ≤ 35 cm"],"k":["圍束區與非圍束區箍筋規定比較（109）","6 倍主筋直徑的原因（110）"],"q":["109-2","110-2"],"l":["R8-5","R4-5"]},{"id":"R8-5","s":2,"t":"非圍束區與柱的剪力設計","c":"ℓo 以外的柱段箍筋間距 ≤ min(6db, 15 cm)。柱的設計剪力用兩端 Mpr 求，且當地震引致剪力超過設計剪力一半、Pu < Agfc′/20 時，Vc 取 0（假設保護層剝落、混凝土剪力失效）。","code":[["18.7.5.5","ℓo 以外 s ≤ min(6db, 15 cm)"],["18.7.6.1","Ve 由柱端 Mpr 求"],["18.7.6.2.1","Vc＝0 的條件"]],"f":[["V_e=\\frac{M_{pr,top}+M_{pr,bot}}{\\ell_u}","柱的容量設計剪力"]],"ck":["ℓo 外間距","Ve","Vc＝0 條件判斷","Vs＝Ve/φ−Vc"],"k":["非圍束區的設計與兩區比較（109）"],"q":["109-2"],"l":["R8-4","R3-2"]},{"id":"R8-6","s":2,"t":"梁柱接頭","c":"接頭剪力由梁筋的 1.25fy 拉力減去柱剪力求得，接頭剪力強度與圍束條件有關（四面圍束最大）。梁筋穿過內柱時，柱深至少 20 倍梁筋直徑。","code":[["18.8.4.1","接頭剪力強度 Vn＝k√fc′ Aj（四面圍束 k 最大）","?"],["18.8.2.3","柱深 ≥ 20db（梁筋穿過）","?"]],"f":[],"ck":[],"k":["10 年未考"],"q":[],"l":["R8-1"]}]},{"id":"S1","n":"鋼材、設計法與斷面性質","c":1,"r":4,"pre":[],"intro":"鋼構設計的共同基礎：鋼材種類與性質、ASD 與 LRFD 兩套設計法、斷面依寬厚比分成結實／非結實／細長，以及塑性模數、主軸等斷面性質。","tip":"單獨出題 2 次（108 形狀因子、109 鋼材比較），而且寬厚比判斷與 Z、S、r 的計算幾乎每一題鋼構都要用。先決定題目用 LRFD 還是 ASD，係數和公式完全不同。","nodes":[{"id":"S1-1","s":0,"t":"結構用鋼材與性質","c":"常見鋼材：SS400（一般結構）、SN400B／SN490B（建築耐震用，限制降伏比與碳當量）、A36（Fy 2.5）、A572 Gr.50（Fy 3.5）、A992（W 型鋼用，Fy 3.5～4.6、降伏比 ≤ 0.85、限制碳當量與 P、S）。耐震構材希望降伏強度有上限、降伏比低（降伏後還有足夠的強度餘裕）、可銲性好（碳當量低）。","code":[["極限設計法 第一章","材料與常數（E＝2040 tf/cm²）","?"]],"f":[["\\text{降伏比}=\\frac{F_y}{F_u},\\qquad CE\\!=\\!C+\\frac{Mn}{6}+\\frac{Cr+Mo+V}{5}+\\frac{Ni+Cu}{15}","碳當量越低越好銲"]],"ck":["寫出兩種鋼材的規格來源與用途","從強度（Fy 範圍、Fu）、降伏比、化學成分（CE、P、S）、韌性、可銲性逐項比較"],"k":["比較 A992 與 A572 Gr.50（109）"],"q":["109-4"],"l":["S1-2"]},{"id":"S1-2","s":0,"t":"ASD 與 LRFD","c":"容許應力設計法（ASD）：服務載重產生的應力 ≤ 容許應力（如 Fb＝0.66Fy、Ft＝0.6Fy）。極限設計法（LRFD）：係數化載重效應 ≤ φ×標稱強度（φt 0.9、φc 0.85、φb 0.9、螺栓 0.75）。題目沒指定時，看題目給的公式或用詞（Pu、φ → LRFD；fa、Fa → ASD）。","code":[["極限設計法 1.5","設計基準：φRn ≥ Σγi Qi"],["容許應力設計法","f ≤ F（容許應力）"]],"f":[["\\text{LRFD: }\\ \\phi R_n\\ge\\sum\\gamma_iQ_i,\\qquad \\text{ASD: }\\ f\\le F_{allow}","兩種設計基準"]],"ck":["看題目指定設計法","LRFD：載重先組合（1.4D、1.2D＋1.6L）","ASD：用服務載重"],"k":["指定以 ASD 檢核（106、112、113、114）","指定依我國鋼構極限設計規範（105）"],"q":["106-4","112-3"],"l":["S1-1","S1-3"]},{"id":"S1-3","s":1,"t":"斷面分類：寬厚比 λp、λr","c":"受壓肢材太薄會先局部挫屈。寬厚比 λ ≤ λp 為結實（可達 Mp），λp < λ ≤ λr 為非結實，λ > λr 為細長。H 型鋼翼板 λ＝bf/2tf、腹板 λ＝h/tw。箱形管翼板寬度取兩腹板淨距扣角隅半徑，不知半徑時取「全寬 − 3t」。","code":[["極限設計法 寬厚比表","λp、λr（Fy 以 tf/cm² 代）","?"]],"f":[["\\text{翼板（撓曲）: }\\lambda_p=\\frac{17}{\\sqrt{F_y}},\\ \\ \\lambda_r=\\frac{37}{\\sqrt{F_y-F_r}}\\ (F_r=0.7)","H 型鋼（熱軋）"],["\\text{腹板（撓曲）: }\\lambda_p=\\frac{170}{\\sqrt{F_y}}","h/tw"],["\\text{未加勁肢（受壓）: }\\lambda_r\\approx\\frac{25}{\\sqrt{F_y}},\\qquad \\text{箱形翼板: }\\lambda_r=\\frac{63}{\\sqrt{F_y}}","柱（待核）"]],"ck":["算翼板 bf/2tf 與腹板 h/tw","與 λp、λr 比較","結實 → Mp 可達；非結實 → 內插；細長 → 折減 Q"],"k":["確認 H 型鋼為結實斷面（105、106）","鋼管翼板 b＝B−3t 判斷細長（113）","翼板非結實（114）"],"q":["105-4","113-4","114-4"],"l":["S4-3","S3-5"]},{"id":"S1-4","s":1,"t":"塑性彎矩與形狀因子","c":"全斷面降伏時的彎矩 Mp＝FyZ；外緣剛降伏時 My＝FyS。形狀因子 f＝Mp/My＝Z/S，代表斷面從初始降伏到全塑性還有多少強度保留：H 型鋼強軸約 1.10～1.18，矩形 1.5，圓形 1.7。Z 對塑性中性軸（等面積軸）取一次矩。","code":[["極限設計法 受撓構材章","Mp＝Fy Z ≤ 1.5My","?"]],"f":[["Z=\\sum A_i\\,|y_i|\\ (\\text{對等面積軸}),\\qquad f=\\frac{M_p}{M_y}=\\frac ZS","形狀因子"],["Z_{H}=b_ft_f(d-t_f)+\\frac{t_w(d-2t_f)^2}{4}","H 型鋼強軸"]],"ck":["找塑性中性軸（對稱斷面在中央）","算 Z 與 S","f＝Z/S"],"k":["形狀因子定義與 H 型鋼計算（108）","蓋板補強後等 My、等 Mp（110）"],"q":["108-3","110-3"],"l":["S4-1"]},{"id":"S1-5","s":1,"t":"主軸、迴轉半徑與組合斷面","c":"柱會繞最弱的主軸挫屈。單角鋼的 x、y 軸不是主軸，要用 Ixy 轉換求 Imin＝(Ix＋Iy)/2 − √[((Ix−Iy)/2)²＋Ixy²]。組合斷面（雙角鋼）用平行軸定理求整體 r。","code":[],"f":[["I_{max,min}=\\frac{I_x+I_y}{2}\\pm\\sqrt{\\left(\\frac{I_x-I_y}{2}\\right)^2+I_{xy}^2},\\qquad r=\\sqrt{\\frac IA}","主軸慣性矩"]],"ck":["判斷斷面是否對稱（不對稱要找主軸）","算 Imin、rmin","組合斷面用平行軸定理"],"k":["等邊角鋼用 Ixy 求主軸 r（114）","雙角鋼組合斷面 rx、ry（109）"],"q":["114-3","109-3"],"l":["S3-1","S3-6"]}]},{"id":"S2","n":"拉力構材","c":1,"r":5,"pre":["S1"],"intro":"拉力構材有三種破壞：全斷面降伏（變形過大）、有效淨斷面斷裂、塊狀剪力撕裂。設計強度取三者最小，再加上長細比限制。","tip":"10 年考 2 題（105 雙角鋼、112 T 形），題目常和接合（螺栓、銲接）一起出。記住 φ：降伏 0.9、斷裂 0.75，以及 U 的取法。","nodes":[{"id":"S2-1","s":0,"t":"拉力構材的三種強度","c":"全斷面降伏 φtFyAg（φt＝0.9）、有效淨斷面斷裂 φtFuAe（φt＝0.75）、塊狀剪力（φ＝0.75）。設計拉力強度取最小值，再和接合（螺栓、銲道）強度比較。","code":[["極限設計法 拉力構材章","φtPn＝min(0.9FyAg, 0.75FuAe)","?"]],"f":[["\\phi_tP_n=\\min\\left(0.9F_yA_g,\\ 0.75F_uA_e\\right)","LRFD"],["\\text{ASD: }F_t=0.6F_y\\ (A_g),\\quad 0.5F_u\\ (A_e)","容許拉應力"]],"ck":["Ag 降伏","An → Ae 斷裂","塊狀剪力","取最小，與 Pu 比較"],"k":["雙角鋼斜撐的拉力強度（105）","T 形拉力構材受拉強度（112）"],"q":["105-3","112-4"],"l":["S2-2","S2-3","S2-4"]},{"id":"S2-2","s":1,"t":"淨斷面積與交錯孔","c":"淨面積扣掉螺栓孔：孔徑以「螺栓直徑＋3 mm」計（標準孔＋1.5 mm，再加 1.5 mm 損傷）。交錯孔沿鋸齒線每一斜段加 s²t/4g，取最小的破壞路徑。An ≤ 0.85Ag（接合板）。","code":[["極限設計法 淨面積","扣孔 db＋3 mm、交錯 s²/4g","?"]],"f":[["A_n=A_g-\\sum d\\,t+\\sum\\frac{s^2}{4g}t,\\qquad d=d_b+3\\ \\text{mm}","淨面積"]],"ck":["列出可能的破壞路徑","每條路徑 An","取最小"],"k":["雙角鋼扣孔淨面積（105）"],"q":["105-3"],"l":["S2-3"]},{"id":"S2-3","s":1,"t":"有效淨面積與剪力遲滯 U","c":"只有部分肢材被接合時，力量要傳到未接合肢需要長度，淨斷面應力不均（剪力遲滯），所以 Ae＝UAn。U＝1 − x̄/L ≤ 0.9，或查表：每行 ≥ 3 支螺栓的 W、T 型 0.85～0.9，每行 2 支 0.75。銲接時 Ae＝UAg；縱向銲道 L ≥ 2W 時 U＝1.0、1.5W～2W 為 0.87、W～1.5W 為 0.75。","code":[["極限設計法 有效淨面積","U 值","?"]],"f":[["A_e=U\\,A_n,\\qquad U=1-\\frac{\\bar x}{L}\\le0.9","螺栓接合"]],"ck":["判斷全肢接合（U＝1）或部分接合","查 U 或用 1−x̄/L","Ae＝UAn"],"k":["任一行螺栓少於 3 支 U＝0.75（105）","T 形翼板銲接的 U（112）"],"q":["105-3","112-4"],"l":["S2-2","S6-4"]},{"id":"S2-4","s":1,"t":"塊狀剪力","c":"構材端部可能沿「一面受剪、一面受拉」整塊撕下。比較 FuAnt 與 0.6FuAnv 決定哪一面斷裂、哪一面降伏，並不得大於兩面都斷裂的值。","code":[["極限設計法 塊狀剪力","φ＝0.75","?"]],"f":[["F_uA_{nt}\\ge0.6F_uA_{nv}:\\ \\phi R_n=0.75\\left(0.6F_yA_{gv}+F_uA_{nt}\\right)","拉斷＋剪降"],["F_uA_{nt}<0.6F_uA_{nv}:\\ \\phi R_n=0.75\\left(0.6F_uA_{nv}+F_yA_{gt}\\right)","剪斷＋拉降"],["\\phi R_n\\le0.75\\left(0.6F_uA_{nv}+F_uA_{nt}\\right)","上限"]],"ck":["畫撕裂路徑，算 Agv、Anv、Agt、Ant","判斷破壞模式","取式並檢查上限"],"k":["雙角鋼端部塊狀剪力（105）"],"q":["105-3"],"l":["S6-5"]},{"id":"S2-5","s":2,"t":"長細比限制","c":"拉力構材的 L/r 建議 ≤ 300（不含鋼棒與吊桿），目的是避免太柔、在搬運或振動時晃動與下垂。給定 r 就能反求「可能的最大長度」。","code":[["極限設計法 拉力構材章","L/r ≤ 300","?"]],"f":[["L_{max}=300\\,r_{min}","最大長度"]],"ck":[],"k":["由 rx＝3.99 cm 求最大長度並說明目的（112）"],"q":["112-4"],"l":["S2-1"]}]},{"id":"S3","n":"壓力構材（柱）","c":2,"r":4,"pre":["S1"],"intro":"柱的強度由挫屈控制：長細比 KL/r 越大，臨界應力越低。LRFD 用 λc 分成非彈性與彈性挫屈；ASD 用 Cc 分界。肢材細長要再乘折減係數 Q。","tip":"10 年考 3 題（靠桿 K 值、雙角鋼組合柱、角鋼 ASD），題目都附公式，難點在 K 值判斷、主軸 r 與組合構材修正長細比。","nodes":[{"id":"S3-1","s":0,"t":"尤拉挫屈與有效長度係數 K","c":"理想柱的彈性挫屈載重 Pe＝π²EI/(KL)²。K 由兩端束制決定：兩端鉸 1.0、兩端固 0.5、一端固一端鉸 0.7、一端固一端自由 2.0；可側移的柱 K ≥ 1。","code":[["極限設計法 構架穩定","有效長度係數","?"]],"f":[["P_e=\\frac{\\pi^2EI}{(KL)^2},\\qquad F_e=\\frac{\\pi^2E}{(KL/r)^2}","尤拉挫屈"]],"ck":["判斷兩端束制與是否可側移","選 K","KL/r（兩軸分別算，取大）"],"k":["五個構架的 K 值（106）"],"q":["106-3"],"l":["S3-2"]},{"id":"S3-2","s":1,"t":"構架柱的 K 與靠桿效應","c":"構架中的柱 K 值用對齊圖（G＝Σ(I/L)柱/Σ(I/L)梁）求。靠桿（兩端鉸接、靠其他柱提供側向穩定的柱）自己不抗側移，反而把它的軸力加給抗側柱，使整個構架的總臨界載重下降。","code":[["極限設計法 構架穩定","對齊圖、靠桿修正","?"]],"f":[["G=\\frac{\\sum(I/L)_c}{\\sum(I/L)_g},\\qquad \\sum P_{cr}\\ \\text{由抗側柱共同提供}","梁剛度大 → G≈0"]],"ck":["區分抗側柱與靠桿","整體側移時的總穩定條件","比較 ΣPcr"],"k":["靠桿數增加時總臨界載重下降（106）"],"q":["106-3"],"l":["S3-1","S5-1"]},{"id":"S3-3","s":1,"t":"LRFD 柱強度：λc 與 Fcr","c":"λc ≤ 1.5 為非彈性挫屈 Fcr＝exp(−0.419λc²)Fy（即 0.658^(λc²)Fy）；λc > 1.5 為彈性挫屈 Fcr＝(0.877/λc²)Fy。φc＝0.85。","code":[["極限設計法 壓力構材章","Fcr 兩式、φc＝0.85","?"]],"f":[["\\lambda_c=\\frac{KL}{r\\pi}\\sqrt{\\frac{F_y}{E}}","長細比參數"],["F_{cr}=e^{-0.419\\lambda_c^2}F_y\\ (\\lambda_c\\le1.5),\\qquad F_{cr}=\\frac{0.877}{\\lambda_c^2}F_y\\ (\\lambda_c>1.5)","臨界應力"],["\\phi_cP_n=0.85\\,F_{cr}A_g","設計壓力強度"]],"ck":["寬厚比（細長肢材要乘 Q）","兩軸 KL/r，取大","λc → Fcr","φcPn ≥ Pu"],"k":["梁柱中柱的軸壓強度（105、107、113）"],"q":["105-4","107-4","113-4"],"l":["S3-1","S5-2"]},{"id":"S3-4","s":1,"t":"ASD 柱容許應力 Fa","c":"ASD 用 Cc＝√(2π²E/Fy) 分界：KL/r ≤ Cc 時用拋物線式（安全係數 5/3～23/12 變化），> Cc 時用尤拉式除以 23/12。","code":[["容許應力設計法 壓力構材","Fa 兩式","?"]],"f":[["F_a=\\frac{\\left[1-\\dfrac{(KL/r)^2}{2C_c^2}\\right]F_y}{\\dfrac53+\\dfrac38\\dfrac{KL/r}{C_c}-\\dfrac18\\left(\\dfrac{KL/r}{C_c}\\right)^3}\\quad\\left(\\frac{KL}{r}\\le C_c\\right)","非彈性"],["F_a=\\frac{12\\pi^2E}{23\\,(KL/r)^2}\\quad\\left(\\frac{KL}{r}>C_c\\right),\\qquad C_c=\\sqrt{\\frac{2\\pi^2E}{F_y}}","彈性"]],"ck":["KL/r（主軸最小 r）","Cc（細長肢材用 Cc′ 與 Qs）","Fa → 容許軸力 Fa·A"],"k":["角鋼容許軸壓強度（114）","梁柱中的 Fa（106）"],"q":["114-3","106-4"],"l":["S3-5"]},{"id":"S3-5","s":2,"t":"細長肢材折減 Q","c":"肢材寬厚比超過 λr 時會在整體挫屈前局部挫屈，以 Q 折減：未加勁肢（角鋼肢、翼板）用 Qs，加勁肢（腹板、箱形板）用有效寬度 Qa。ASD 中 Cc′＝√(2π²E/(QsFy))。","code":[["容許應力設計法 細長肢材","Qs 公式（題目常附）","?"]],"f":[["\\frac{20}{\\sqrt{F_y}}<\\frac bt<\\frac{40}{\\sqrt{F_y}}:\\ Q_s=1.340-0.017\\frac bt\\sqrt{F_y}","114 年題目附（ASD，tf/cm²）"],["\\frac bt\\ge\\frac{40}{\\sqrt{F_y}}:\\ Q_s=\\frac{1100}{F_y(b/t)^2}","同上"]],"ck":["b/t 與界限比較","算 Qs（或 Qa）","Cc′ 或 Fy 以 QFy 代"],"k":["角鋼 Qs（114）","鋼管是否細長肢材（113）"],"q":["114-3","113-4"],"l":["S1-3","S3-4"]},{"id":"S3-6","s":2,"t":"組合受壓構材與撓曲扭轉挫屈","c":"兩支角鋼背對背以間斷銲接或螺栓連接時，連接件之間的單肢可能先挫屈，所以用修正長細比 (KL/r)m。T 形、雙角鋼等單對稱斷面還要檢查撓曲扭轉挫屈 Fe。","code":[["極限設計法 組合構材","(KL/r)m 公式","?"]],"f":[["\\frac a{r_i}>40:\\ \\left(\\frac{KL}r\\right)_m=\\sqrt{\\left(\\frac{KL}r\\right)_o^2+\\left(\\frac{K_ia}{r_i}\\right)^2}","109 年題目附（Ki＝0.5 背對背角鋼）"],["\\frac{F_y}{F_e}\\le2.25:\\ F_{cr}=0.658^{F_y/F_e}F_y","同上"]],"ck":["a/ri 是否 > 40","(KL/r)m","Fe（撓曲或撓曲扭轉，取小）","Fcr、φPn"],"k":["雙角鋼組合柱 (KL/r)m 與 LRFD 受壓強度（109）"],"q":["109-3"],"l":["S1-5","S3-3"]}]},{"id":"S4","n":"受撓構材（梁）","c":2,"r":5,"pre":["S1"],"intro":"鋼梁的標稱彎矩由三個極限狀態取最小：降伏（Mp）、側向扭轉挫屈（LTB，看無側撐長度 Lb）、局部挫屈（看翼板與腹板寬厚比）。另外還有剪力與使用性（撓度、振動）。","tip":"10 年中 5 年出題、占 12.5%（108 形狀因子另計在 S1），和梁柱並列鋼構最大單元。解題固定三步：寬厚比 → Lb 和 Lp、Lr 比較 → 取最小 Mn。題目多附 Lp、Lr、X1、X2 公式，記得乘 Cb、上限 Mp。","nodes":[{"id":"S4-1","s":0,"t":"梁的降伏彎矩與塑性彎矩","c":"結實斷面且側撐足夠（Lb ≤ Lp）時，Mn＝Mp＝FyZx ≤ 1.5My。弱軸彎曲沒有 LTB，Mn＝FyZy（≤ 1.5FySy）。","code":[["極限設計法 受撓構材章","Mn＝Mp＝Fy Z","?"]],"f":[["\\phi_bM_n=0.9\\,F_yZ_x\\qquad(\\lambda\\le\\lambda_p,\\ L_b\\le L_p)","LRFD"]],"ck":["確認結實","Lb ≤ Lp","φbMn＝0.9FyZx ≥ Mu"],"k":["結實、無 LTB 的簡支梁（107）","H 型鋼加蓋板與目標斷面等 Mp（110）"],"q":["107-3","110-3"],"l":["S1-4","S4-2"]},{"id":"S4-2","s":1,"t":"側向扭轉挫屈 LTB","c":"受壓翼板沒有側撐時，梁會側向彎曲加扭轉。Lb ≤ Lp：Mn＝Mp；Lp < Lb ≤ Lr：非彈性 LTB，線性內插；Lb > Lr：彈性 LTB，Mn＝Mcr。彎矩不均勻時乘 Cb（均布簡支 1.14、純彎 1.0），但 Mn ≤ Mp。","code":[["極限設計法 受撓構材章","Lp、Lr、Mcr、Cb","?"]],"f":[["L_p=\\frac{80\\,r_y}{\\sqrt{F_{yf}}}","tf/cm²、cm"],["M_n=C_b\\left[M_p-(M_p-M_r)\\frac{L_b-L_p}{L_r-L_p}\\right]\\le M_p,\\qquad M_r=F_LS_x,\\ F_L=F_y-F_r","非彈性 LTB"],["M_{cr}=C_b\\frac{S_xX_1\\sqrt2}{L_b/r_y}\\sqrt{1+\\frac{X_1^2X_2}{2(L_b/r_y)^2}}\\le M_p","彈性 LTB"],["C_b=1.75+1.05\\frac{M_1}{M_2}+0.3\\left(\\frac{M_1}{M_2}\\right)^2\\le2.3","端彎矩式（待核）"]],"ck":["Lb（側撐間距）","Lp、Lr（題目常附）","判斷區間 → Mn","乘 Cb、上限 Mp"],"k":["反求需要的側撐數（111）","非彈性 LTB 求強軸 Mn（114）"],"q":["111-1","114-4","107-3"],"l":["S4-1","S4-4"]},{"id":"S4-3","s":1,"t":"局部挫屈：翼板與腹板","c":"翼板非結實（λp < λ ≤ λr）時 Mn 在 Mp 與 Mr 間依 λ 內插；細長翼板用 Mcr＝S·Fcr。強軸取 LTB 與 FLB 的較小值；弱軸只看 FLB。","code":[["極限設計法 受撓構材章","FLB、WLB","?"]],"f":[["M_n=M_p-(M_p-M_r)\\frac{\\lambda-\\lambda_p}{\\lambda_r-\\lambda_p}","非結實翼板"],["\\text{弱軸: }M_r=F_yS_y","114 年題目附"]],"ck":["翼板 λ 與 λp、λr","強軸：min(LTB, FLB)","弱軸：FLB"],"k":["翼板半結實斷面的強軸、弱軸 Mn（114）"],"q":["114-4"],"l":["S1-3","S4-2"]},{"id":"S4-4","s":1,"t":"側撐配置設計","c":"已知需求 Mu，反求最大可用的 Lb：先看 φMp 夠不夠；若需 Lb ≤ Lp 才夠，就以 Lp 為間距上限；若非彈性區也夠，就由內插式反解 Lb，再決定最少的等間距側撐數。","code":[["極限設計法 受撓構材章","Lb–Mn 關係","?"]],"f":[["L_b=L_p+(L_r-L_p)\\frac{M_p-M_u/(\\phi_bC_b)}{M_p-M_r}","由非彈性 LTB 反解"],["n=\\left\\lceil\\frac{L}{L_b}\\right\\rceil-1","需增加的側撐數"]],"ck":["Mu","φMp ≥ Mu？","反解 Lb","側撐數與間距"],"k":["Cb 取 1.0，求最少等間距側撐（111）"],"q":["111-1"],"l":["S4-2"]},{"id":"S4-5","s":1,"t":"ASD 梁的容許彎曲應力","c":"ASD 中結實斷面且側撐足夠時 Fb＝0.66Fy；側撐超過 Lc 時依 L/rT 與 Cb 用降伏性與穩定性兩組式子，取大值但 ≤ 0.6Fy。rT 是受壓翼板加 1/3 受壓腹板的迴轉半徑。","code":[["容許應力設計法 受撓構材","Fb＝0.66Fy、0.6Fy、LTB 兩式","?"]],"f":[["F_b=0.66F_y\\ (\\text{結實},\\ L_b\\le L_c),\\qquad f_b=\\frac MS\\le F_b","ASD"]],"ck":["結實？Lb ≤ Lc？","否 → L/rT 判斷，算 Fb","fb ≤ Fb"],"k":["梁柱的 Fb（106）","鋼棒梁 ASD（112）"],"q":["106-4","112-3"],"l":["S5-4"]},{"id":"S4-6","s":2,"t":"剪力與使用性（撓度、振動）","c":"鋼梁剪力 φvVn＝0.9×0.6FyAw（腹板不細長時）。使用性以服務載重檢查：活載重撓度常限 L/360，另有預拱、熱脹冷縮、腐蝕、振動（人行舒適度）、積水等課題。","code":[["極限設計法 第十一章","使用性","?"],["極限設計法 受撓構材章","剪力強度","?"]],"f":[["\\phi_vV_n=0.9\\,(0.6F_y)\\,d\\,t_w","腹板剪力降伏"],["\\Delta=\\frac{PL^3}{48EI}\\le\\frac L{360}","服務載重"]],"ck":["服務載重（不要放大）求撓度","與 L/360 等比較","列舉其他使用性課題與對策"],"k":["鋼棒梁撓度 L/360 與使用性課題（112）","撓度與振動以外的設計考量（113）"],"q":["112-3","113-3"],"l":["S4-1"]},{"id":"S4-7","s":2,"t":"蓋板補強與組合斷面","c":"在翼板外側焊鋼板可增加 I、S、Z。等 My 用 S 比較，等 Mp 用 Z 比較；蓋板對中性軸（或塑性中性軸）的貢獻用平行軸定理與面積×距離。","code":[],"f":[["\\Delta Z=2\\,(x\\,t_p)\\left(\\frac d2+\\frac{t_p}2\\right),\\qquad \\Delta I=2\\left[\\frac{xt_p^3}{12}+xt_p\\left(\\frac d2+\\frac{t_p}2\\right)^2\\right]","上下各一片"]],"ck":["目標 My（或 Mp）","原斷面＋蓋板的 S（或 Z）","反解蓋板寬 x"],"k":["補強後與 H700×300×13×24 等 My、等 Mp（110）"],"q":["110-3"],"l":["S1-4"]}]},{"id":"S5","n":"梁柱（軸力＋彎矩）","c":3,"r":4,"pre":["S3","S4"],"intro":"同時受軸力與彎矩的構材。流程固定：先算柱效應（φcPn），再算梁效應（φbMn），然後把一階彎矩乘放大係數（B1、B2）得 Mu，最後代互制式。","tip":"10 年考 5 題（105、106、107、110、113），程老師口訣「先做柱、再做梁、最後放大效應」。LRFD 看 Pu/φPn 是否 ≥ 0.2 選式子；ASD 看 fa/Fa 是否 > 0.15。","nodes":[{"id":"S5-1","s":0,"t":"二階效應：P–δ 與 P–Δ","c":"軸力乘構材本身的彎曲變形（P–δ）放大彎矩，用 B1；構架側移（P–Δ）用 B2。有側撐（無側移）構架只有 B1。","code":[["極限設計法 梁柱章","Mu＝B1Mnt＋B2Mlt","?"]],"f":[["M_u=B_1M_{nt}+B_2M_{\\ell t}","二階彎矩"]],"ck":["區分 Mnt（無側移）與 Mlt（側移）","有側撐 → Mlt＝0"],"k":["有側撐構架只算 Mnt（105）"],"q":["105-4","107-4"],"l":["S5-3","R4-6"]},{"id":"S5-2","s":1,"t":"LRFD 互制式（8.2-1a、8.2-1b）","c":"Pu/φcPn ≥ 0.2 用大軸力式，< 0.2 用小軸力式；雙軸彎曲時兩軸彎矩比相加。","code":[["極限設計法 式(8.2-1a)","Pu/φPn ≥ 0.2"],["極限設計法 式(8.2-1b)","Pu/φPn < 0.2"]],"f":[["\\frac{P_u}{\\phi_cP_n}\\ge0.2:\\ \\ \\frac{P_u}{\\phi_cP_n}+\\frac89\\left(\\frac{M_{ux}}{\\phi_bM_{nx}}+\\frac{M_{uy}}{\\phi_bM_{ny}}\\right)\\le1.0","(8.2-1a)"],["\\frac{P_u}{\\phi_cP_n}<0.2:\\ \\ \\frac{P_u}{2\\phi_cP_n}+\\left(\\frac{M_{ux}}{\\phi_bM_{nx}}+\\frac{M_{uy}}{\\phi_bM_{ny}}\\right)\\le1.0","(8.2-1b)"]],"ck":["φcPn（柱效應）","φbMnx、φbMny（梁效應）","Mux、Muy（含放大）","選式並檢核 ≤ 1.0"],"k":["反求最大水平力 Hu（105）","雙軸梁柱互制值（107）","懸臂梁＋斜撐的壓彎檢核（110）","鋼管梁柱最大彎矩（113）"],"q":["105-4","107-4","110-4","113-4"],"l":["S3-3","S4-2"]},{"id":"S5-3","s":1,"t":"放大係數 B1 與 Cm","c":"B1＝Cm/(1−Pu/Pe1) ≥ 1，Pe1 用無側移的 K（≤ 1）。無橫向載重時 Cm＝0.6−0.4M1/M2（單曲率 M1/M2 取負時 Cm 變大）；有橫向載重時 Cm 取 0.85（兩端束制）或 1.0。107 年題目附的是台灣規範特有寫法，代入即可。","code":[["極限設計法 梁柱章","B1、Cm","?"]],"f":[["B_1=\\frac{C_m}{1-P_u/P_{e1}}\\ge1,\\qquad P_{e1}=\\frac{\\pi^2EI}{(KL)^2}","無側移放大"],["C_m=0.6-0.4\\frac{M_1}{M_2}\\quad(\\text{單曲率時 }M_1/M_2<0)","符號依規範慣例（待核）"],["B_1=\\frac{0.64}{1-P_u/P_{e1}}\\left[1-\\frac{M_1}{M_2}\\right]+0.32\\frac{M_1}{M_2}\\ge1","107 年題目附的台灣式"]],"ck":["判斷單曲率或雙曲率、有無橫向載重","Cm","Pe1、B1 ≥ 1"],"k":["B1 會不會算是關鍵（107）"],"q":["107-4"],"l":["S5-1"]},{"id":"S5-4","s":1,"t":"ASD 梁柱：穩定性與降伏性準則","c":"fa/Fa > 0.15 時要同時檢查穩定性準則（含 Cm 與 1−fa/F′e 放大）與降伏性準則（支承處，fa/0.6Fy）；≤ 0.15 時用簡式。","code":[["容許應力設計法 梁柱","穩定性、降伏性兩式","?"]],"f":[["\\frac{f_a}{F_a}+\\frac{C_mf_{bx}}{\\left(1-\\dfrac{f_a}{F_{ex}'}\\right)F_{bx}}+\\frac{C_mf_{by}}{\\left(1-\\dfrac{f_a}{F_{ey}'}\\right)F_{by}}\\le1.0","穩定性準則"],["\\frac{f_a}{0.6F_y}+\\frac{f_{bx}}{F_{bx}}+\\frac{f_{by}}{F_{by}}\\le1.0,\\qquad F_e'=\\frac{12\\pi^2E}{23(KL_b/r_b)^2}","降伏性準則"]],"ck":["fa、Fa","fb、Fb（Lb、rT）","fa/Fa > 0.15？→ 兩準則都檢查","降伏性用支承處彎矩，穩定性用最大彎矩"],"k":["偏心 P＋橫向 H 的 W14×30 以 ASD 檢核（106）"],"q":["106-4"],"l":["S3-4","S4-5"]},{"id":"S5-5","s":2,"t":"從結構拆出梁柱","c":"題目給的是一個小結構（懸臂梁加斜撐、偏心載重的梁），要先用靜力平衡拆出構材的軸力與彎矩圖，才知道它是梁柱。斜撐拉力的水平分量就是梁的軸壓力。","code":[],"f":[],"ck":["拆節點自由體","求構材軸力 Pu 與彎矩圖","判斷有無側移、側撐長度"],"k":["懸臂梁＋斜撐（110）","偏心 d 的軸力產生端彎矩（106）"],"q":["110-4","106-4"],"l":["S5-2"]},{"id":"S5-6","s":2,"t":"反求可承受的最大荷載","c":"已知軸力，把互制式改寫成「彎矩項 ≤ 1 − 軸力項」反求最大 Mu，再由結構關係換回荷載（例如 Mu＝HuL/4）。","code":[["極限設計法 式(8.2-1a)","互制式"]],"f":[["M_{ux}\\le\\frac98\\left(1-\\frac{P_u}{\\phi_cP_n}\\right)\\phi_bM_{nx}","大軸力時"]],"ck":["軸力項","剩餘容量 → Mu,max","換回荷載"],"k":["反求 Hu（105）","強軸可承受的最大彎矩（113）"],"q":["105-4","113-4"],"l":["S5-2"]}]},{"id":"S6","n":"接合：螺栓與銲接","c":3,"r":5,"pre":["S2"],"intro":"鋼構的力量靠接合傳遞。螺栓有承壓型與摩阻型；銲接以填角銲最常見。接合處還要檢查接合板本身的剪力降伏、剪力斷裂與塊狀剪力。","tip":"10 年考 4 題（105 螺栓、108 填角銲、111 鎖緊方法、113 剪力板），問答比例高。填角銲最小尺寸表、最小長度、最大尺寸與鎖緊四法都要背。","nodes":[{"id":"S6-1","s":0,"t":"螺栓種類與接合型式","c":"高強度螺栓 A325（F10T）、A490（F11T）。承壓型接合：允許滑動後由螺栓剪力與孔壁承壓傳力，N 表示螺紋在剪力面內（強度較低）、X 表示不在。摩阻型（滑動臨界）接合：靠預拉力產生的摩擦傳力，用於反覆載重、不允許滑動處。","code":[["極限設計法 接合章","螺栓強度表","?"]],"f":[],"ck":[],"k":["A325-N 承壓型（105）","摩阻型接合（111）"],"q":["111-3","105-3"],"l":["S6-2","S6-3"]},{"id":"S6-2","s":1,"t":"螺栓剪力與孔壁承壓","c":"螺栓剪力 φRn＝0.75FnvAb×剪力面數。孔壁承壓 Rn＝1.2LctFu ≤ 2.4dtFu（變形需考慮時）或 1.5LctFu ≤ 3.0dtFu；Lc 是孔邊到孔邊（或板邊）的淨距。接合強度取螺栓剪力、承壓、構材強度的最小值。","code":[["極限設計法 接合章","Fnv、承壓強度","?"]],"f":[["\\phi R_n=0.75\\,F_{nv}A_bn_s","每支螺栓"],["R_n=1.2L_ctF_u\\le2.4d\\,t\\,F_u\\quad\\text{或}\\quad1.5L_ctF_u\\le3.0d\\,t\\,F_u","承壓（依變形是否為設計考量）"]],"ck":["螺栓剪力（剪力面數、N 或 X）","每支螺栓承壓（邊栓、中間栓分開）","取最小，乘支數"],"k":["A325-N 剪力與孔承壓、所需螺栓數（105）"],"q":["105-3"],"l":["S6-1","S2-4"]},{"id":"S6-3","s":1,"t":"高強度螺栓鎖緊與抗滑","c":"摩阻型與部分承壓型需鎖到最小預拉力（約 0.7 倍螺栓抗拉強度）。四種方法：轉角法、校正扳手法（扭矩扳手）、扭剪型螺栓（TC 螺栓，尾端斷開）、直接張力指示器（DTI 墊圈）。抗滑強度與摩擦係數 μ（表面處理）、預拉力、滑動面數、孔型（擴大孔、長槽孔折減）、填板有關。","code":[["極限設計法 接合章","最小預拉力、抗滑強度","?"]],"f":[["\\phi R_n=\\phi\\,\\mu\\,D_u\\,h_{sc}\\,T_b\\,N_s","抗滑強度（各係數待核）"]],"ck":["寫出四種鎖緊方法並各附一句原理","列出抗滑強度公式中的每個因素"],"k":["列舉四項鎖緊方法、影響抗滑強度的因素（111）"],"q":["111-3"],"l":["S6-1"]},{"id":"S6-4","s":1,"t":"填角銲：尺寸限制與強度","c":"最小銲腳尺寸看較厚板厚（≤6 mm：3；6～12：5；12～19：6；19～38：8 mm），避免厚板吸熱太快產生裂縫。最大尺寸：板厚 < 6 mm 時等於板厚，≥ 6 mm 時板厚減約 2 mm。最小長度 ≥ 4 倍銲腳尺寸。只用縱向銲道時，每條長度 ≥ 兩銲道間距 W。強度取銲材喉部剪力與母材的小值。","code":[["極限設計法 接合章","填角銲最小尺寸表","?"]],"f":[["\\phi R_w=0.75\\,(0.6F_{EXX})(0.707a)L","銲材（每條銲道）"],["L\\ge4a,\\qquad L\\ge W\\ (\\text{僅縱向銲道})","長度限制"]],"ck":["較厚板 → 最小 a","較薄板（邊緣）→ 最大 a","L ≥ 4a、L ≥ W","銲材強度、母材強度、構材 Ae"],"k":["最小尺寸、最小長度、最大尺寸（說明原因）（108）","T 形翼板邊緣銲接 38 cm（112）"],"q":["108-4","112-4"],"l":["S2-3"]},{"id":"S6-5","s":2,"t":"接合板：剪力降伏、剪力斷裂、塊狀剪力","c":"剪力接合板（shear tab）要檢查毛斷面剪力降伏、淨斷面剪力斷裂與塊狀剪力撕裂。ASD 常用 Fv＝0.4Fy（降伏）、0.3Fu（斷裂）的觀念；LRFD 用 φ0.6FyAg、φ0.6FuAn。","code":[["容許應力設計法 接合","接合元件剪力","?"],["極限設計法 接合章","接合元件強度","?"]],"f":[["\\text{LRFD: }\\ \\phi R_n=\\min\\left(1.0\\cdot0.6F_yA_{gv},\\ 0.75\\cdot0.6F_uA_{nv}\\right)","接合元件受剪（待核）"]],"ck":["Agv 剪力降伏","Anv 剪力斷裂（扣孔）","塊狀剪力路徑","取最小"],"k":["A572 剪力板 ASD 設計剪力強度（113）"],"q":["113-3"],"l":["S2-4"]},{"id":"S6-6","s":2,"t":"接合設計的其他考量","c":"接合題常加問答：為何要最小銲腳尺寸（冷卻太快、裂縫）、端部回銲、剪力遲滯、預拱、熱脹冷縮、腐蝕防護、施工性與檢驗。回答時用「規定 → 原因 → 對策」三段。","code":[],"f":[],"ck":["列出規定","說明原因（力學或施工）","提出對策"],"k":["填角銲規定的原因（108）","設計考慮的其他事項（113）"],"q":["108-4","113-3"],"l":["S6-4","S4-6"]}]}];
+const FL=[{"id":"rc-beam-a","t":"RC 梁撓曲：已知斷面求 φMn","u":"R2","n":["R2-1","R2-2","R2-4","R2-5"],"q":["107-1","110-1","111-4","113-1"],"steps":[["s","整理資料：b、d、dt、As、As′、fc′、fy；算 β1","表 22.2.2.4.3"],["d","T 梁（翼板受壓）？","求 be，先假設 a ≤ hf","矩形斷面","表 6.3.2.1"],["s","假設拉力筋降伏（有壓力筋時也先假設降伏），由 T＝C 解 a、c＝a/β1","22.2"],["d","εs′＝0.003(c−d′)/c ≥ εy？（雙筋）","壓力筋降伏，維持","fs′＝Esεs′，重列平衡解二次方程",""],["d","εt＝0.003(dt−c)/c ≥ εy？","拉力筋降伏，假設成立","fs＝Esεs，重解",""],["s","Mn：各合力 × 力臂（對拉力筋或對中性軸取矩）","22.3"],["d","εt ≥ 0.005？","φ＝0.90","0.004 ≤ εt < 0.005：φ＝0.483＋83.3εt；εt < 0.004 不合規範","表 21.2.2、9.3.3.1"],["s","檢查 As ≥ As,min","9.6.1.2"],["e","φMn（與 Mu 比較，或反求荷載）"]]},{"id":"rc-beam-d","t":"RC 梁撓曲設計：已知 Mu 求 As","u":"R2","n":["R2-3","R2-2","R2-7"],"q":["105-2"],"steps":[["s","求 Mu（載重組合、彎矩圖最大值）","5.3.1"],["s","估 d＝h−保護層−箍筋−db/2；假設 φ＝0.9","20.5.1.3"],["s","Rn＝Mu/(φbd²)，ρ＝0.85fc′/fy·[1−√(1−2Rn/0.85fc′)]，As＝ρbd",""],["d","As ≥ As,min？","繼續","改用 As,min","9.6.1.2"],["s","選鋼筋支數，檢查一排放得下（淨距 ≥ 2.5 cm、db、4/3 dagg）","25.2.1"],["d","重算 a、c，εt ≥ 0.005？","φ＝0.9 成立","εt ≥ 0.004 → 用實際 φ 再檢核；< 0.004 → 加大斷面或改雙筋","表 21.2.2"],["s","裂縫控制：最靠近受拉面的鋼筋間距","表 24.3.2"],["e","配筋完成（畫斷面圖標示鋼筋）"]]},{"id":"rc-shear","t":"RC 梁剪力設計（箍筋）","u":"R3","n":["R3-1","R3-2"],"q":["106-2"],"steps":[["s","剪力圖；臨界斷面在支承面外 d 處的 Vu","9.4.3.2"],["s","Vc＝0.53λ√fc′ bw d（配有 Av,min 時）","表 22.5.5.1"],["d","Vu ≤ φ(Vc＋2.1√fc′ bw d)？（φ＝0.75）","斷面夠大","加大斷面","22.5.1.2"],["d","Vu > φVc？","需剪力筋：Vs＝Vu/φ−Vc","Vu > 0.5φVc 左右配 Av,min，否則可免","9.6.3.1"],["s","s＝Av fyt d/Vs","22.5.8.5.3"],["d","Vs ≤ 1.06√fc′ bw d？","s ≤ min(d/2, 60 cm)","s ≤ min(d/4, 30 cm)","9.7.6.2.2"],["s","檢查 Av ≥ max(0.2√fc′, 3.5)·bw s/fyt","9.6.3.4"],["e","箍筋號數與間距（分區配置）"]]},{"id":"rc-torsion","t":"RC 扭力檢核與設計","u":"R3","n":["R3-4","R3-5"],"q":[],"steps":[["s","算 Acp、pcp、Tth＝0.27λ√fc′ Acp²/pcp","22.7.4.1"],["d","Tu < φTth？","可忽略扭力","需設計扭力筋","22.7.1.1"],["d","諧合扭力？","Tu 可折減為 φTcr（Tcr＝4Tth）","平衡扭力照 Tu 設計","22.7.3"],["s","算 Aoh、ph、Ao＝0.85Aoh；檢查斷面尺寸上限（剪＋扭）","22.7.7.1"],["s","At/s＝Tu/(2φAo fyt cotθ)，與 Av/(2s) 合併成每肢箍筋","22.7.6.1"],["s","Al＝(At/s)ph(fyt/fy)cot²θ，檢查最少量","9.6.4"],["s","箍筋間距 ≤ min(ph/8, 30 cm)；縱筋沿四周、間距 ≤ 30 cm","9.7.6.3"],["e","閉合箍筋＋縱向扭力筋"]]},{"id":"rc-col","t":"RC 柱：已知條件求 (φPn, φMn)","u":"R4","n":["R4-2","R4-3","R4-4"],"q":["106-1","112-2","113-2","114-1"],"steps":[["s","畫斷面：各層鋼筋深度 di、塑性形心位置 ȳ","22.4"],["d","題目給 c（或某層應變）？","直接畫應變圖","給 Pn（或 e）→ 列 Pn(c) 方程求 c",""],["s","各層 εsi＝0.003(c−di)/c，fsi＝Esεsi ≤ fy；壓力筋扣 0.85fc′","22.2"],["s","Cc＝0.85fc′β1cb；Pn＝ΣF","表 22.2.2.4.3"],["s","Mn 對塑性形心取矩","22.4.2"],["d","εt ≥ 0.005？","φ＝0.90","εt ≤ εty → 0.65（螺箍 0.75）；中間內插","表 21.2.2"],["d","φPn ≤ φPn,max？","有效","軸力上限控制：φPn,max＝0.52Po（橫箍）","表 22.4.2.1"],["e","(φPn, φMn)，與 (Pu, Mu) 在 P–M 圖上比較"]]},{"id":"rc-defl","t":"RC 撓度檢核","u":"R5","n":["R5-1","R5-2","R5-3","R5-4"],"q":["109-1","114-2"],"steps":[["s","Ec＝15000√fc′、n＝Es/Ec、fr＝2√fc′","19.2.2.1、19.2.3.1"],["s","Ig、Mcr＝fr Ig/yt","24.2.3.5"],["s","轉換斷面：bx²/2＝nAs(d−x) 求 x，Icr","24.2.3.5"],["s","服務載重彎矩：Ma,D 與 Ma,D+L 分開","24.2.3"],["d","Ma ≤ (2/3)Mcr？","Ie＝Ig","Ie＝Icr/[1−((2/3)Mcr/Ma)²(1−Icr/Ig)]（112 年版）","表 24.2.3.5"],["s","ΔD（用 Ie,D）、ΔD+L（用 Ie,D+L）；ΔL＝ΔD+L−ΔD","24.2.3"],["s","需要時：長期撓度 λΔ＝ξ/(1＋50ρ′)","24.2.4.1"],["s","依構材形式查容許撓度（ℓ/180、ℓ/360、ℓ/480、ℓ/240）","表 24.2.2"],["e","OK／NG"]]},{"id":"rc-dev","t":"鋼筋伸展與搭接長度","u":"R6","n":["R6-1","R6-2","R6-3","R6-5"],"q":["108-1","111-2"],"steps":[["d","鋼筋受拉還是受壓？（看所有載重組合）","受拉 → 下一步","受壓 → ℓdc＝max(0.075fy/√fc′, 0.0043fy)db ≥ 20 cm","25.4.9.2"],["s","列修正因數 ψt、ψe、ψs、ψg、λ","表 25.4.2.5"],["s","簡算式（看號數、淨距、保護層）或一般式求 ℓd ≥ 30 cm","25.4.2.3、25.4.2.4"],["d","是搭接嗎？","拉力：甲級 1.0ℓd／乙級 1.3ℓd；受壓：0.0071fy db ≥ 30 cm","直線伸展或彎鉤 ℓdh","25.5"],["d","不同號數搭接？","受壓取 max(大號 ℓdc, 小號 ℓsc)；受拉取 max(大號 ℓd, 小號搭接長)","照單一號數","25.5.5"],["s","可用長度是否足夠（基腳厚度、柱高、彎鉤）",""],["e","伸展或搭接長度"]]},{"id":"st-tension","t":"鋼構拉力構材（LRFD）","u":"S2","n":["S2-1","S2-2","S2-3","S2-4","S2-5"],"q":["105-3","112-4"],"steps":[["s","Pu＝1.2D＋1.6L（或 1.4D）","極限設計法 1.5"],["s","全斷面降伏 φPn＝0.9FyAg",""],["s","An（扣孔 db＋3 mm、交錯 s²/4g）→ Ae＝UAn；φPn＝0.75FuAe",""],["s","塊狀剪力：比較 FuAnt 與 0.6FuAnv 決定模式，φ＝0.75，檢查上限",""],["s","接合強度：螺栓剪力、承壓（或銲道）",""],["d","min(各強度) ≥ Pu？","OK","增加螺栓或改斷面",""],["s","長細比 L/r ≤ 300",""],["e","設計拉力強度"]]},{"id":"st-col","t":"鋼柱受壓強度（LRFD／ASD）","u":"S3","n":["S3-1","S3-3","S3-4","S3-5"],"q":["105-4","109-3","114-3"],"steps":[["s","寬厚比：有無細長肢材（Q）",""],["s","兩軸 KL/r（不對稱斷面用主軸 rmin；組合構材用 (KL/r)m）",""],["d","用 LRFD？","λc＝(KL/rπ)√(Fy/E)","ASD：Cc＝√(2π²E/Fy)（細長肢材用 Cc′）",""],["d","λc ≤ 1.5？（LRFD）","Fcr＝exp(−0.419λc²)Fy","Fcr＝0.877Fy/λc²",""],["s","LRFD：φcPn＝0.85FcrAg；ASD：KL/r 與 Cc 比較求 Fa，P＝FaA",""],["e","設計壓力強度（或容許軸力）"]]},{"id":"st-beam","t":"鋼梁撓曲強度（LRFD）","u":"S4","n":["S4-1","S4-2","S4-3","S4-4"],"q":["107-3","111-1","114-4"],"steps":[["s","Mu（彎矩圖）、Cb",""],["s","翼板 bf/2tf、腹板 h/tw 與 λp、λr 比較",""],["s","Mp＝FyZx、Mr＝(Fy−Fr)Sx；Lp＝80ry/√Fyf、Lr",""],["d","Lb ≤ Lp？","LTB 不控制：Mn＝Mp","Lb ≤ Lr：內插×Cb；Lb > Lr：Mcr",""],["d","翼板結實？","FLB 不控制","非結實：Mp 與 Mr 間依 λ 內插",""],["s","Mn＝min(LTB, FLB, Mp)；弱軸只看 FLB",""],["s","剪力 φvVn＝0.9·0.6Fy d tw；服務載重撓度",""],["e","φbMn ≥ Mu？"]]},{"id":"st-bc","t":"鋼梁柱（LRFD）","u":"S5","n":["S5-1","S5-2","S5-3","S5-5","S5-6"],"q":["105-4","107-4","110-4","113-4"],"steps":[["s","拆出構材：Pu、彎矩圖、側撐情形",""],["s","柱效應：寬厚比 → KL/r → λc → φcPn",""],["s","梁效應：Lb 與 Lp、Lr → φbMnx（弱軸 φbMny）",""],["s","放大：B1＝Cm/(1−Pu/Pe1) ≥ 1；有側移再算 B2；Mu＝B1Mnt＋B2Mlt",""],["d","Pu/φcPn ≥ 0.2？","式 (8.2-1a)：Pu/φPn＋(8/9)(Mux/φMnx＋Muy/φMny) ≤ 1","式 (8.2-1b)：Pu/2φPn＋(Mux/φMnx＋Muy/φMny) ≤ 1","式 (8.2-1a)(8.2-1b)"],["e","OK／NG，或反求最大荷載"]]},{"id":"st-conn","t":"鋼構接合（螺栓與填角銲）","u":"S6","n":["S6-2","S6-4","S6-5"],"q":["105-3","108-4","113-3"],"steps":[["d","螺栓還是銲接？","螺栓 → 下一步","填角銲：最小 a（較厚板）、最大 a（較薄板邊緣）、L ≥ 4a、縱向 L ≥ W；φRw＝0.75·0.6FEXX·0.707aL",""],["d","摩阻型（滑動臨界）？","抗滑強度 φμDu hsc Tb Ns","承壓型：剪力 φ0.75FnvAb×剪力面數",""],["s","孔壁承壓：邊栓與中間栓分開，Lc 用淨距",""],["s","接合板：剪力降伏、剪力斷裂、塊狀剪力",""],["s","構材本身：拉力（Ae、U）或受剪",""],["e","接合強度＝各項最小值；反求所需螺栓數或銲道長"]]}];
+const REF=[{"id":"rc-phi","g":"R","t":"強度折減因數 φ","c":["作用或分類","112 年版","舊版（100／106／110）","條號"],"r":[["拉力控制 $\\varepsilon_t\\ge0.005$","0.90","0.90","表 21.2.2"],["壓力控制（橫箍筋）$\\varepsilon_t\\le0.002$","0.65","0.65","表 21.2.2"],["壓力控制（螺箍筋）","0.75","0.70","表 21.2.2"],["過渡區（橫箍）","$0.483+83.3\\varepsilon_t$","同左","表 21.2.2"],["過渡區（螺箍）","$0.65+50\\varepsilon_t$","$0.567+66.7\\varepsilon_t$","表 21.2.2"],["剪力、扭力","0.75","0.75","表 21.2.1"],["承壓","0.65","0.65","表 21.2.1"],["壓拉桿模式","0.75","0.75","表 21.2.1"]],"n":"εty 對 4200 級鋼筋取 0.002。過渡區公式由 0.65＋0.25(εt−0.002)/0.003 化簡而來。"},{"id":"rc-b1","g":"R","t":"β1 與常用中性軸位置","c":["fc′（kgf/cm²）","210／245／280","315","350","420","490","≥ 560"],"r":[["β1","0.85","0.825","0.80","0.75","0.70","0.65"]],"n":"中性軸常用位置（εty＝0.002）：平衡 c＝0.6dt、εt＝0.004 時 c＝3dt/7、εt＝0.005 時 c＝3dt/8。"},{"id":"rc-rho","g":"R","t":"鋼筋量上下限","c":["構材","規定","條號"],"r":[["梁 As,min","$\\max(0.8\\sqrt{f_c'},\\,14)\\,b_wd/f_y$","9.6.1.2"],["非預力梁 εt 下限","$\\varepsilon_t\\ge0.004$（Pu＜0.10fc′Ag）","9.3.3.1"],["柱縱筋","$0.01A_g\\le A_{st}\\le0.08A_g$","10.6.1.1"],["耐震柱縱筋","$0.01A_g\\le A_{st}\\le0.06A_g$","18.7.4.1"],["耐震梁拉力筋","$\\rho\\le0.025$，上下各至少 2 支","18.6.3.1"],["收縮溫度鋼筋","$0.0018\\,bh$，間距 ≤ min(5h, 45 cm)","24.4.3.2、24.4.3.3"],["螺箍筋體積比","$0.45(A_g/A_{ch}-1)f_c'/f_{yt}$","25.7.3.3"],["柱基腳插筋","$\\ge0.005A_g$","16.3.4.1"]]},{"id":"rc-v","g":"R","t":"剪力與扭力常用式（kgf、cm）","c":["項目","式子","條號"],"r":[["Vc 簡式（有 Av,min）","$0.53\\lambda\\sqrt{f_c'}\\,b_wd$","表 22.5.5.1"],["Vs 上限","$2.1\\sqrt{f_c'}\\,b_wd$","22.5.1.2"],["箍筋間距（一般）","$\\min(d/2,\\ 60)$ cm","9.7.6.2.2"],["箍筋間距（$V_s>1.06\\sqrt{f_c'}b_wd$）","$\\min(d/4,\\ 30)$ cm","9.7.6.2.2"],["Av,min","$\\max(0.2\\sqrt{f_c'},\\,3.5)\\,b_ws/f_{yt}$","9.6.3.4"],["門檻扭矩","$0.27\\lambda\\sqrt{f_c'}\\,A_{cp}^2/p_{cp}$","22.7.4.1","?"],["剪力摩擦 μ（整體澆置）","$1.4\\lambda$","表 22.9.4.2"]]},{"id":"rc-ld","g":"R","t":"伸展與搭接","c":["項目","式子或數值","條號"],"r":[["受壓伸展 ℓdc","$\\max(0.075f_y/\\sqrt{f_c'},\\ 0.0043f_y)\\,d_b\\ge20$ cm","25.4.9.2"],["受拉伸展簡算（≥ D22）","$0.19f_y\\psi_t\\psi_e\\psi_g\\,d_b/(\\lambda\\sqrt{f_c'})\\ge30$ cm","表 25.4.2.3","?"],["受拉伸展簡算（≤ D19）","$0.15f_y\\psi_t\\psi_e\\psi_g\\,d_b/(\\lambda\\sqrt{f_c'})$","表 25.4.2.3","?"],["拉力搭接","甲級 1.0ℓd、乙級 1.3ℓd，≥ 30 cm","表 25.5.2.1"],["受壓搭接（fy ≤ 4200）","$0.0071f_yd_b\\ge30$ cm","25.5.5.1"],["頂層筋 ψt","1.3（下方新澆混凝土 > 30 cm）","表 25.4.2.5"]]},{"id":"rc-sv","g":"R","t":"撓度與裂縫","c":["項目","數值","條號"],"r":[["平屋頂，不支承易損非結構物（活載重即時撓度）","ℓ/180","表 24.2.2"],["樓版，不支承易損非結構物（活載重即時撓度）","ℓ/360","表 24.2.2"],["支承易損非結構物（連接後增加的撓度）","ℓ/480","表 24.2.2"],["支承不易損非結構物（連接後增加的撓度）","ℓ/240","表 24.2.2"],["長期撓度係數 ξ","5 年 2.0、12 月 1.4、6 月 1.2、3 月 1.0","24.2.4.1"],["梁免算撓度最小深度（fy 4200）","簡支 ℓ/16、一端連續 ℓ/18.5、兩端連續 ℓ/21、懸臂 ℓ/8","表 9.3.1.1"],["裂縫控制鋼筋間距","$\\min[38(2800/f_s)-2.5c_c,\\ 30(2800/f_s)]$，fs＝2fy/3","表 24.3.2"]]},{"id":"rc-eq","g":"R","t":"耐震柱（特殊抗彎矩構架）","c":["項目","規定","條號"],"r":[["圍束區長度 ℓo","$\\max(h,\\ \\ell_n/6,\\ 45\\ \\text{cm})$","18.7.5.1"],["圍束區箍筋間距","$\\min(b/4,\\ 6d_b,\\ s_o)$，$s_o=10+(35-h_x)/3$，10～15 cm","18.7.5.3"],["箍筋肢距 hx","≤ 35 cm","18.7.5.2"],["Ash（矩形箍）","$\\max[0.3sb_c(f_c'/f_{yt})(A_g/A_{ch}-1),\\ 0.09sb_cf_c'/f_{yt}]$","表 18.7.5.4"],["非圍束區間距","$\\min(6d_b,\\ 15\\ \\text{cm})$","18.7.5.5"],["Vc＝0 的條件","地震剪力 ≥ 設計剪力一半，且 $P_u<A_gf_c'/20$","18.7.6.2.1"],["強柱弱梁","$\\sum M_{nc}\\ge1.2\\sum M_{nb}$","18.7.3.2"]]},{"id":"rc-bar","g":"R","t":"鋼筋與材料","c":["","D10","D13","D16","D19","D22","D25","D29","D32","D36"],"r":[["db（cm）","0.95","1.27","1.59","1.91","2.22","2.54","2.87","3.22","3.58"],["Ab（cm²）","0.71","1.27","1.99","2.87","3.87","5.07","6.47","8.14","10.07"]],"n":"Es＝2.04×10⁶ kgf/cm²；Ec＝15000√fc′；fr＝2.0√fc′；εy＝fy/Es（4200 級約 0.00206，可取 0.002）。"},{"id":"st-phi","g":"S","t":"鋼構 LRFD 強度折減因數","c":["極限狀態","φ"],"r":[["拉力：全斷面降伏","0.90"],["拉力：有效淨斷面斷裂","0.75"],["壓力（柱）","0.85"],["撓曲","0.90"],["剪力（腹板降伏）","0.90"],["塊狀剪力","0.75"],["螺栓剪力、拉力、孔壁承壓","0.75"],["填角銲（銲材剪力）","0.75"]],"n":"以上為 99 年版極限設計法常用值；ASD 用容許應力（Ft＝0.6Fy、Fb＝0.66Fy、Fv＝0.4Fy 等）。"},{"id":"st-mat","g":"S","t":"常用鋼材（tf/cm²）","c":["鋼材","Fy","Fu","備註"],"r":[["SS400","2.5（t ≤ 16 mm）","4.1","一般結構用"],["SN400B","2.4","4.1","建築耐震用，限降伏比、碳當量"],["SN490B","3.3","5.0","建築耐震用"],["A36","2.5","4.1","題目常用 248 MPa、400 MPa"],["A572 Gr.50","3.5","4.5","高強度低合金"],["A992","3.5","4.5","W 型鋼，降伏比 ≤ 0.85"]],"n":"E＝2040 tf/cm²。題目給的 Fy、Fu 以題目為準。"},{"id":"st-bt","g":"S","t":"寬厚比界限（Fy 以 tf/cm² 代）","c":["肢材","λ","λp","λr","出處"],"r":[["H 型鋼翼板（撓曲）","$b_f/2t_f$","$17/\\sqrt{F_y}$","$37/\\sqrt{F_y-0.7}$","105、114 年題目"],["H 型鋼腹板（撓曲）","$h/t_w$","$170/\\sqrt{F_y}$","約 $255/\\sqrt{F_y}$","105 年題目（λr 待核）","?"],["未加勁肢（受壓，如角鋼）","$b/t$","—","約 $25/\\sqrt{F_y}$","待核","?"],["箱形管翼板（受壓）","$(B-3t)/t$","—","$63/\\sqrt{F_y}$","113 年題目"],["ASD 角鋼 Qs 界限","$b/t$","$20/\\sqrt{F_y}$","$40/\\sqrt{F_y}$","114 年題目"]]},{"id":"st-col","g":"S","t":"柱與梁的公式","c":["項目","LRFD","ASD"],"r":[["柱的長細比參數","$\\lambda_c=\\frac{KL}{r\\pi}\\sqrt{F_y/E}$","$C_c=\\sqrt{2\\pi^2E/F_y}$"],["非彈性挫屈","$F_{cr}=e^{-0.419\\lambda_c^2}F_y$（λc ≤ 1.5）","拋物線式（KL/r ≤ Cc）"],["彈性挫屈","$F_{cr}=0.877F_y/\\lambda_c^2$","$F_a=12\\pi^2E/[23(KL/r)^2]$"],["梁 Lp","$80r_y/\\sqrt{F_{yf}}$","—"],["梁 Mr","$(F_y-F_r)S_x$，Fr＝0.7","—"],["梁容許應力","—","結實 $F_b=0.66F_y$，其他 $0.6F_y$"],["梁柱互制","$P_u/\\phi P_n\\ge0.2$ 用 (8.2-1a)","$f_a/F_a>0.15$ 用穩定性＋降伏性"],["無側移放大","$B_1=C_m/(1-P_u/P_{e1})\\ge1$","$C_m/(1-f_a/F_e')$"]]},{"id":"st-bolt","g":"S","t":"螺栓與銲接","c":["項目","規定或數值","出處"],"r":[["標準孔徑","螺栓直徑＋1.5 mm","105 年高點詳解"],["淨面積扣孔","螺栓直徑＋3 mm","105 年高點詳解"],["A325-N 標稱剪力強度 Fnv","3.36 tf/cm²（承壓型、螺紋在剪力面）","105 年高點詳解","?"],["孔壁承壓","$1.2L_ctF_u\\le2.4dtF_u$ 或 $1.5L_ctF_u\\le3.0dtF_u$","依變形是否為設計考量","?"],["填角銲最小尺寸（較厚板 t）","t ≤ 6：3 mm；6～12：5；12～19：6；19～38：8","108 年題目附表"],["填角銲最大尺寸","板厚 < 6 mm：等於板厚；≥ 6 mm：板厚 − 2 mm","待核","?"],["填角銲長度","≥ 4a；只有縱向銲道時每條 ≥ 兩銲道間距 W",""],["銲材強度","$\\phi R_w=0.75(0.6F_{EXX})(0.707a)L$",""],["高強度螺栓鎖緊","轉角法、校正扳手、扭剪型螺栓、直接張力指示器","111 年考題"]]}];
+const EX=[];
+const FIG={};
+const QZ={};
+const EXM={};EX.forEach(x=>EXM[x.id]=x);
+const UM={},NM={},EDGES=[["R1","R2"],["R1","R4"],["R4","R8"],["R2","R3"],["R2","R5"],["R3","R8"],["R2","R6"],["R6","R7"],["R3","R7"],["S1","S3"],["S3","S5"],["S1","S2"],["S1","S4"],["S4","S5"]];
+const pin=(q,ids)=>q.parts.filter(p=>ids.includes(p[0])).reduce((a,p)=>a+p[1],0);
+U.forEach(u=>{u.g=u.id[0];UM[u.id]=u;u.qs=Q.filter(q=>q.u===u.id);u.qa=Q.filter(q=>pin(q,[u.id])>0);u.pts=Q.reduce((a,q)=>a+pin(q,[u.id]),0);u.nodes.forEach((n,i)=>{n.u=u;n.i=i;NM[n.id]=n})});
+const TOT=Q.reduce((a,q)=>a+q.pts,0),MAXP=Math.max(...U.map(u=>u.pts));
+const KEY="sd-map-progress-v1";let P={};
+try{P=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){P={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}window.__syncDirty&&window.__syncDirty()};
+const SL={ok:"懂了",meh:"不熟",no:"不會"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tex=(s,d)=>{try{if(window.katex)return katex.renderToString(s,{displayMode:d,throwOnError:false})}catch(e){}return "<code>"+esc(s)+"</code>"};
+const GV={R:"var(--Gr)",S:"var(--Gt)"},GL={R:"鋼筋混凝土",S:"鋼結構"};
+const gv=g=>GV[g]||"var(--M)";
+const gpct=g=>U.filter(u=>u.g===g).reduce((a,u)=>a+u.pts,0)/TOT*100;
+const lane=g=>GL[g];
+const cnt=nodes=>{const c={ok:0,meh:0,no:0,none:0};nodes.forEach(n=>{c[P[n.id]||"none"]++});return c};
+const pbar=nodes=>{const c=cnt(nodes),t=nodes.length;return `<div class="pbar" role="img" aria-label="懂了 ${c.ok}、不熟 ${c.meh}、不會 ${c.no}，共 ${t}"><i style="width:${c.ok/t*100}%;background:var(--ok)"></i><i style="width:${c.meh/t*100}%;background:var(--meh)"></i><i style="width:${c.no/t*100}%;background:var(--no)"></i></div>`};
+const ALL=U.flatMap(u=>u.nodes);
+const app=document.getElementById("app");
+let ro=null;
+
+function overview(){
+  const c=cnt(ALL),done=c.ok;
+  const card=u=>{const hot=u.id==="R2";return `<a class="uc${hot?" hot":""}" href="#u-${u.id}" style="--c:${u.c};--r:${u.r};--g:${gv(u.g)}" id="card-${u.id}">${hot?'<span class="flag">最常考</span>':""}<div class="hd"><span class="code">${u.id}</span><span class="nm">${esc(u.n)}</span></div><div class="ex"><span class="exbar"><i style="width:${u.pts/MAXP*100}%"></i></span><span class="num" style="white-space:nowrap">${u.qa.length} 題・${(u.pts/TOT*100).toFixed(1)}%</span></div>${pbar(u.nodes)}<div class="pre">${u.pre.length?"先修 "+u.pre.join("、"):"起點單元"}・${u.nodes.length} 個節點</div></a>`};
+  const cards=U.map(card).join("")+`<div class="uc xc" style="--c:3;--r:2;--g:var(--ink)"><a class="xl" href="#flow"><span class="code">⇣</span> 設計流程圖 ${FL.length} 張</a><p>梁、剪力、扭力、柱、撓度、伸展、拉力、壓力、鋼梁、梁柱、接合，考場照著走不漏檢核。</p><a class="xl" href="#ref"><span class="code">≡</span> 常用係數速查表</a><p>φ、β1、鋼筋量上下限、伸展長度、撓度限制、寬厚比、填角銲，以及舊規範差異。</p></div>`;
+  const essay=Q.filter(q=>q.kind==="問答").reduce((a,q)=>a+q.pts,0),vq=Q.filter(q=>q.vc).length;
+  app.innerHTML=`<section class="band wrap"><h1>結構設計學習地圖</h1><p class="lede">鋼筋混凝土 8 單元（磚紅）、鋼結構 6 單元（鋼藍），依先後關係連成一張圖。每個節點附規範條號與檢核清單。條碼長度是 105–114 年考古題的配分比重，下方細條是你的進度。</p></section>
+  <section class="mapwrap band"><div class="wrap"><div class="map" id="map"><svg id="edges" aria-hidden="true"></svg>${cards}
+  <aside class="panel"><h3>你的進度</h3><div class="big num">${done}<span style="font-size:18px;color:var(--mute)"> / ${ALL.length} 節點懂了</span></div>${pbar(ALL)}
+  <div class="legend"><span><i class="dot" style="background:var(--ok)"></i>懂了 ${c.ok}</span><span><i class="dot" style="background:var(--meh)"></i>不熟 ${c.meh}</span><span><i class="dot" style="background:var(--no)"></i>不會 ${c.no}</span></div>
+  <h3 style="margin-top:20px">考古題 105–114</h3><div class="kv"><div><span>題數</span><b>${Q.length}</b></div><div><span>總分</span><b>${TOT}</b></div><div><span style="color:var(--Gr)">鋼筋混凝土</span><b>${Math.round(gpct("R"))}%</b></div><div><span style="color:var(--Gt)">鋼結構</span><b>${Math.round(gpct("S"))}%</b></div><div><span>純問答題</span><b>${Math.round(essay/TOT*100)}%</b></div><div><span>改版會變答案</span><b>${vq} 題</b></div></div>
+  <p class="note" style="margin:0">每年 4 題：RC 2 題、鋼構 2 題，各 25 分上下。RC 依 112 年版規範（舊題差異已標出），鋼構依 99 年版極限設計法與容許應力設計法。</p>
+  ${QI.length?`<p class="note" style="margin:14px 0 0">小題目已答對 <b>${okN(QI)}</b> / ${QI.length}，筆記 <b>${Object.keys(N).length}</b> 則。</p>`:`<p class="note" style="margin:14px 0 0">筆記 <b>${Object.keys(N).length}</b> 則。</p>`}
+  ${syPanel()}<details><summary>備份或還原進度</summary><p class="note">沒開雲端同步時，進度、筆記與小題目紀錄只存在這個瀏覽器。也可以用備份碼手動搬：先複製備份碼，到另一台貼上還原。</p><textarea id="bk" aria-label="備份碼"></textarea><button class="sbtn" id="cp">複製備份碼</button><button class="sbtn" id="rs">從上方文字還原</button><span class="note" id="bkmsg" role="status"></span></details></aside>
+  </div></div></section>
+  <section class="band wrap"><h2>建議順序</h2><p style="max-width:72ch;margin:0">RC 先走 R1 → R2 → R4：梁的撓曲與柱的 P–M 合占全卷 ${((UM.R2.pts+UM.R4.pts)/TOT*100).toFixed(1)}%，而且用的是同一套應變諧合。再讀 R5 撓度、R8 耐震規定（問答）。鋼構先 S1 寬厚比，再 S4 梁 → S3 柱 → S5 梁柱（口訣：先做柱、再做梁、最後放大效應），接合 S6 的問答要背。每讀完一個單元，打開對應的設計流程圖走一遍。</p>
+  <div class="obs" style="margin-top:18px"><div><b>每年 2＋2</b>10 年 40 題，RC 和鋼構各 20 題、各 500 分，一題都不能放。<br><a href="#stats">看考古題統計 →</a></div><div><b>照規範一步一步</b>每個節點附規範條號與檢核清單，12 張設計流程圖把檢核順序畫出來。<br><a href="#flow">看設計流程圖 →</a></div><div><b>規範改版</b>RC 112 年版改了螺箍筋 φ、有效慣性矩、T 梁有效翼寬等，舊考古題有 ${vq} 題答案會變，另有多題只是條號改變。<br><a href="#ref">看速查表與差異 →</a></div></div></section>`;
+  const dump=()=>JSON.stringify({v:2,p:P,n:N,z:Z});
+  const bk=document.getElementById("bk");bk.value=dump();
+  document.getElementById("cp").onclick=()=>{bk.value=dump();navigator.clipboard?.writeText(bk.value).then(()=>msg("已複製"),()=>{bk.select();msg("請手動複製上方文字")})};
+  document.getElementById("rs").onclick=()=>{try{const o=JSON.parse(bk.value);if(typeof o!=="object"||!o)throw 0;
+    const v2=o.v===2,po=v2?(o.p||{}):o,no=v2?(o.n||{}):{},zo=v2?(o.z||{}):{};const p={},nn={},zz={};
+    for(const k in po)if(NM[k]&&SL[po[k]])p[k]=po[k];
+    for(const k in no)if(noteOK(k)&&no[k]&&typeof no[k].t==="string")nn[k]={t:no[k].t,at:+no[k].at||Date.now()};
+    for(const k in zo)if(QIM[k]&&(zo[k]===0||zo[k]===1))zz[k]=zo[k];
+    P=p;save();if(v2){N=nn;saveN();Z=zz;saveZ()}overview()}catch(e){msg("格式不對，沒有還原")}};
+  const msg=t=>document.getElementById("bkmsg").textContent=" "+t;syBind();
+  const map=document.getElementById("map"),svg=document.getElementById("edges");
+  const draw=()=>{if(map.clientWidth<700){svg.innerHTML="";return}
+    const mb=map.getBoundingClientRect();const box=id=>{const r=document.getElementById("card-"+id).getBoundingClientRect();return{l:r.left-mb.left,t:r.top-mb.top,r:r.right-mb.left,b:r.bottom-mb.top,cx:(r.left+r.right)/2-mb.left,cy:(r.top+r.bottom)/2-mb.top}};
+    let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>`;
+    EDGES.forEach(([a,b])=>{const A=box(a),B=box(b),ua=UM[a],ub=UM[b];let d;
+      if(ua.c===ub.c){d=`M${A.cx} ${A.b}L${B.cx} ${B.t-2}`}
+      else{const x1=A.r,y1=A.cy,x2=B.l-2,y2=B.cy,mx=(x1+x2)/2;d=`M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`}
+      const col=ua.g===ub.g?gv(ua.g):"var(--mute)";
+      s+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-opacity=".55" marker-end="url(#ah)"/>`});
+    svg.innerHTML=s};
+  if(ro)ro.disconnect();ro=new ResizeObserver(draw);ro.observe(map);
+}
+
+function unit(id){
+  const u=UM[id];if(!u)return overview();
+  const yrs=[...new Set(u.qa.map(q=>q.y))];
+  const cols=[0,1,2].map(s=>`<div class="col"><h3>${ST[s]}</h3>${u.nodes.filter(n=>n.s===s).map(n=>{const st=P[n.id];return `<a class="nd" href="#n-${n.id}" style="${st?`--st:var(--${st})`:""}"><span class="t">${esc(n.t)}<br><span class="c code">${n.id}${st?"・"+SL[st]:""}</span>${N[n.id]?'<span class="nt" title="有筆記">✎ 筆記</span>':""}</span>${n.q.length?`<span class="badge">考 ${n.q.length}</span>`:""}</a>`}).join("")}</div>`).join("");
+  const rel=Q.filter(q=>q.u!==u.id&&(pin(q,[u.id])>0||q.also.includes(u.id))),uq=QI.filter(x=>NM[x.n].u===u);
+  app.innerHTML=`<section class="band wrap uhead" style="--g:${gv(u.g)}"><div class="crumb"><a href="#overview">總覽</a><span>›</span><span>${lane(u.g)}</span></div>
+  <h1><span class="code" style="color:var(--g)">${u.id}</span> ${esc(u.n)}</h1><p class="lede">${esc(u.intro)}</p>
+  <div class="stats3"><div><b>${u.qa.length}</b>題考到（10 年）</div>${uq.length?`<div><b>${okN(uq)} / ${uq.length}</b>小題目答對</div>`:""}<div><b>${u.pts}</b>分</div><div><b>${(u.pts/TOT*100).toFixed(1)}%</b>占比</div><div><b>${cnt(u.nodes).ok}/${u.nodes.length}</b>懂了</div><div><b style="font-size:16px;line-height:1.9">${yrs.length?yrs.sort().join("、"):"未出題"}</b>出現年份</div></div>
+  <div class="tip">${esc(u.tip)}</div></section>
+  <section class="band wrap" style="--g:${gv(u.g)};padding-top:0"><h2>概念流程</h2><div class="flow">${cols}</div>${FL.some(f=>f.u===u.id)?`<h3 style="margin-top:22px">本單元的設計流程圖</h3><div class="fgrid">${FL.filter(f=>f.u===u.id).map(fcard).join("")}</div>`:""}</section>
+  <section class="band wrap" style="padding-top:0"><h2>本單元考古題</h2>${u.qs.length?qlist(u.qs):'<p class="note">10 年內沒有以本單元為主的題目。</p>'}${rel.length?`<h3 style="margin-top:20px">其他題目也考到或用到本單元</h3>${qlist(rel)}`:""}</section>`;
+}
+
+const md=s=>s.split("\n").map(p=>(p.startsWith("- ")?(p=p.slice(2),"<p class=\"li\">"):"<p>")+p.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/).map(t=>t.startsWith("$$")?tex(t.slice(2,-2),true):(t.startsWith("$")&&t.length>1?tex(t.slice(1,-1),false):esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"))).join("")+"</p>").join("");
+const inmd=s=>s.split(/(\$[^$]+?\$)/).map(t=>t.startsWith("$")&&t.length>1?tex(t.slice(1,-1),false):esc(t)).join("");
+const figs=ks=>(ks||[]).map(k=>FIG[k]?`<div class="fig${+(FIG[k].match(/viewBox="0 0 (\d+)/)||[0,0])[1]>600?" wide":""}">${FIG[k]}</div>`:"").join("");
+function exHTML(x,open){const q=Q.find(z=>z.id===x.id),u=UM[NM[x.n].u.id];
+  return `<details class="ex" style="--g:${gv(u.g)}"${open?" open":""}><summary><span class="qid">${x.id}</span><b>${esc(x.title)}</b>${x.essay?'<span class="ess">問答</span>':""}<span class="m">${q?q.pts+" 分・":""}${esc(x.method)}</span></summary><div class="exb">
+  <div class="prob">${md(x.prob)}</div>${figs(x.fig)}
+  <h3>${x.essay?"答題架構":"詳解"}</h3><ol class="steps">${x.steps.map(s=>`<li><h4>${esc(s[0])}</h4>${md(s[1])}</li>`).join("")}</ol>${x.essay?`${x.kw?`<h3>關鍵字（答案裡要出現）</h3><div class="kw">${x.kw.map(k=>`<span>${inmd(k)}</span>`).join("")}</div>`:""}<h3>考場可畫的圖</h3>${x.draw?`<ul class="drw">${x.draw.map(d=>`<li>${inmd(d)}</li>`).join("")}</ul>`:""}`:""}${figs(x.fig2)}
+  <h3>${x.essay?"考場速寫版（時間不夠時至少寫這些）":"答案"}</h3><div class="ansb"><ul>${x.ans.map(a=>`<li>${inmd(a)}</li>`).join("")}</ul></div>
+  ${x.tips?`<h3>記住這一點</h3><p>${esc(x.tips)}</p>`:""}
+  <div class="vf"><span class="${x.pending?"pend":x.diff?"dif":"ok"}">${x.pending?"待確認":x.diff?"說明差異":x.essay?"對照高點":"三方一致"}</span><span>${esc(x.check)}</span></div>
+  <p class="ref">參考：高點詳解（${x.essay?"答題內容對照":"解法與答案對照"}），文字為本站重新撰寫。題目為 ${x.id.slice(0,3)} 年土木技師考試第 ${x.id.slice(4)} 題。相關節點：${[x.n,...x.also].map(i=>NM[i]?`<a href="#n-${i}">${i} ${esc(NM[i].t)}</a>`:"").join("、")}</p></div></details>`}
+function exPage(id){const x=EXM[id];if(!x)return overview();const n=NM[x.n],u=n.u;
+  app.innerHTML=`<section class="band wrap" style="--g:${gv(u.g)}"><div class="crumb"><a href="#overview">總覽</a><span>›</span><a href="#u-${u.id}">${u.id} ${esc(u.n)}</a><span>›</span><a href="#n-${n.id}">${n.id} ${esc(n.t)}</a></div>
+  <h1><span class="code" style="color:var(--g);font-size:.6em;vertical-align:.25em">${x.id}</span> ${esc(x.title)}</h1><div style="max-width:860px">${exHTML(x,true)}${noteBox("x-"+id,"這一題的心得：卡住的步驟、要背的公式……")}</div></section>`;bindNote()}
+
+function qlist(qs){return `<ul class="ql">${qs.map(q=>`<li><span class="qid">${q.id}</span><span class="m">${q.pts} 分・${esc(q.kind)}${q.dm&&q.u[0]==="S"?`<span class="dm">${esc(q.dm)}</span>`:""}・${esc(UM[q.u].n)}${q.parts.length>1?"（配分拆分："+q.parts.map(p=>p[0]+" "+p[1]).join("、")+"）":""}${q.also.length?"（另涉 "+q.also.join("、")+"）":""}</span><br>${esc(q.type)}｜${esc(q.meth)}<br><span class="m">${esc(q.sum)}</span>${q.ver?`<span class="ver">${q.ver[0]==="（"?"":q.vc?"規範改版（答案會變）：":"規範版本："}${esc(q.ver)}</span>`:""}${EXM[q.id]?`<a class="exl" href="#x-${q.id}">${EXM[q.id].essay?"看答題架構":"看詳解"} →</a>`:""}</li>`).join("")}</ul>`}
+
+function node(id){
+  const n=NM[id];if(!n)return overview();const u=n.u,st=P[id];
+  const prev=u.nodes[n.i-1],next=u.nodes[n.i+1];
+  const qs=n.q.map(x=>Q.find(q=>q.id===x)).filter(Boolean);
+  const rl=(n.l||[]).map(x=>NM[x]).filter(Boolean);
+  const inl=t=>esc(t);
+  const exs=[...EX.filter(x=>x.n===id),...EX.filter(x=>x.n!==id&&x.also.includes(id))];
+  const fls=FL.filter(f=>f.n.includes(id));
+  app.innerHTML=`<section class="band wrap" style="--g:${gv(u.g)}"><div class="crumb"><a href="#overview">總覽</a><span>›</span><a href="#u-${u.id}">${u.id} ${esc(u.n)}</a><span>›</span><span>${ST[n.s]}</span></div>
+  <h1><span class="code" style="color:var(--g);font-size:.6em;vertical-align:.25em">${n.id}</span> ${esc(n.t)}</h1>
+  <div class="ngrid"><div>
+  <div class="sec"><h2>觀念</h2><p>${inl(n.c)}</p></div>
+  ${n.code.length?`<div class="sec"><h2>規範條文</h2><ul class="codes">${n.code.map(c=>`<li><span class="cl">${esc(c[0])}${c[2]==="?"?'<span class="vtag" title="條號或係數待詳解批次對照規範原文">待核</span>':""}</span><span>${inmd(c[1])}</span></li>`).join("")}</ul><p class="note" style="margin-top:6px">${u.g==="R"?"條號依 112 年版「建築物混凝土結構設計規範」。":"依 99 年版鋼結構設計技術規範（極限設計法／容許應力設計法）。"}</p></div>`:""}
+  ${n.f.length?`<div class="sec"><h2>公式</h2><ul class="fl">${n.f.map(f=>`<li><div class="eq">${tex(f[0],true)}</div>${f[1]?`<div class="why">${esc(f[1])}</div>`:""}</li>`).join("")}</ul></div>`:""}
+  ${n.ck.length?`<div class="sec"><h2>檢核清單</h2><ol class="ck">${n.ck.map(c=>`<li><span>${inmd(c)}</span></li>`).join("")}</ol>${fls.length?`<p class="note" style="margin-top:8px">完整流程：${fls.map(f=>`<a href="#f-${f.id}">${esc(f.t)}</a>`).join("、")}</p>`:""}</div>`:""}
+  <div class="sec"><h2>常考題型</h2><ul class="ty">${n.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>
+  ${nodeQz(id)}
+  <div class="sec"><h2>考古題出現年份</h2>${qs.length?qlist(qs):'<p class="note">105–114 年沒有直接考這個節點的題目，但後面的題目會用到它。</p>'}</div>
+  <div class="sec"><h2>例題與完整詳解</h2>${exs.length?`<div class="exs">${exs.map((x,i)=>exHTML(x,i===0)).join("")}</div>`:`<p class="note">${EX.some(x=>[x.n,...x.also].some(i=>NM[i]&&NM[i].u===u))?"這個節點沒有專屬例題，請看同單元其他節點的例題。":"這個單元的考古題詳解將在後續批次加入：計算題照規範逐步檢核並以程式驗算，舊規範題目另附 112 年版答案，問答題附答題架構。"}</p>`}</div>
+  ${rl.length?`<div class="sec rel"><h2>相關節點</h2>${rl.map(r=>`<a href="#n-${r.id}">${r.id} ${esc(r.t)}</a>`).join("")}</div>`:""}
+  <div class="pn">${prev?`<a href="#n-${prev.id}"><small>上一個</small>${esc(prev.t)}</a>`:"<span></span>"}${next?`<a href="#n-${next.id}" style="text-align:right"><small>下一個</small>${esc(next.t)}</a>`:`<a href="#u-${u.id}" style="text-align:right"><small>回到</small>${u.id} 單元</a>`}</div>
+  </div>
+  <aside class="side"><h3>我對這個節點</h3><div class="stbtn">${Object.keys(SL).map(k=>`<button type="button" data-s="${k}" style="--sc:var(--${k})" aria-pressed="${st===k}">${SL[k]}</button>`).join("")}</div><button type="button" class="clear" id="clr">清除標記</button>
+  <h3 style="margin-top:18px">${u.id} 單元進度</h3>${pbar(u.nodes)}<p class="note">${cnt(u.nodes).ok} / ${u.nodes.length} 懂了</p>
+  <p class="note">考古題：${qs.length?qs.map(q=>q.id).join("、"):"無直接題目"}</p>${noteBox(id)}</aside></div></section>`;
+  const keep=()=>{if(nflush)nflush()};
+  app.querySelectorAll(".stbtn button").forEach(b=>b.onclick=()=>{keep();P[id]=b.dataset.s;save();const y=window.scrollY;node(id);window.scrollTo(0,y)});
+  document.getElementById("clr").onclick=()=>{keep();delete P[id];save();const y=window.scrollY;node(id);window.scrollTo(0,y)};
+  bindNodeQz(id);bindNote();
+}
+
+let filt="all",qtext="";
+function stats(){
+  const yrs=[105,106,107,108,109,110,111,112,113,114];
+  const sorted=[...U].sort((a,b)=>b.pts-a.pts);
+  const bars=sorted.map(u=>`<a class="br" href="#u-${u.id}" style="--g:${gv(u.g)}"><span><b class="code">${u.id}</b> <span class="nm2">${esc(u.n)}</span></span><span class="tr"><i style="width:${u.pts/MAXP*100}%"></i></span><span class="v num">${u.qa.length} 題・${(u.pts/TOT*100).toFixed(1)}%</span></a>`).join("");
+  const rows=U.map(u=>`<tr><td><b class="code" style="color:${gv(u.g)}">${u.id}</b> ${esc(u.n)}</td>${yrs.map(y=>{const qs=u.qa.filter(q=>q.y===y),p=qs.reduce((a,q)=>a+pin(q,[u.id]),0);return `<td class="c" style="${p?`background:color-mix(in srgb,${gv(u.g)} ${Math.min(80,20+p*1.4)}%,transparent);color:${p>=30?"#fff":"inherit"}`:""}">${qs.map(q=>`${q.no}(${pin(q,[u.id])})`).join(" ")}</td>`}).join("")}<td class="r">${u.qa.length}</td><td class="r">${u.pts}</td><td class="r">${(u.pts/TOT*100).toFixed(1)}%</td></tr>`).join("");
+  const KD=["計算","計算＋問答","問答"],KC=["var(--ink)","var(--mute)","var(--line)"];
+  const kt=["R","S"].map(g=>{const ids=U.filter(u=>u.g===g).map(u=>u.id),k=KD.map(d=>Q.filter(q=>q.kind===d).reduce((a,q)=>a+pin(q,ids),0)),t=k.reduce((a,b)=>a+b,0);
+    return `<div style="--g:${gv(g)}"><span class="note">${GL[g]}</span><b>${(t/TOT*100).toFixed(1)}%</b><span class="kb" role="img" aria-label="${KD.map((d,i)=>d+" "+k[i]+" 分").join("、")}">${k.map((v,i)=>`<i style="width:${v/t*100}%;background:${KC[i]}"></i>`).join("")}</span><span class="note">${KD.map((d,i)=>`${d} ${k[i]}`).join("・")} 分</span></div>`}).join("");
+  const sq=Q.filter(q=>q.u[0]==="S"),dmc=["LRFD","ASD","不限"].map(d=>[d,sq.filter(q=>q.dm===d).length]);
+  const dmBox=`<div style="--g:var(--Gt)"><span class="note">鋼構題指定的設計法</span><b>${dmc[0][1]} : ${dmc[1][1]}</b><span class="kb" role="img" aria-label="${dmc.map(d=>d[0]+" "+d[1]+" 題").join("、")}">${dmc.map((d,i)=>`<i style="width:${d[1]/sq.length*100}%;background:${KC[i]}"></i>`).join("")}</span><span class="note">${dmc.map(d=>`${d[0]} ${d[1]}`).join("・")} 題</span></div>`;
+  app.innerHTML=`<section class="band wrap"><h1>RC 與鋼構各半，梁和柱占了一半以上</h1><p class="lede">105–114 年 10 份試題、${Q.length} 題、共 ${TOT} 分。每年固定 RC 2 題、鋼構 2 題。跨單元的題目依小題配分拆到各單元，所以各單元題數加起來會多於 ${Q.length}。點長條可進入該單元。</p>
+  <div class="kt">${kt}${dmBox}</div><p class="note" style="margin-top:8px">深色＝計算、灰色＝計算＋問答、淺色＝純問答。RC 的問答集中在耐震規定；鋼構問答多在鋼材與接合。鋼構以極限設計法（LRFD）為主，近年每年仍有 1 題指定容許應力法（ASD）。</p>
+  <div class="bars" style="margin-top:22px">${bars}</div></section>
+  <section class="band wrap" style="padding-top:0"><h2>單元 × 年份熱度表</h2><p class="note" style="margin-top:-6px">格內為題號（該單元分得的配分），顏色越深分數越高。</p><div class="scroll"><table class="heat"><thead><tr><th>單元</th>${yrs.map(y=>`<th>${y}</th>`).join("")}<th>題數</th><th>配分</th><th>占比</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+  ${comboSec()}
+  <section class="band wrap" style="padding-top:0"><h2>重點觀察</h2><div class="obs">
+  <div><b>7 / 10 年</b>R2 梁的撓曲最穩：單筋、雙筋、T 梁、梯形梁、最大最小鋼筋量輪流出，占 15%。歐陽老師說的「每年一題梁」大致成立。</div>
+  <div><b>近三年連考</b>R4 柱的 P–M：106、107、112、113、114 共 5 題，112 年後每年一題，「給應變求 P、M」與「給 Pn 求 Mn」兩型。</div>
+  <div><b>鋼梁＋梁柱 25%</b>S4 受撓構材、S5 梁柱各 5 年出題，流程固定（寬厚比 → Lb → Mn；先柱、再梁、再放大）。</div>
+  <div><b>10 年沒考</b>扭力、細長柱、雙軸彎曲、擴展基腳穿孔剪力、梁柱接頭都沒考過，但都在命題大綱裡，至少要會流程與規定。</div>
+  <div><b>${Q.filter(q=>q.vc).length} 題答案受改版影響</b>107-2 螺箍筋 φ 0.70→0.75、109-1 有效慣性矩改式、112-1 有效翼寬改用淨跨、105-2 牆厚的 Vc 加尺寸效應；另有多題只是條號改變。每題下方黃色欄位有說明。</div></div></section>
+  <section class="band wrap" style="padding-top:0"><h2>題目清單</h2><input type="search" id="qs" placeholder="搜尋題型、方法或關鍵字" aria-label="搜尋題目" value="${esc(qtext)}"><div class="chips" id="chips">${["all","計算","問答","LRFD","ASD","ver",...U.map(u=>u.id)].map(k=>`<button type="button" data-k="${k}" aria-pressed="${filt===k}">${k==="all"?"全部":k==="問答"?"純問答":k==="計算"?"純計算":k==="ver"?"改版會變答案":k}</button>`).join("")}</div><div id="qres"></div></section>`;
+  const hit=q=>filt==="all"||(filt==="計算"||filt==="問答"?q.kind===filt:filt==="LRFD"||filt==="ASD"?q.dm===filt:filt==="ver"?!!q.vc:pin(q,[filt])>0||q.also.includes(filt));
+  const res=()=>{const t=qtext.trim();const qs=Q.filter(q=>hit(q)&&(!t||(q.id+q.kind+q.type+q.meth+q.sum+q.ver+UM[q.u].n).includes(t)));document.getElementById("qres").innerHTML=qs.length?`<p class="note">${qs.length} 題</p>`+qlist(qs):'<p class="note">沒有符合的題目。</p>'};
+  bindCombo();
+  document.getElementById("qs").oninput=e=>{qtext=e.target.value;res()};
+  document.getElementById("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.k;document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));res()};
+  res();
+}
+/* ---- 設計流程圖 ---- */
+const FLM={};FL.forEach(f=>FLM[f.id]=f);
+const fcard=f=>`<a class="fcard" href="#f-${f.id}" style="--g:${gv(f.u[0])}"><b>${esc(f.t)}</b><span>${f.u} ${esc(UM[f.u].n)}・${f.steps.length} 步${f.q.length?"・考古題 "+f.q.join("、"):""}</span></a>`;
+function flowList(){
+  app.innerHTML=`<section class="band wrap"><h1>設計流程圖：考場照著走，不漏檢核</h1><p class="lede">結構設計考的是「照規範一步一步檢核」。每張流程圖把一種構材的檢核順序、判斷點與規範條號排成一列，菱形框是判斷，兩個分支寫出各自的下一步。</p></section>
+  ${["R","S"].map(g=>`<section class="band wrap" style="padding-top:0"><h2 style="color:${gv(g)}">${GL[g]}</h2><div class="fgrid">${FL.filter(f=>f.u[0]===g).map(fcard).join("")}</div></section>`).join("")}`}
+function flowPage(id){const f=FLM[id];if(!f)return flowList();const u=UM[f.u];
+  const st=f.steps.map(x=>x[0]==="d"?`<div class="fst d"><span class="cl">${esc(x[4]||"")}</span><div class="fq"><i>判斷</i><span>${inmd(x[1])}</span></div><div class="br"><div><b>是</b>${inmd(x[2])}</div><div><b>否</b>${inmd(x[3])}</div></div></div>`:x[0]==="e"?`<div class="fst e">${inmd(x[1])}</div>`:`<div class="fst"><span class="cl">${esc(x[2]||"")}</span>${inmd(x[1])}</div>`).join("");
+  app.innerHTML=`<section class="band wrap" style="--g:${gv(u.g)}"><div class="crumb"><a href="#overview">總覽</a><span>›</span><a href="#flow">設計流程</a><span>›</span><a href="#u-${u.id}">${u.id} ${esc(u.n)}</a></div>
+  <h1>${esc(f.t)}</h1><p class="lede">右上角灰字是${u.g==="R"?" 112 年版混凝土規範的條號":"規範出處"}。相關節點：${f.n.map(i=>`<a href="#n-${i}">${i} ${esc(NM[i].t)}</a>`).join("、")}${f.q.length?`。用到這張圖的考古題：${f.q.join("、")}`:""}。</p>
+  <div class="fch">${st}</div><p style="margin-top:18px"><a href="#flow">← 全部流程圖</a></p></section>`}
+/* ---- 速查表 ---- */
+function refPage(){
+  const tb=r=>`<div class="rsec" style="--g:${gv(r.g)}" id="r-${r.id}"><h3>${esc(r.t)}</h3><div class="scroll"><table class="rtab"><thead><tr>${r.c.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${r.r.map(row=>{const v=row[row.length-1]==="?",cells=v?row.slice(0,-1):row;return `<tr>${cells.map((c,i)=>`<td>${inmd(c)}${v&&i===cells.length-1?'<span class="vtag">待核</span>':""}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>${r.n?`<p class="note" style="margin-top:6px">${inmd(r.n)}</p>`:""}</div>`;
+  const vq=Q.filter(q=>q.ver&&q.ver[0]!=="（");
+  app.innerHTML=`<section class="band wrap"><h1>常用係數速查表</h1><p class="lede">考場最常要背的數字。RC 欄位並列 112 年版與舊版；標「待核」的係數或條號會在詳解批次對照規範原文確認，之前請以規範為準。</p></section>
+  <section class="band wrap" style="padding-top:0"><h2 style="color:var(--Gr)">鋼筋混凝土（112 年版）</h2>${REF.filter(r=>r.g==="R").map(tb).join("")}</section>
+  <section class="band wrap" style="padding-top:0"><h2 style="color:var(--Gt)">鋼結構（99 年版）</h2>${REF.filter(r=>r.g==="S").map(tb).join("")}</section>
+  <section class="band wrap" style="padding-top:0" id="ver"><h2>舊考古題與現行規範的差異</h2><p class="note" style="max-width:72ch;margin-top:-6px">105–112 年 RC 題目依當年的 100、106、110 年版規範命題。下表列出改用 112 年版作答時答案或條號會變的題目；鋼結構規範 10 年間沒有改版。</p><div class="scroll"><table class="rtab"><thead><tr><th>題目</th><th>主題</th><th>差異</th></tr></thead><tbody>${vq.map(q=>`<tr><td><b class="code">${q.id}</b>${q.vc?'<span class="vtag">答案會變</span>':""}</td><td>${esc(q.type)}</td><td>${esc(q.ver)}</td></tr>`).join("")}</tbody></table></div></section>`}
+
+/* ===== 批次 6：筆記、小題目、單元組合、解題決策 ===== */
+const fmtT=ms=>{const d=new Date(ms);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+const NKEY="sd-map-notes-v1";let N={};
+try{N=JSON.parse(localStorage.getItem(NKEY)||"{}")||{}}catch(e){N={}}
+const saveN=()=>{try{localStorage.setItem(NKEY,JSON.stringify(N))}catch(e){}window.__syncDirty&&window.__syncDirty()};
+const ZKEY="sd-map-quiz-v1";let Z={};
+try{Z=JSON.parse(localStorage.getItem(ZKEY)||"{}")||{}}catch(e){Z={}}
+const saveZ=()=>{try{localStorage.setItem(ZKEY,JSON.stringify(Z))}catch(e){}window.__syncDirty&&window.__syncDirty()};
+const noteOK=k=>k==="_"||!!NM[k]||(k.startsWith("x-")&&!!EXM[k.slice(2)]);
+const noteTitle=k=>k==="_"?"一般筆記":k.startsWith("x-")?`${k.slice(2)} ${EXM[k.slice(2)].title}`:`${k} ${NM[k].t}`;
+const noteHref=k=>k==="_"?"#notes":k.startsWith("x-")?"#"+k:"#n-"+k;
+let nflush=null;
+function noteBox(k,ph){const v=N[k]?N[k].t:"";return `<div class="nbox"><label for="nt" class="nlab">我的筆記</label><textarea id="nt" data-k="${esc(k)}" placeholder="${esc(ph||"寫下自己的理解、容易錯的地方、口訣……自動儲存在這個瀏覽器。")}">${esc(v)}</textarea><div class="note" id="ntmsg" role="status">${N[k]?"上次儲存 "+fmtT(N[k].at):"還沒有筆記"}</div></div>`}
+function bindNote(){const t=document.getElementById("nt");nflush=null;if(!t)return;let tm=null;
+  const put=()=>{clearTimeout(tm);tm=null;const k=t.dataset.k,v=t.value,old=N[k]?N[k].t:"";if(v===old)return;if(v.trim())N[k]={t:v,at:Date.now()};else delete N[k];saveN();const m=document.getElementById("ntmsg");if(m)m.textContent=v.trim()?"已儲存 "+fmtT(Date.now()):"筆記已清空"};
+  t.oninput=()=>{clearTimeout(tm);document.getElementById("ntmsg").textContent="輸入中…";tm=setTimeout(put,600)};
+  t.onblur=put;nflush=put}
+
+/* ---- 小題目 ---- */
+const QI=[];ALL.forEach(n=>(QZ[n.id]||[]).forEach((a,i)=>QI.push({n:n.id,i,k:n.id+"."+i,q:a[0],o:a[1],e:a[2]})));
+const QIM={};QI.forEach(x=>QIM[x.k]=x);
+const qzOf=nid=>QI.filter(x=>x.n===nid);
+const okN=l=>l.filter(x=>Z[x.k]===1).length;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pickQ(l,cur){if(!l.length)return null;let s=l.filter(x=>x.k!==cur);if(!s.length)s=l;const p=s.filter(x=>Z[x.k]!==1);const f=p.length?p:s;return f[Math.floor(Math.random()*f.length)]}
+function qzHTML(x,head){const ord=shuf(x.o.map((_,i)=>i));return `<div class="qz" data-k="${x.k}">${head}<p class="qq">${inmd(x.q)}</p><div class="qo">${ord.map((j,m)=>`<button type="button" data-j="${j}"><b>${"ABCD"[m]}</b><span>${inmd(x.o[j])}</span></button>`).join("")}</div><div class="qe" role="status"></div></div>`}
+function bindQz(root,cb){const box=root.querySelector(".qz");if(!box)return;const x=QIM[box.dataset.k];
+  box.querySelectorAll(".qo button").forEach(b=>b.onclick=()=>{if(box.classList.contains("done"))return;box.classList.add("done");const ok=b.dataset.j==="0";
+    b.classList.add(ok?"right":"wrong");if(!ok)box.querySelector('.qo button[data-j="0"]').classList.add("right");
+    box.querySelectorAll(".qo button").forEach(z=>z.setAttribute("aria-disabled","true"));
+    Z[x.k]=ok?1:0;saveZ();box.querySelector(".qe").innerHTML=`<b class="${ok?"okc":"noc"}">${ok?"答對了。":"答錯了，正確答案已標成綠色。"}</b>${inmd(x.e)}`;if(cb)cb(ok)})}
+const qzCur={};
+function nodeQz(id){const l=qzOf(id);if(!l.length)return "";let x=QIM[qzCur[id]];if(!x||x.n!==id){x=pickQ(l);qzCur[id]=x.k}
+  return `<div class="sec"><h2>小題目</h2><div id="nqz">${qzHTML(x,nqHead(x,l))}</div></div>`}
+const nqHead=(x,l)=>`<div class="qh"><span class="note">第 ${x.i+1} 題・本節點共 ${l.length} 題・已答對 <b id="nqok">${okN(l)}</b> 題</span><button type="button" class="sbtn" id="qnx">換一題</button></div>`;
+function bindNodeQz(id){const w=document.getElementById("nqz");if(!w)return;const l=qzOf(id);
+  const b=()=>{bindQz(w,()=>{document.getElementById("nqok").textContent=okN(l)});document.getElementById("qnx").onclick=()=>{const x=pickQ(l,qzCur[id]);qzCur[id]=x.k;w.innerHTML=qzHTML(x,nqHead(x,l));b()}};b()}
+
+let zs="all",zSess={n:0,ok:0},zCur=null;
+const ZS=[["all","全部"],["R","鋼筋混凝土"],["S","鋼結構"],["weak","我標「不熟／不會」的節點"],["miss","還沒答對的題目"],...U.map(u=>[u.id,u.id])];
+function zList(){if(zs==="all")return QI;if(zs==="R"||zs==="S")return QI.filter(x=>x.n[0]===zs);if(zs==="weak")return QI.filter(x=>P[x.n]==="meh"||P[x.n]==="no");if(zs==="miss")return QI.filter(x=>Z[x.k]!==1);return QI.filter(x=>NM[x.n].u.id===zs)}
+function quiz(){
+  if(!QI.length){app.innerHTML=`<section class="band wrap"><h1>小題目</h1><p class="lede">每個節點約 5 題的觀念與小計算題庫將在後續批次加入。完成後這裡可以選範圍、隨機出題，還沒答對的優先出。</p></section>`;return}
+  const tot=QI.length,ok=okN(QI);
+  app.innerHTML=`<section class="band wrap"><h1>小題目：一次一題，隨機抽</h1><p class="lede">每個節點 5 題、共 ${tot} 題的觀念與小計算。選範圍後作答，答完看解析，再按「下一題」。還沒答對的題目會優先出現。</p>
+  <div class="zbar"><div><span class="note">題庫答對</span><b class="num">${ok}</b><span class="note"> / ${tot}</span></div><div class="pbar" style="flex:1;height:10px"><i style="width:${ok/tot*100}%;background:var(--ok)"></i></div><div><span class="note">這次作答</span><b class="num" id="zss">${zSess.ok} / ${zSess.n}</b></div></div></section>
+  <section class="band wrap" style="padding-top:0"><div class="chips" id="zch" role="group" aria-label="出題範圍">${ZS.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${zs===k}">${esc(t)}</button>`).join("")}</div><div id="zbox" class="zbox"></div></section>`;
+  const show=()=>{const l=zList(),box=document.getElementById("zbox");
+    if(!l.length){box.innerHTML=`<p class="note">${zs==="weak"?"還沒有節點被標成「不熟」或「不會」。到節點頁右側標記後，這裡就會從那些節點出題。":zs==="miss"?"全部答對了。換個範圍再練一次吧。":"這個範圍沒有題目。"}</p>`;return}
+    let x=zCur&&l.find(z=>z.k===zCur)?QIM[zCur]:pickQ(l);zCur=x.k;const n=NM[x.n];
+    box.innerHTML=qzHTML(x,`<div class="qh"><a class="qsrc" href="#n-${n.id}" style="--g:${gv(n.u.g)}"><b class="code">${n.id}</b> ${esc(n.t)} →</a><span class="note">範圍內 ${l.length} 題・答對 ${okN(l)}</span></div>`)+`<div class="qnav"><button type="button" class="sbtn pri" id="znx">下一題</button></div>`;
+    bindQz(box,ok=>{zSess.n++;if(ok)zSess.ok++;document.getElementById("zss").textContent=`${zSess.ok} / ${zSess.n}`});
+    document.getElementById("znx").onclick=()=>{zCur=pickQ(zList(),zCur)?.k||null;show();box.scrollIntoView({block:"nearest"})}};
+  document.getElementById("zch").onclick=e=>{const b=e.target.closest("button");if(!b)return;zs=b.dataset.k;zCur=null;document.querySelectorAll("#zch button").forEach(z=>z.setAttribute("aria-pressed",z===b));show()};
+  show()}
+
+/* ---- 筆記頁 ---- */
+let ntq="";
+function notes(){
+  const order=[...ALL.map(n=>n.id),...EX.map(x=>"x-"+x.id)];
+  const keys=order.filter(k=>N[k]);
+  const txt=["_",...keys].filter(k=>N[k]).map(k=>`【${noteTitle(k)}】${fmtT(N[k].at)}\n${N[k].t.trim()}`).join("\n\n");
+  app.innerHTML=`<section class="band wrap"><h1>我的筆記</h1><p class="lede">在任何節點頁或詳解頁右側寫的筆記都會集中到這裡。筆記只存在這台電腦的這個瀏覽器，換電腦前請用總覽頁的「備份或還原」帶走，或在下方複製全部筆記。</p></section>
+  <section class="band wrap" style="padding-top:0"><div class="ngrid"><div>
+  <h2>節點與詳解筆記 <span class="note">${keys.length} 則</span></h2><input type="search" id="nts" placeholder="搜尋筆記內容或節點名稱" aria-label="搜尋筆記" value="${esc(ntq)}"><div id="ntl" class="ntl"></div></div>
+  <aside class="side">${noteBox("_","不屬於任何節點的筆記：讀書計畫、考前要背的清單……")}
+  <details><summary>複製全部筆記（純文字）</summary><textarea id="nall" aria-label="全部筆記" readonly>${esc(txt)}</textarea><button class="sbtn" id="ncp" type="button">複製</button><span class="note" id="ncpm" role="status"></span></details></aside></div></section>`;
+  const list=()=>{const t=ntq.trim();const ks=keys.filter(k=>!t||(noteTitle(k)+N[k].t).includes(t));
+    document.getElementById("ntl").innerHTML=ks.length?ks.map(k=>{const g=k.startsWith("x-")?NM[EXM[k.slice(2)].n].u.g:NM[k].u.g;return `<article class="nitem" style="--g:${gv(g)}"><div class="nih"><a href="${noteHref(k)}"><b class="code">${esc(k.startsWith("x-")?k.slice(2):k)}</b> ${esc(k.startsWith("x-")?EXM[k.slice(2)].title:NM[k].t)}</a><span class="note">${fmtT(N[k].at)}</span></div><div class="nit">${esc(N[k].t)}</div></article>`}).join(""):`<p class="note">${keys.length?"沒有符合的筆記。":"還沒有筆記。打開任一節點，在右側「我的筆記」寫下重點就會出現在這裡。"}</p>`};
+  document.getElementById("nts").oninput=e=>{ntq=e.target.value;list()};
+  document.getElementById("ncp").onclick=()=>{const a=document.getElementById("nall");navigator.clipboard?.writeText(a.value).then(()=>document.getElementById("ncpm").textContent=" 已複製",()=>{a.select();document.getElementById("ncpm").textContent=" 請手動複製"})};
+  list();bindNote()}
+
+/* ---- 單元組合：至少考一題 ---- */
+const YRS=[105,106,107,108,109,110,111,112,113,114];
+const REL=EDGES.map(e=>[...e]);U.forEach(u=>u.pre.forEach(p=>{if(!REL.some(r=>r[0]===p&&r[1]===u.id))REL.push([p,u.id])}));
+const ADJ={};U.forEach(u=>ADJ[u.id]=new Set());REL.forEach(([a,b])=>{ADJ[a].add(b);ADJ[b].add(a)});
+const ysetOf=(id,inc)=>new Set(Q.filter(q=>pin(q,[id])>0||(inc&&q.also.includes(id))).map(q=>q.y));
+const cover=(ids,inc)=>{const s=new Set();ids.forEach(i=>ysetOf(i,inc).forEach(y=>s.add(y)));return s};
+const linked=ids=>{if(ids.length<2)return true;const seen=new Set([ids[0]]),st=[ids[0]];while(st.length){const x=st.pop();ADJ[x].forEach(y=>{if(ids.includes(y)&&!seen.has(y)){seen.add(y);st.push(y)}})}return seen.size===ids.length};
+const relTxt=ids=>REL.filter(([a,b])=>ids.includes(a)&&ids.includes(b)).map(([a,b])=>`${a}→${b}`).join("、");
+function combos(inc){const ids=U.map(u=>u.id).filter(i=>ysetOf(i,inc).size),out=[];
+  const rec=(s,cur)=>{if(cur.length>=2&&linked(cur)){const c=cover(cur,inc).size;if(c>=8&&cur.every(x=>cover(cur.filter(z=>z!==x),inc).size<c))out.push({ids:cur,c})}
+    if(cur.length<3)for(let i=s;i<ids.length;i++)rec(i+1,[...cur,ids[i]])};
+  rec(0,[]);const pts=c=>Q.reduce((a,q)=>a+pin(q,c.ids),0);
+  return out.sort((a,b)=>b.c-a.c||a.ids.length-b.ids.length||pts(b)-pts(a))}
+const ydots=s=>`<span class="yd" role="img" aria-label="${s.size} 年有考：${YRS.filter(y=>s.has(y)).join("、")||"無"}">${YRS.map(y=>`<i class="${s.has(y)?"on":""}" title="${y} 年${s.has(y)?"有考":"沒考"}"></i>`).join("")}</span>`;
+let cInc=false,cSel=["R2","R4"];
+function comboSec(){return `<section class="band wrap" style="padding-top:0" id="combo"><h2>單元組合：至少考一題的機率</h2>
+  <p class="note" style="max-width:72ch;margin-top:-6px">「機率」是 105–114 年 10 份試題中，組合內至少有一個單元出題的年數比例。只列出彼此有先修關係（地圖上的箭頭）、達 80% 以上、且每個單元都有貢獻（拿掉任一個比例就會下降）的 2～3 單元組合。樣本只有 10 年，請當成排序參考，不是保證。</p>
+  <div class="chips" id="cinc" role="group" aria-label="計算方式"><button type="button" data-v="0" aria-pressed="${!cInc}">只算有配分的單元</button><button type="button" data-v="1" aria-pressed="${cInc}">含「另涉」單元</button></div>
+  <div class="cgrid"><div><h3>有關聯、達 80% 的組合</h3><div id="clist" class="clist"></div><p class="note" id="cfree"></p></div>
+  <div class="calc"><h3>自己組合試算</h3><p class="note" style="margin-top:0">點選單元加入或移除。</p><div class="chips" id="cpick">${U.map(u=>`<button type="button" data-k="${u.id}" style="--g:${gv(u.g)}">${u.id}</button>`).join("")}</div><div id="cres" aria-live="polite"></div></div></div>
+  <h3 style="margin-top:22px">單一單元：10 年中幾年有考</h3><div id="csgl" class="csgl"></div></section>`}
+function bindCombo(){
+  const nm=id=>`<b class="code" style="color:${gv(id[0])}">${id}</b> ${esc(UM[id].n)}`;
+  const draw=()=>{const L=combos(cInc);
+    document.getElementById("clist").innerHTML=L.map(c=>{const s=cover(c.ids,cInc),qn=Q.filter(q=>pin(q,c.ids)>0),pt=Q.reduce((a,q)=>a+pin(q,c.ids),0);
+      return `<button type="button" class="cmb" data-ids="${c.ids.join(",")}"><span class="cpc num">${c.c*10}%</span><span class="cnm">${c.ids.map(nm).join('<span class="plus">＋</span>')}</span><span class="cmeta">${ydots(s)}<span class="note">10 年 ${c.c} 年・相關題 ${qn.length} 題・占總分 ${(pt/TOT*100).toFixed(1)}%・關聯 ${relTxt(c.ids)}</span></span></button>`}).join("")||'<p class="note">沒有符合條件的組合。</p>';
+    const ids=U.map(u=>u.id).filter(i=>ysetOf(i,cInc).size),fr=[];
+    for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const p=[ids[i],ids[j]];if(!linked(p)&&cover(p,cInc).size===10)fr.push(p)}
+    document.getElementById("cfree").innerHTML=fr.length?`不看關聯的話，${fr.map(p=>p.join("＋")).join("、")} 這${fr.length>1?"些":""}兩單元組合 10 年都至少考一題。`:"";
+    document.getElementById("csgl").innerHTML=[...U].map(u=>({u,s:ysetOf(u.id,cInc)})).sort((a,b)=>b.s.size-a.s.size).map(({u,s})=>`<div class="sg"><span>${nm(u.id)}</span>${ydots(s)}<span class="num">${s.size*10}%</span></div>`).join("");
+    document.querySelectorAll("#clist .cmb").forEach(b=>b.onclick=()=>{cSel=b.dataset.ids.split(",");calc();document.getElementById("cres").scrollIntoView({block:"nearest"})});calc()};
+  const calc=()=>{document.querySelectorAll("#cpick button").forEach(b=>b.setAttribute("aria-pressed",cSel.includes(b.dataset.k)));
+    const r=document.getElementById("cres");if(!cSel.length){r.innerHTML='<p class="note">先選至少一個單元。</p>';return}
+    const s=cover(cSel,cInc),qn=Q.filter(q=>pin(q,cSel)>0),pt=Q.reduce((a,q)=>a+pin(q,cSel),0),miss=YRS.filter(y=>!s.has(y));
+    r.innerHTML=`<div class="cbig"><b class="num">${s.size*10}%</b><span>10 年中有 ${s.size} 年至少考一題</span></div>${ydots(s)}
+      <ul class="cfacts"><li>沒考到的年份：${miss.length?miss.join("、"):"無"}</li><li>考到這些單元的題目共 ${qn.length} 題、分得 ${pt} 分，占總分 ${(pt/TOT*100).toFixed(1)}%</li><li>${cSel.length<2?"單一單元":linked(cSel)?"彼此有先修關係："+(relTxt(cSel)||"—"):"這些單元之間沒有直接先修關係"}</li></ul>`};
+  document.getElementById("cpick").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;cSel=cSel.includes(k)?cSel.filter(x=>x!==k):[...cSel,k].sort((a,b)=>U.findIndex(u=>u.id===a)-U.findIndex(u=>u.id===b));calc()};
+  document.getElementById("cinc").onclick=e=>{const b=e.target.closest("button");if(!b)return;cInc=b.dataset.v==="1";document.querySelectorAll("#cinc button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};
+  draw()}
+
+function route(){
+  if(nflush){nflush();nflush=null}
+  const h=location.hash.slice(1);if(ro&&!(h===""||h==="overview")){ro.disconnect();ro=null}
+  const PG={stats,quiz,notes,flow:flowList,ref:refPage};
+  if(h.startsWith("n-"))node(h.slice(2));else if(h.startsWith("f-"))flowPage(h.slice(2));else if(h.startsWith("x-"))exPage(h.slice(2));else if(h.startsWith("u-"))unit(h.slice(2));else if(PG[h])PG[h]();else overview();
+  const NV={"nav-st":"stats","nav-fl":"flow","nav-rf":"ref","nav-qz":"quiz","nav-nt":"notes"};
+  document.getElementById("nav-qz").hidden=!QI.length;
+  for(const k in NV)document.getElementById(k).classList.toggle("on",h===NV[k]||(k==="nav-fl"&&h.startsWith("f-")));
+  document.getElementById("nav-ov").classList.toggle("on",!Object.values(NV).includes(h)&&!h.startsWith("f-"));
+  window.scrollTo(0,0);
+}
+/* ===== 雲端同步：存到使用者 GitHub 帳號的私密 Gist（兩張地圖共用同一個金鑰與 Gist，各自一個檔案） ===== */
+const SY_APP="sd-map",SY_FILE=SY_APP+".json",SY_HOME="https://mochi0524.github.io/sd-map-b944a1a0/",SY_DESC="學習地圖雲端存檔（study-map-sync）";
+const SY_OFF=false;/* claude.ai artifact 版擋住對外連線，只顯示說明 */
+const SY_TK="studymap-sync-token",SY_GK="studymap-sync-gist",SY_MK=KEY+"-sync";
+const syLS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const syJ=v=>JSON.stringify(v);
+const syValid=(k,v)=>{const c=k[0],id=k.slice(2);if(c==="p")return !!NM[id]&&!!SL[v];if(c==="n")return noteOK(id)&&!!v&&typeof v.t==="string";if(c==="z")return !!QIM[id]&&(v===0||v===1);return false};
+const syFlat=()=>{const d={};for(const k in P)d["p:"+k]=P[k];for(const k in N)d["n:"+k]=N[k];for(const k in Z)d["z:"+k]=Z[k];return d};
+const syEq=(a,b)=>{const ka=Object.keys(a);if(ka.length!==Object.keys(b).length)return false;for(const k of ka)if(!(k in b)||syJ(a[k])!==syJ(b[k]))return false;return true};
+let syM=(()=>{try{const o=JSON.parse(syLS.get(SY_MK)||"null");if(o&&o.s&&o.t)return o}catch(e){}return null})();
+if(!syM){syM={s:syFlat(),t:{}};syLS.set(SY_MK,syJ(syM))}
+let syBusy=false,syAgain=false,syPending=false,syGen=0,syTimer=null,syLast=0,syLastPush=0,syState="",syErr="",syMsg="",syOpen=false;
+const syTok=()=>SY_OFF?"":(syLS.get(SY_TK)||"");
+/* 比對目前資料與上次記下的快照，有變動的項目（含刪除）記下修改時間 */
+function syStamp(){const cur=syFlat(),now=Date.now();let ch=false;
+  for(const k in cur)if(!(k in syM.s)||syJ(cur[k])!==syJ(syM.s[k])){syM.t[k]=now;ch=true}
+  for(const k in syM.s)if(!(k in cur)&&syValid(k,syM.s[k])){syM.t[k]=now;ch=true}
+  if(ch){const s={};for(const k in syM.s)if(!syValid(k,syM.s[k]))s[k]=syM.s[k];Object.assign(s,cur);syM.s=s;syLS.set(SY_MK,syJ(syM))}
+  return ch}
+window.__syncDirty=()=>{if(syStamp()){syGen++;syPending=true;sySchedule()}};
+function sySchedule(ms){if(!syTok())return;clearTimeout(syTimer);
+  const wait=ms!=null?ms:Math.max(3000,20000-(Date.now()-syLastPush));
+  if(syState!=="err")syState="wait";syShow();syTimer=setTimeout(sync,wait)}
+async function syApi(path,opt={}){
+  const h={Accept:"application/vnd.github+json",Authorization:"Bearer "+syTok()};if(opt.body)h["Content-Type"]="application/json";
+  const r=await fetch("https://api.github.com"+path,{cache:"no-store",...opt,headers:h});
+  if(!r.ok){const e=new Error("http "+r.status);e.code=r.status;throw e}
+  return r.json()}
+async function syFindGist(){
+  for(let pg=1;pg<=5;pg++){const l=await syApi(`/gists?per_page=100&page=${pg}`);const g=l.find(x=>x.description===SY_DESC);if(g)return g.id;if(l.length<100)break}
+  const g=await syApi("/gists",{method:"POST",body:syJ({description:SY_DESC,public:false,files:{"README.md":{content:"土木技師學習地圖的雲端存檔。網頁會自動讀寫，請不要手動修改或刪除。\n"}}})});
+  return g.id}
+async function syGet(){let gid=syLS.get(SY_GK),g;
+  if(!gid){gid=await syFindGist();syLS.set(SY_GK,gid)}
+  try{g=await syApi("/gists/"+gid)}catch(e){if(e.code!==404)throw e;gid=await syFindGist();syLS.set(SY_GK,gid);g=await syApi("/gists/"+gid)}
+  const f=g.files&&g.files[SY_FILE];if(!f)return{gid,R:null};
+  let txt=f.content;if(f.truncated)txt=await (await fetch(f.raw_url,{cache:"no-store"})).text();
+  try{const o=JSON.parse(txt);if(o&&o.d&&o.t)return{gid,R:o}}catch(e){}
+  return{gid,R:null}}
+/* 合併：每一項取修改時間較新的一邊；都沒有時間（開同步前的舊資料）就兩邊聯集，同一項以這台為準 */
+function syMerge(L,lt,R){const M={},mt={};
+  const ks=new Set([...Object.keys(L),...Object.keys(lt),...Object.keys(R.d),...Object.keys(R.t)]);
+  for(const k of ks){const a=+lt[k]||0,b=+R.t[k]||0;let src;
+    if(b>a)src=R.d;else if(a>b)src=L;
+    else if(!(k in L))src=R.d;
+    else if(k in R.d&&k[0]==="n"&&(+R.d[k].at||0)>(+L[k].at||0))src=R.d;
+    else if(k in R.d&&k[0]==="z"&&R.d[k]===1)src=R.d;
+    else src=L;
+    if(k in src)M[k]=src[k];const t=Math.max(a,b);if(t)mt[k]=t}
+  return{M,mt}}
+const syTyping=()=>{const a=document.activeElement;return !!a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT")};
+function syApply(M){const p={},n={},z={};
+  for(const k in M){if(!syValid(k,M[k]))continue;const id=k.slice(2);if(k[0]==="p")p[id]=M[k];else if(k[0]==="n")n[id]={t:M[k].t,at:+M[k].at||0};else z[id]=M[k]}
+  P=p;N=n;Z=z;syLS.set(KEY,syJ(P));syLS.set(NKEY,syJ(N));syLS.set(ZKEY,syJ(Z));
+  if(syTyping())return;
+  nflush=null;const y=window.scrollY;route();window.scrollTo(0,y)}
+async function sync(){
+  clearTimeout(syTimer);syTimer=null;
+  if(!syTok()){syState="";syShow();return}
+  if(syBusy){syAgain=true;return}
+  syBusy=true;syState="busy";syShow();
+  try{
+    if(nflush)nflush();
+    syStamp();
+    const {gid,R:R0}=await syGet();const R=R0||{d:{},t:{}};
+    syStamp();const gen=syGen;
+    const {M,mt}=syMerge(syM.s,syM.t,R);
+    const locCh=!syEq(M,syM.s),remCh=!R0||!syEq(M,R.d)||!syEq(mt,R.t);
+    syM={s:M,t:mt};syLS.set(SY_MK,syJ(syM));
+    if(locCh)syApply(M);
+    if(remCh){await syApi("/gists/"+gid,{method:"PATCH",body:syJ({files:{[SY_FILE]:{content:syJ({v:1,app:SY_APP,at:Date.now(),d:M,t:mt})}}})});syLastPush=Date.now()}
+    if(syGen===gen)syPending=false;
+    syLast=Date.now();syState="ok";syErr="";
+  }catch(e){syState="err";syErr=e.code===401?"auth":(e.code===403||e.code===404)?"perm":e.code?"http":"net"}
+  syBusy=false;syShow();
+  if(syAgain){syAgain=false;sync()}
+  else if(syState==="err"&&syErr!=="auth")sySchedule(60000);
+  else if(syPending)sySchedule()}
+/* ---- 畫面 ---- */
+const SY_ERR={auth:"金鑰失效或被刪除，請重新貼一次金鑰",perm:"金鑰沒有 gist 權限，請重新建立金鑰",http:"GitHub 暫時有問題，一分鐘後自動重試",net:"連不上 GitHub（沒網路，或這個網頁環境擋住連線），恢復後會自動同步"};
+function syShow(){const pill=document.getElementById("sypill");const on=!!syTok();
+  const [cls,txt]=SY_OFF?["","雲端同步請用網頁版"]:!on?["","雲端同步：未開"]:syState==="busy"?["","同步中…"]:syState==="wait"?["","待同步"]:syState==="err"?[syErr==="net"?"meh":"no",syErr==="net"?"離線，稍後同步":"同步失敗"]:syState==="ok"?["ok","已同步"]:["","雲端同步"];
+  if(pill){pill.className="sypill "+cls;pill.textContent="☁ "+txt}
+  const st=document.getElementById("syst");
+  if(st)st.textContent=syState==="err"?SY_ERR[syErr]:syState==="busy"?"同步中…":syState==="wait"?"有新的變更，幾秒後自動上傳。":syLast?"已同步，最後同步 "+fmtT(syLast)+"。":"已開啟同步。"}
+function syPanel(){const o=document.getElementById("sydt");return `<details id="sydt" class="sydt"${o&&o.open?" open":""}><summary>雲端同步（電腦 ⇄ 手機）</summary><div id="sybox"></div></details>`}
+const SY_NEW="https://github.com/settings/tokens/new?scopes=gist&description="+encodeURIComponent("學習地圖同步");
+function syLink(){return SY_HOME+"#sync="+encodeURIComponent(syTok())}
+function syBind(){const box=document.getElementById("sybox");if(!box)return;const dt=document.getElementById("sydt");
+  if(SY_OFF){box.innerHTML=`<p class="note">claude.ai 上的這個版本不能連到 GitHub，所以沒有雲端同步。要電腦和手機自動同步，請兩邊都改用網頁版：<a href="${SY_HOME}" target="_blank" rel="noopener">${SY_HOME}</a>，在那裡開啟同步。這裡的紀錄可以用下面的備份碼搬過去。</p>`;if(syOpen&&dt){dt.open=true;syOpen=false}return}
+  if(!syTok()){box.innerHTML=`<p class="note">開啟後，進度、筆記和小題目紀錄會自動存到你 GitHub 帳號裡的一個私密 Gist，電腦和手機會互相同步。結構分析、大地工程、結構設計三張地圖共用同一個設定，每台裝置設定一次就好。</p>
+  <ol class="syol"><li><a href="${SY_NEW}" target="_blank" rel="noopener">建立 GitHub 金鑰</a>：Expiration 選 <b>No expiration</b>，下面已經幫你勾好 <b>gist</b>，其他不用動，拉到最下面按 <b>Generate token</b>，再複製 ghp_ 開頭那串字。</li>
+  <li>貼到這裡，按「開始同步」。</li></ol>
+  <input id="sytk" type="password" placeholder="ghp_…" autocomplete="off" spellcheck="false" aria-label="GitHub 金鑰"><button class="sbtn" id="syon">開始同步</button>
+  <p class="note" id="symsg" role="status">${syMsg}</p>
+  <p class="note">手機不用再貼金鑰：電腦開好同步後按「讓手機也同步」，用手機相機掃 QR code 就會接上。</p>`;
+    document.getElementById("syon").onclick=async()=>{const t=document.getElementById("sytk").value.trim(),m=document.getElementById("symsg");
+      if(!/^[A-Za-z0-9_]{20,}$/.test(t)){m.textContent="這看起來不是金鑰，請貼上 ghp_ 開頭的整串字。";return}
+      m.textContent="連線中…";syLS.set(SY_TK,t);syLS.del(SY_GK);
+      try{syLS.set(SY_GK,await syFindGist())}catch(e){syLS.del(SY_TK);m.textContent=e.code===401?"金鑰不對，請再複製一次。":(e.code===403||e.code===404)?"這把金鑰沒有 gist 權限，請照步驟 1 重新建立。":"連不上 GitHub，請確認網路後再試。";return}
+      syMsg="已開啟同步。";syOpen=true;syBind();sync()};
+    return}
+  box.innerHTML=`<p class="note" id="syst" role="status"></p>${syMsg?`<p class="note">${syMsg}</p>`:""}
+  <button class="sbtn" id="synow">立即同步</button><button class="sbtn" id="syqr">讓手機也同步</button><button class="sbtn" id="syoff">這台停止同步</button>
+  <div id="syqrbox" class="syqr" hidden><div id="syqrimg"></div><p class="note">用手機相機掃這個 QR code，會打開手機版網址並自動接上同步（兩張地圖都會接上）。掃不到的話，按「複製手機連結」，用 LINE 傳給自己再點開。連結裡有你的金鑰，不要傳給別人。</p><button class="sbtn" id="sycp">複製手機連結</button><span class="note" id="sycpm" role="status"></span></div>`;
+  syMsg="";syShow();
+  document.getElementById("synow").onclick=()=>sync();
+  document.getElementById("syqr").onclick=()=>{const b=document.getElementById("syqrbox");b.hidden=!b.hidden;if(b.hidden)return;
+    try{const q=qrcode(0,"M");q.addData(syLink());q.make();document.getElementById("syqrimg").innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true,alt:"手機同步連結 QR code"})}catch(e){document.getElementById("syqrimg").textContent="QR code 產生失敗，請改用「複製手機連結」。"}};
+  document.getElementById("sycp").onclick=()=>{const u=syLink(),m=document.getElementById("sycpm");navigator.clipboard?.writeText(u).then(()=>m.textContent=" 已複製",()=>m.textContent=" 請手動複製："+u)};
+  document.getElementById("syoff").onclick=()=>{syLS.del(SY_TK);syLS.del(SY_GK);clearTimeout(syTimer);syState="";syMsg="這台裝置已停止同步。資料還留在這台和雲端，之後重新貼金鑰就能再接上。";syBind();syShow()};
+  if(syOpen&&dt){dt.open=true;syOpen=false}}
+function syGo(){const dt=document.getElementById("sydt");if(dt){dt.open=true;dt.scrollIntoView({block:"center"})}}
+document.getElementById("sypill").onclick=()=>{syOpen=true;const h=location.hash.slice(1);if(h===""||h==="overview"){syBind();syGo()}else{location.hash="#overview";setTimeout(syGo,80)}};
+function syHash(){if(SY_OFF||!location.hash.startsWith("#sync="))return;const t=decodeURIComponent(location.hash.slice(6));
+  if(/^[A-Za-z0-9_]{20,}$/.test(t)){syLS.set(SY_TK,t);syLS.del(SY_GK);syMsg="這台裝置已接上雲端同步。";syOpen=true;setTimeout(syGo,80);sySchedule(200)}
+  history.replaceState(null,"",location.pathname+location.search+"#overview")}
+syHash();window.addEventListener("hashchange",syHash);
+document.addEventListener("visibilitychange",()=>{if(!syTok())return;if(document.visibilityState==="hidden"){if(syPending)sync()}else if(Date.now()-syLast>10000)sync()});
+window.addEventListener("online",()=>{if(syTok())sync()});
+syShow();if(syTok()&&!syTimer)sySchedule(200);
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
